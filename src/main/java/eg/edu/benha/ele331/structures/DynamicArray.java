@@ -1,8 +1,5 @@
 package eg.edu.benha.ele331.structures;
 
-/**
- * Data structure written from scratch; no java.util collections here.
- */
 public class DynamicArray<T> {
 
     public DynamicArray() {
