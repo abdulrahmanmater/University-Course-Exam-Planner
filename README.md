@@ -20,6 +20,22 @@ ELE331 · Algorithms and Data Structures · Team Project 2, offline Java + JavaF
 
 Full proposal: [docs/Proposal.pdf](docs/Proposal.pdf)
 
+## Team & Work Split
+
+| Member   | Name                              | Track                   |
+| -------- | --------------------------------- | ----------------------- |
+| Member 1 | Mohamed Sayed Mostafa Abdel Hafiz | Exams & Performance     |
+| Member 2 | Sayed Ayman Sayed Ghazal          | Courses & Prerequisites |
+| Member 3 | Abdelrahman Hassan Hussein Matar  | Campus & App Shell      |
+
+**Data structures (11, from scratch)**
+
+- Member 1: DynamicArray, Stack, HashTable, BST
+- Member 2: Queue, MinHeap, DirectedGraph
+- Member 3: Edge, UndirectedWeightedGraph, UnionFind, IndexMinPQ
+
+Full proposal: [docs/Proposal.pdf](docs/Proposal.pdf)
+
 ## Architecture
 
 Layers call **only the layer below them**:
@@ -75,11 +91,18 @@ Methods throw `UnsupportedOperationException` so unfinished code fails loudly.
 
 ## Ownership
 
-| Owner                        | Area                       | Files                                                                                                                                                                                                                                                                                                                                     |
-| ---------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M1 · Exams & Performance     | exams, performance, README | `ExamsView`, `PerformanceAnalysisView`, `ExamSchedulingService`, `ExamConflictService`, `PerformanceAnalysisService`, `InsertionSort`, `MergeSort`, `HeapSort`, `DoublingRatio`, `Exam`, `ExamSlot`, `ExamAssignment`, `Room`, `ExamsLoader`, `ExamSlotsLoader`, `RoomsLoader`, `DateTimeUtil`, `TimeRange`                               |
-| M2 · Courses & Prerequisites | courses, study plan, graph | `CoursesView`, `StudyPlannerView`, `PrerequisiteAnalyzerView`, `CourseService`, `StudyPlannerService`, `PrerequisiteService`, `DFS`, `CycleDetection`, `TopologicalSort`, `DirectedGraph`, `Edge`, `Course`, `Student`, `Enrollment`, `CoursesLoader`, `StudentsLoader`, `EnrollmentsLoader`                                              |
-| M3 · Campus & App shell      | boot, navigation, campus   | `Main`, `ScreenRouter`, `Dashboard`, `CampusNavigationView`, `CampusNavigationService`, `BFS`, `ConnectedComponents`, `Dijkstra`, `Kruskal`, `Graph`, `UndirectedWeightedGraph`, `UnionFind`, `IndexMinPQ`, `LLRB`, `Building`, `Road`, `DataLoader`, `JsonError`, `BuildingsLoader`, `RoadsLoader`, `AppError`, `ErrorHandler`, `FxUtil` |
+| Owner                    | Area                       | Files                                                                                                                                                                                                                                                                                                       |
+| ------------------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1 · Exams & Performance | exams, performance, README | `ExamsView`, `PerformanceAnalysisView`, `ExamSchedulingService`, `ExamConflictService`, `PerformanceAnalysisService`, `InsertionSort`, `MergeSort`, `HeapSort`, `DoublingRatio`, `Exam`, `ExamSlot`, `ExamAssignment`, `Room`, `ExamsLoader`, `ExamSlotsLoader`, `RoomsLoader`, `DateTimeUtil`, `TimeRange` |
+
+<<<<<<< HEAD
+| M2 · Courses & Prerequisites | courses, study plan, graph | `CoursesView`, `StudyPlannerView`, `PrerequisiteAnalyzerView`, `CourseService`, `StudyPlannerService`, `PrerequisiteService`, `DFS`, `CycleDetection`, `TopologicalSort`, `DirectedGraph`, `Edge`, `Course`, `Student`, `Enrollment`, `CoursesLoader`, `StudentsLoader`, `EnrollmentsLoader` |
+| M3 · Campus & App shell | boot, navigation, campus | `Main`, `ScreenRouter`, `Dashboard`, `CampusNavigationView`, `CampusNavigationService`, `BFS`, `ConnectedComponents`, `Dijkstra`, `Kruskal`, `Graph`, `UndirectedWeightedGraph`, `UnionFind`, `IndexMinPQ`, `LLRB`, `Building`, `Road`, `DataLoader`, `JsonError`, `BuildingsLoader`, `RoadsLoader`, `AppError`, `ErrorHandler`, `FxUtil` |
+=======
+| M2 · Courses & Prerequisites | courses, study plan, graph | `CoursesView`, `StudyPlannerView`, `PrerequisiteAnalyzerView`, `CourseService`, `StudyPlannerService`, `PrerequisiteService`, `DFS`, `CycleDetection`, `TopologicalSort`, `DirectedGraph`, `Course`, `Student`, `Enrollment`, `CoursesLoader`, `StudentsLoader`, `EnrollmentsLoader` |
+| M3 · Campus & App shell | boot, navigation, campus | `Main`, `ScreenRouter`, `Dashboard`, `CampusNavigationView`, `CampusNavigationService`, `BFS`, `ConnectedComponents`, `Dijkstra`, `Kruskal`, `Graph`, `Edge`, `UndirectedWeightedGraph`, `UnionFind`, `IndexMinPQ`, `Building`, `Road`, `DataLoader`, `JsonError`, `BuildingsLoader`, `RoadsLoader`, `AppError`, `ErrorHandler`, `FxUtil` |
+
+> > > > > > > origin/main
 
 Shared by all: the remaining structures (`DynamicArray`, `Stack`, `HashTable`, `BST`, `Queue`, `MinHeap`), `utils` basics and every test skeleton.
 

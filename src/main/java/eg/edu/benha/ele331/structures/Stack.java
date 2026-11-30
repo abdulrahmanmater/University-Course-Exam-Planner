@@ -1,27 +1,58 @@
 package eg.edu.benha.ele331.structures;
-
+ 
 /**
  * Data structure written from scratch; no java.util collections here.
  */
 public class Stack<T> {
-
+ 
+    private static class Node<T> {
+        T data;
+        Node<T> next;
+ 
+        Node(T data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+ 
+    private Node<T> top;
+    private int size;
+ 
+    public Stack() {
+        top = null;
+        size = 0;
+    }
+ 
     public void push(T value) {
-        throw new UnsupportedOperationException("TODO: implement");
+        Node<T> newNode = new Node<>(value);
+        newNode.next = top;
+        top = newNode;
+        size++;
     }
-
+ 
     public T pop() {
-        throw new UnsupportedOperationException("TODO: implement");
+        if (top == null) {
+            throw new IllegalStateException("Stack is empty");
+        }
+        T topData = top.data;
+        top = top.next;
+        size--;
+        return topData;
     }
-
+ 
     public T peek() {
-        throw new UnsupportedOperationException("TODO: implement");
+        if (top == null) {
+            throw new IllegalStateException("Stack is empty");
+        }
+        return top.data;
     }
-
+ 
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("TODO: implement");
+        return top == null;
     }
-
+ 
     public int size() {
-        throw new UnsupportedOperationException("TODO: implement");
+        return size;
     }
 }
+ 
