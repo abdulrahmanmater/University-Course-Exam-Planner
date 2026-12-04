@@ -1,8 +1,6 @@
 package eg.edu.benha.ele331.data;
 
-/**
- * Readable parse error naming the file, line and column of the bad value.
- */
+
 public class JsonError extends Exception {
     private final String file;
     private final int line;
