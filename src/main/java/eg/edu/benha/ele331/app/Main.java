@@ -1,6 +1,9 @@
 package eg.edu.benha.ele331.app;
+import eg.edu.benha.ele331.structures.DynamicArray;
+import eg.edu.benha.ele331.structures.Edge;
 import eg.edu.benha.ele331.structures.IndexMinPQ;
 import eg.edu.benha.ele331.structures.LLRB;
+import eg.edu.benha.ele331.structures.UndirectedWeightedGraph;
 import eg.edu.benha.ele331.structures.UnionFind;
 
 
@@ -92,6 +95,49 @@ public class Main {
 //            uf.find(10);
 //        } catch (IllegalArgumentException e) {
 //            System.out.println("Invalid index handled correctly!");
+//        }
+
+
+//        UndirectedWeightedGraph graph = new UndirectedWeightedGraph(5);
+//
+//        graph.addEdge(new Edge(0, 1, 5.0));
+//        graph.addEdge(new Edge(0, 2, 3.0));
+//        graph.addEdge(new Edge(1, 3, 7.0));
+//        graph.addEdge(new Edge(2, 3, 2.0));
+//
+//        graph.addEdge(new Edge(0, 1, 8.0));
+//
+//        graph.addEdge(new Edge(4, 4, 10.0));
+//
+//        System.out.println("Vertices: " + graph.vertexCount());
+//        System.out.println("Edges: " + graph.edgesCount());
+//
+//        System.out.println("\nAll Edges:");
+//
+//        for (Edge edge : graph.edges()) {
+//            System.out.println(edge);
+//        }
+//
+//        System.out.println("\nAdjacent Edges of Vertex 0:");
+//
+//        for (Edge edge : graph.adj(0)) {
+//            System.out.println(edge);
+//        }
+//
+//        System.out.println("\nNeighbors of Vertex 0:");
+//
+//        DynamicArray<Integer> neighbors = graph.neighbors(0);
+//
+//        for (int i = 0; i < neighbors.size(); i++) {
+//            System.out.println(neighbors.get(i));
+//        }
+//
+//        System.out.println("\nDegrees:");
+//
+//        for (int v = 0; v < graph.vertexCount(); v++) {
+//            System.out.println(
+//                "Vertex " + v + " degree = " + graph.degree(v)
+//            );
 //        }
     }
 
