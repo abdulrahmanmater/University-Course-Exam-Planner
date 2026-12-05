@@ -1,18 +1,97 @@
 package eg.edu.benha.ele331.algorithms;
 
-import eg.edu.benha.ele331.structures.DirectedGraph;
-import eg.edu.benha.ele331.structures.Graph;
+import eg.edu.benha.ele331.structures.Edge;
+import eg.edu.benha.ele331.structures.UndirectedWeightedGraph;
 
-/**
- * Static algorithm over our structures; no JavaFX, no file access.
- */
 public class DFS {
 
-    public static void dfs(DirectedGraph graph, int start, boolean[] visited) {
-        throw new UnsupportedOperationException("TODO: implement");
+    private final boolean[] marked;
+    private final int[] edgeTo;
+    private final int source;
+
+    public DFS(UndirectedWeightedGraph graph, int source) {
+
+        if (graph == null) {
+            throw new IllegalArgumentException("Graph cannot be null");
+        }
+
+        validateSource(graph, source);
+
+        this.source = source;
+
+        int V = graph.vertexCount();
+
+        marked = new boolean[V];
+        edgeTo = new int[V];
+
+        for (int v = 0; v < V; v++) {
+            edgeTo[v] = -1;
+        }
+
+        dfs(graph, source);
     }
 
-    public static void dfs(Graph graph, int start, boolean[] visited) {
-        throw new UnsupportedOperationException("TODO: implement");
+    private void dfs(UndirectedWeightedGraph graph, int v) {
+
+        marked[v] = true;
+
+        for (Edge edge : graph.adj(v)) {
+
+            int w = edge.other(v);
+
+            if (!marked[w]) {
+
+                edgeTo[w] = v;
+
+                dfs(graph, w);
+            }
+        }
+    }
+
+    public boolean hasPathTo(int vertex) {
+        validate(vertex);
+        return marked[vertex];
+    }
+
+    public int[] pathTo(int vertex) {
+
+        validate(vertex);
+
+        if (!hasPathTo(vertex)) {
+            return null;
+        }
+
+        int length = 1;
+        int current = vertex;
+
+        while (current != source) {
+            length++;
+            current = edgeTo[current];
+        }
+
+        int[] path = new int[length];
+
+        current = vertex;
+
+        for (int i = length - 1; i >= 0; i--) {
+            path[i] = current;
+            current = edgeTo[current];
+        }
+
+        return path;
+    }
+
+    private void validate(int vertex) {
+
+        if (vertex < 0 || vertex >= marked.length) {
+            throw new IllegalArgumentException("Invalid vertex");
+        }
+    }
+
+    private void validateSource(UndirectedWeightedGraph graph, int source) {
+
+        if (source < 0 || source >= graph.vertexCount()) {
+            throw new IllegalArgumentException("Invalid source");
+        }
     }
 }
