@@ -8,6 +8,39 @@ import eg.edu.benha.ele331.structures.DirectedGraph;
 public class CycleDetection {
 
     public static boolean hasCycle(DirectedGraph graph) {
-        throw new UnsupportedOperationException("TODO: implement");
+        if (graph == null) {
+            throw new IllegalArgumentException("Graph cannot be null");
+        }
+
+        int V = graph.vertexCount();
+        boolean[] marked = new boolean[V];
+        boolean[] onStack = new boolean[V];
+
+        for (int v = 0; v < V; v++) {
+            if (!marked[v]) {
+                if (dfs(graph, v, marked, onStack)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean dfs(DirectedGraph graph, int v, boolean[] marked, boolean[] onStack) {
+        onStack[v] = true;
+        marked[v] = true;
+
+        for (int w : graph.neighbors(v)) {
+            if (!marked[w]) {
+                if (dfs(graph, w, marked, onStack)) {
+                    return true;
+                }
+            } else if (onStack[w]) {
+                return true;
+            }
+        }
+
+        onStack[v] = false;
+        return false;
     }
 }
