@@ -27,13 +27,11 @@ public class ConnectedComponents {
 
                 DFS dfs = new DFS(graph, i);
 
-                for (int j = 0; j < V; j++) {
-
-                    if (dfs.hasPathTo(j)) {
-                        marked[j] = true;
-                        id[j] = count;
-                    }
+                for (int w : dfs.visitedVertices()) {
+                    marked[w] = true;
+                    id[w] = count;
                 }
+
                 count++;
             }
         }
@@ -47,7 +45,7 @@ public class ConnectedComponents {
 
     public int id(int vertex) {
 
-        if (vertex < 0 || vertex >= id.length) {
+        if (id == null || vertex < 0 || vertex >= id.length) {
             throw new IllegalArgumentException("Invalid vertex");
         }
 

@@ -1,6 +1,7 @@
 package eg.edu.benha.ele331.algorithms;
 
 import eg.edu.benha.ele331.structures.Edge;
+import eg.edu.benha.ele331.structures.DynamicArray;
 import eg.edu.benha.ele331.structures.UndirectedWeightedGraph;
 
 public class DFS {
@@ -8,6 +9,7 @@ public class DFS {
     private final boolean[] marked;
     private final int[] edgeTo;
     private final int source;
+    private final DynamicArray<Integer> visitedVertices;
 
     public DFS(UndirectedWeightedGraph graph, int source) {
 
@@ -23,6 +25,7 @@ public class DFS {
 
         marked = new boolean[V];
         edgeTo = new int[V];
+        visitedVertices = new DynamicArray<>();
 
         for (int v = 0; v < V; v++) {
             edgeTo[v] = -1;
@@ -34,6 +37,7 @@ public class DFS {
     private void dfs(UndirectedWeightedGraph graph, int v) {
 
         marked[v] = true;
+        visitedVertices.add(v);
 
         for (Edge edge : graph.adj(v)) {
 
@@ -79,6 +83,17 @@ public class DFS {
         }
 
         return path;
+    }
+
+    public int[] visitedVertices() {
+
+        int[] vertices = new int[visitedVertices.size()];
+
+        for (int i = 0; i < visitedVertices.size(); i++) {
+            vertices[i] = visitedVertices.get(i);
+        }
+
+        return vertices;
     }
 
     private void validate(int vertex) {
