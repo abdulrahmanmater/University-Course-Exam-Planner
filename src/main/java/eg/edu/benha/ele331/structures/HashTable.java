@@ -7,9 +7,9 @@ package eg.edu.benha.ele331.structures;
 public class HashTable<K, V> {
 
     private static class Node<K, V> {
-    K key;
-    V value;
-    Node<K, V> next;
+        K key;
+        V value;
+        Node<K, V> next;
 
         Node(K key, V value) {
             this.key = key;
@@ -21,6 +21,7 @@ public class HashTable<K, V> {
     private Node<K, V>[] buckets;
     private int size;
 
+    @SuppressWarnings("unchecked")
     public HashTable() {
         buckets = (Node<K, V>[]) new Node[10];
         size = 0;
@@ -30,12 +31,12 @@ public class HashTable<K, V> {
         return Math.floorMod(key.hashCode(), buckets.length);
     }
 
-// ============= put ============
+    // ============= put ============
 
     public void put(K key, V value) {
         int index = hash(key);
         Node<K, V> current = buckets[index];
-        
+
         while (current != null) {
             if (current.key.equals(key)) {
                 current.value = value;
@@ -48,9 +49,13 @@ public class HashTable<K, V> {
         newNode.next = buckets[index];
         buckets[index] = newNode;
         size++;
+
+        if ((double) size / buckets.length >= 0.75) {
+            resize();
+        }
     }
 
-// ================= get ==============
+    // ================= get ==============
 
     public V get(K key) {
         int index = hash(key);
@@ -66,7 +71,7 @@ public class HashTable<K, V> {
         return null;
     }
 
-// =================== remove ==============
+    // =================== remove ==============
 
     public V remove(K key) {
         int index = hash(key);
@@ -80,16 +85,19 @@ public class HashTable<K, V> {
                 } else {
                     prev.next = current.next;
                 }
+
                 size--;
                 return current.value;
             }
+
             prev = current;
             current = current.next;
         }
+
         return null;
     }
 
-// ================ contains ==============
+    // ================ contains ==============
 
     public boolean contains(K key) {
         int index = hash(key);
@@ -105,27 +113,46 @@ public class HashTable<K, V> {
         return false;
     }
 
-// ==================== size ===============
+    // ==================== size ===============
 
     public int size() {
         return size;
     }
 
+    // ========= keys ============
 
-// ========= keys ============
+    public DynamicArray<K> keys() {
+        DynamicArray<K> result = new DynamicArray<>();
 
-public DynamicArray<K> keys() {
-    DynamicArray<K> result = new DynamicArray<>();
+        for (int i = 0; i < buckets.length; i++) {
+            Node<K, V> current = buckets[i];
 
-    for (int i = 0; i < buckets.length; i++) {
-        Node<K, V> current = buckets[i];
-
-        while (current != null) {
-            result.add(current.key);
-            current = current.next;
+            while (current != null) {
+                result.add(current.key);
+                current = current.next;
+            }
         }
+
+        return result;
     }
 
-    return result;
+    // ============= resize ============
+
+    @SuppressWarnings("unchecked")
+    private void resize() {
+        Node<K, V>[] oldBuckets = buckets;
+
+        buckets = (Node<K, V>[]) new Node[oldBuckets.length * 2];
+
+        size = 0;
+
+        for (int i = 0; i < oldBuckets.length; i++) {
+            Node<K, V> current = oldBuckets[i];
+
+            while (current != null) {
+                put(current.key, current.value);
+                current = current.next;
+            }
+        }
     }
 }
