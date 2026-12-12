@@ -1,4 +1,8 @@
 package eg.edu.benha.ele331.app;
+import eg.edu.benha.ele331.data.DataLoader;
+import eg.edu.benha.ele331.data.JsonError;
+import eg.edu.benha.ele331.model.Building;
+import eg.edu.benha.ele331.services.CampusNavigationService;
 import eg.edu.benha.ele331.structures.DynamicArray;
 import eg.edu.benha.ele331.structures.Edge;
 import eg.edu.benha.ele331.structures.IndexMinPQ;
@@ -8,7 +12,7 @@ import eg.edu.benha.ele331.structures.UnionFind;
 
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws JsonError {
         
 //        LLRB<Integer, String> tree = new LLRB<>();
 //
@@ -139,6 +143,24 @@ public class Main {
 //                "Vertex " + v + " degree = " + graph.degree(v)
 //            );
 //        }
+
+        // DataLoader.loadAll("data");
+
+        // CampusNavigationService service =
+        //     new CampusNavigationService();
+
+        // int[] path = service.shortestPath("B01", "B08");
+
+        // for (int vertex : path) {
+        //     Building building = service.getBuildingByVertex(vertex);
+
+        //     System.out.println(building.name());
+        // }
+
+        // System.out.println(
+        //     "Distance: " +
+        //     service.pathDistance("B01", "B08")
+        // );
     }
 
     
