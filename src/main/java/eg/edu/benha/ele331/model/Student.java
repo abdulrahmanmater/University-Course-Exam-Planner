@@ -1,17 +1,19 @@
 package eg.edu.benha.ele331.model;
 
-/**
- * Plain field holder mapped 1:1 to the JSON schema; no logic beyond constructor and getters.
- */
 public class Student {
+
     private final String studentId;
     private final String name;
     private final String[] completedCourseIds;
 
-    public Student(String studentId, String name, String[] completedCourseIds) {
+    public Student(
+            String studentId,
+            String name,
+            String[] completedCourseIds
+    ) {
         this.studentId = studentId;
         this.name = name;
-        this.completedCourseIds = completedCourseIds;
+        this.completedCourseIds = completedCourseIds.clone();
     }
 
     public String studentId() {
@@ -23,6 +25,6 @@ public class Student {
     }
 
     public String[] completedCourseIds() {
-        return completedCourseIds;
+        return completedCourseIds.clone();
     }
 }

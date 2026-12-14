@@ -144,23 +144,23 @@ public class Main {
 //            );
 //        }
 
-        // DataLoader.loadAll("data");
+        DataLoader.loadAll("data");
 
-        // CampusNavigationService service =
-        //     new CampusNavigationService();
+        CampusNavigationService service =
+            new CampusNavigationService();
 
-        // int[] path = service.shortestPath("B01", "B08");
+        int[] path = service.shortestPath("B01", "B08");
 
-        // for (int vertex : path) {
-        //     Building building = service.getBuildingByVertex(vertex);
+        for (int vertex : path) {
+            Building building = service.getBuildingByVertex(vertex);
 
-        //     System.out.println(building.name());
-        // }
+            System.out.println(building.name());
+        }
 
-        // System.out.println(
-        //     "Distance: " +
-        //     service.pathDistance("B01", "B08")
-        // );
+        System.out.println(
+            "Distance: " +
+            service.pathDistance("B01", "B08")
+        );
     }
 
     
