@@ -1,4 +1,3 @@
-
 package eg.edu.benha.ele331.services;
 
 import eg.edu.benha.ele331.model.ExamAssignment;
@@ -11,8 +10,17 @@ public class ExamSchedulingService {
 
     private final DynamicArray<ExamAssignment> assignments;
     private final ExamConflictService conflictService;
+    private final ExamSlot[] examSlots;
 
     public ExamSchedulingService() {
+
+        examSlots = DataLoader.examSlots();
+
+        if (examSlots == null) {
+            throw new IllegalStateException(
+                    "DataLoader must load exam slots first");
+        }
+
         assignments = new DynamicArray<>();
         conflictService = new ExamConflictService(assignments);
     }
@@ -22,41 +30,59 @@ public class ExamSchedulingService {
     }
 
     public boolean accept(String examId, String slotId, String roomId) {
-        if (conflictService().rejectReason(examId, slotId, roomId) != null) {
+
+        if (conflictService.rejectReason(
+                examId, slotId, roomId) != null) {
             return false;
         }
 
-        assignments.add(new ExamAssignment(examId, slotId, roomId));
+        assignments.add(
+                new ExamAssignment(examId, slotId, roomId));
+
         return true;
     }
 
     public ExamAssignment[] assignmentsByStartTime() {
 
-        ExamAssignment[] result = new ExamAssignment[assignments.size()];
+        ExamAssignment[] result =
+                new ExamAssignment[assignments.size()];
 
         for (int i = 0; i < assignments.size(); i++) {
             result[i] = assignments.get(i);
         }
 
-        // Insertion Sort by slot start time
+        // Verify that every assignment has a valid slot.
+        for (int i = 0; i < result.length; i++) {
+
+            if (result[i] == null
+                    || getSlotById(result[i].slotId()) == null) {
+                throw new IllegalStateException(
+                        "An assignment has an invalid exam slot");
+            }
+        }
+
+        // Insertion Sort by slot start time.
         for (int i = 1; i < result.length; i++) {
 
             ExamAssignment current = result[i];
             ExamSlot currentSlot = getSlotById(current.slotId());
 
+            int currentStart = DateTimeUtil.minutesBetween(
+                    "00:00", currentSlot.start());
+
             int j = i - 1;
 
             while (j >= 0) {
 
-                ExamSlot previousSlot = getSlotById(result[j].slotId());
+                ExamSlot previousSlot =
+                        getSlotById(result[j].slotId());
 
-                if (DateTimeUtil.minutesBetween(
-                        "00:00", currentSlot.start()) < DateTimeUtil.minutesBetween(
-                                "00:00", previousSlot.start())) {
+                int previousStart = DateTimeUtil.minutesBetween(
+                        "00:00", previousSlot.start());
 
+                if (currentStart < previousStart) {
                     result[j + 1] = result[j];
                     j--;
-
                 } else {
                     break;
                 }
@@ -69,10 +95,17 @@ public class ExamSchedulingService {
     }
 
     private ExamSlot getSlotById(String slotId) {
-        for (int i = 0; i < DataLoader.examSlots().length; i++) {
-            ExamSlot current = DataLoader.examSlots()[i];
 
-            if (current.slotId().equals(slotId)) {
+        if (slotId == null) {
+            return null;
+        }
+
+        for (int i = 0; i < examSlots.length; i++) {
+
+            ExamSlot current = examSlots[i];
+
+            if (current != null
+                    && current.slotId().equals(slotId)) {
                 return current;
             }
         }

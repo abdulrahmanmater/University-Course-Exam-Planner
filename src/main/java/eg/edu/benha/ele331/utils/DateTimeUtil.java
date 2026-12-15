@@ -1,10 +1,12 @@
 package eg.edu.benha.ele331.utils;
 
-/**
- * Date / time helpers for exam slots and interval handling.
- */
 public class DateTimeUtil {
+
     public static boolean overlaps(TimeRange first, TimeRange second) {
+
+        if (first == null || second == null) {
+            throw new IllegalArgumentException("TimeRange cannot be null");
+        }
 
         int firstStart = toMinutes(first.start());
         int firstEnd = toMinutes(first.end());
@@ -15,17 +17,23 @@ public class DateTimeUtil {
         return firstStart < secondEnd && secondStart < firstEnd;
     }
 
-       public static int minutesBetween(String start, String end) {
+    public static int minutesBetween(String start, String end) {
         return toMinutes(end) - toMinutes(start);
     }
 
-
     private static int toMinutes(String time) {
 
-        String[] parts = time.split(":");
+        if (time == null || !time.matches("\\d{2}:\\d{2}")) {
+            throw new IllegalArgumentException(
+                    "Time must follow HH:mm format");
+        }
 
-        int hours = Integer.parseInt(parts[0]);
-        int minutes = Integer.parseInt(parts[1]);
+        int hours = Integer.parseInt(time.substring(0, 2));
+        int minutes = Integer.parseInt(time.substring(3, 5));
+
+        if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+            throw new IllegalArgumentException("Invalid time: " + time);
+        }
 
         return hours * 60 + minutes;
     }

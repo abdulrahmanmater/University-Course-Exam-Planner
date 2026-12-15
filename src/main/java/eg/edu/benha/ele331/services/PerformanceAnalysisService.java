@@ -1,4 +1,3 @@
-
 package eg.edu.benha.ele331.services;
 
 import java.util.Random;
@@ -15,8 +14,11 @@ public class PerformanceAnalysisService {
 
     public long[] sortTimings(int n) {
 
-        Integer[] original = new Integer[n];
+        if (n <= 0) {
+            throw new IllegalArgumentException("n must be positive");
+        }
 
+        Integer[] original = new Integer[n];
         Random random = new Random();
 
         for (int i = 0; i < n; i++) {
@@ -45,26 +47,27 @@ public class PerformanceAnalysisService {
     }
 
     public double[] doublingRatios(long[] timings) {
+
+        if (timings == null) {
+            throw new IllegalArgumentException("Timings cannot be null");
+        }
+
         return DoublingRatio.compute(timings);
     }
 
     public String[] structureComparison(int n) {
 
+        if (n <= 0) {
+            throw new IllegalArgumentException("n must be positive");
+        }
+
         BST<Integer, Integer> bst = new BST<>();
         HashTable<Integer, Integer> hashTable = new HashTable<>();
-
-        Random random = new Random();
-
-        Integer[] keys = new Integer[n];
-
-        for (int i = 0; i < n; i++) {
-            keys[i] = random.nextInt(100000);
-        }
 
         long start = System.nanoTime();
 
         for (int i = 0; i < n; i++) {
-            bst.put(keys[i], keys[i]);
+            bst.put(i, i);
         }
 
         long bstInsertTime = System.nanoTime() - start;
@@ -72,7 +75,7 @@ public class PerformanceAnalysisService {
         start = System.nanoTime();
 
         for (int i = 0; i < n; i++) {
-            hashTable.put(keys[i], keys[i]);
+            hashTable.put(i, i);
         }
 
         long hashInsertTime = System.nanoTime() - start;
@@ -80,7 +83,7 @@ public class PerformanceAnalysisService {
         start = System.nanoTime();
 
         for (int i = 0; i < n; i++) {
-            bst.get(keys[i]);
+            bst.get(i);
         }
 
         long bstSearchTime = System.nanoTime() - start;
@@ -88,16 +91,16 @@ public class PerformanceAnalysisService {
         start = System.nanoTime();
 
         for (int i = 0; i < n; i++) {
-            hashTable.get(keys[i]);
+            hashTable.get(i);
         }
 
         long hashSearchTime = System.nanoTime() - start;
 
         return new String[] {
-                "BST Insertion: " + bstInsertTime + " ns",
-                "HashTable Insertion: " + hashInsertTime + " ns",
-                "BST Search: " + bstSearchTime + " ns",
-                "HashTable Search: " + hashSearchTime + " ns"
+            "BST Insertion: " + bstInsertTime + " ns",
+            "HashTable Insertion: " + hashInsertTime + " ns",
+            "BST Search: " + bstSearchTime + " ns",
+            "HashTable Search: " + hashSearchTime + " ns"
         };
     }
 }
