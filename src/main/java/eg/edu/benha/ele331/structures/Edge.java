@@ -22,6 +22,14 @@ public class Edge implements Comparable<Edge> {
         this.weight = weight;
     }
 
+    public int from() {
+        return from;
+    }
+
+    public int to() {
+        return to;
+    }
+
     public int either() {
         return from;
     }
@@ -39,7 +47,8 @@ public class Edge implements Comparable<Edge> {
     @Override
     public int compareTo(Edge that) {
         if (that == null) {
-            throw new IllegalArgumentException("Cannot compare to a null edge");
+            throw new IllegalArgumentException("Can't compare to a null edge");
         }
         return Double.compare(this.weight, that.weight);
     }
+}
