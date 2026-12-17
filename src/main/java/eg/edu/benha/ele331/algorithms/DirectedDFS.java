@@ -1,6 +1,7 @@
 package eg.edu.benha.ele331.algorithms;
 
-import eg.edu.benha.ele331.structures.DirectedGraph;
+import eg.edu.benha.ele331.structures.DirectedWeightedGraph;
+import eg.edu.benha.ele331.structures.Edge;
 
 public class DirectedDFS {
 
@@ -8,7 +9,7 @@ public class DirectedDFS {
     private final int[] edgeTo;
     private final int source;
 
-    public DirectedDFS(DirectedGraph graph, int source) {
+    public DirectedDFS(DirectedWeightedGraph graph, int source) {
 
         if (graph == null) {
             throw new IllegalArgumentException("Graph cannot be null");
@@ -30,11 +31,13 @@ public class DirectedDFS {
         dfs(graph, source);
     }
 
-    private void dfs(DirectedGraph graph, int v) {
+    private void dfs(DirectedWeightedGraph graph, int v) {
 
         marked[v] = true;
 
-        for (int w : graph.neighbors(v)) {
+        for (Edge edge : graph.adj(v)) {
+
+            int w = edge.to();
 
             if (!marked[w]) {
 
@@ -43,6 +46,11 @@ public class DirectedDFS {
                 dfs(graph, w);
             }
         }
+    }
+
+    public boolean visited(int vertex) {
+        validate(vertex);
+        return marked[vertex];
     }
 
     public boolean hasPathTo(int vertex) {
@@ -85,7 +93,7 @@ public class DirectedDFS {
         }
     }
 
-    private void validateSource(DirectedGraph graph, int source) {
+    private void validateSource(DirectedWeightedGraph graph, int source) {
 
         if (source < 0 || source >= graph.vertexCount()) {
             throw new IllegalArgumentException("Invalid source");
