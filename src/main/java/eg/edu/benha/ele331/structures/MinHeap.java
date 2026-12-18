@@ -1,9 +1,5 @@
-
 package eg.edu.benha.ele331.structures;
 
-/**
- * Data structure written from scratch; no java.util collections here.
- */
 public class MinHeap<T extends Comparable<T>> {
 
     private T[] pq;
@@ -17,11 +13,17 @@ public class MinHeap<T extends Comparable<T>> {
 
     @SuppressWarnings("unchecked")
     public MinHeap(int capacity) {
+        if (capacity < 0) {
+            throw new IllegalArgumentException("Capacity cannot be negative");
+        }
         pq = (T[]) new Comparable[capacity + 1];
         N = 0;
     }
 
     public void insert(T value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value cannot be null");
+        }
         if (N == pq.length - 1) {
             resize(2 * pq.length);
         }
@@ -36,7 +38,7 @@ public class MinHeap<T extends Comparable<T>> {
         T min = pq[1];
         exch(1, N--);
         sink(1);
-        pq[N + 1] = null; // prevent loitering
+        pq[N + 1] = null;
         if (N > 0 && N == (pq.length - 1) / 4) {
             resize(pq.length / 2);
         }
