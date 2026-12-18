@@ -9,6 +9,7 @@ import eg.edu.benha.ele331.algorithms.DoublingRatio;
 
 import eg.edu.benha.ele331.structures.BST;
 import eg.edu.benha.ele331.structures.HashTable;
+import eg.edu.benha.ele331.structures.LLRB;
 
 public class PerformanceAnalysisService {
 
@@ -62,6 +63,7 @@ public class PerformanceAnalysisService {
         }
 
         BST<Integer, Integer> bst = new BST<>();
+        LLRB<Integer, Integer> llrb = new LLRB<>();
         HashTable<Integer, Integer> hashTable = new HashTable<>();
 
         long start = System.nanoTime();
@@ -71,6 +73,14 @@ public class PerformanceAnalysisService {
         }
 
         long bstInsertTime = System.nanoTime() - start;
+
+        start = System.nanoTime();
+
+        for (int i = 0; i < n; i++) {
+            llrb.put(i, i);
+        }
+
+        long llrbInsertTime = System.nanoTime() - start;
 
         start = System.nanoTime();
 
@@ -91,6 +101,14 @@ public class PerformanceAnalysisService {
         start = System.nanoTime();
 
         for (int i = 0; i < n; i++) {
+            llrb.search(i);
+        }
+
+        long llrbSearchTime = System.nanoTime() - start;
+
+        start = System.nanoTime();
+
+        for (int i = 0; i < n; i++) {
             hashTable.get(i);
         }
 
@@ -98,8 +116,10 @@ public class PerformanceAnalysisService {
 
         return new String[] {
             "BST Insertion: " + bstInsertTime + " ns",
+            "LLRB Insertion: " + llrbInsertTime + " ns",
             "HashTable Insertion: " + hashInsertTime + " ns",
             "BST Search: " + bstSearchTime + " ns",
+            "LLRB Search: " + llrbSearchTime + " ns",
             "HashTable Search: " + hashSearchTime + " ns"
         };
     }
