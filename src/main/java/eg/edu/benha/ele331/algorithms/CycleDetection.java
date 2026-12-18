@@ -1,13 +1,14 @@
 package eg.edu.benha.ele331.algorithms;
 
-import eg.edu.benha.ele331.structures.DirectedGraph;
+import eg.edu.benha.ele331.structures.DirectedWeightedGraph;
+import eg.edu.benha.ele331.structures.Edge;
 
 /**
  * Static algorithm over our structures; no JavaFX, no file access.
  */
 public class CycleDetection {
 
-    public static boolean hasCycle(DirectedGraph graph) {
+    public static boolean hasCycle(DirectedWeightedGraph graph) {
         if (graph == null) {
             throw new IllegalArgumentException("Graph cannot be null");
         }
@@ -26,21 +27,23 @@ public class CycleDetection {
         return false;
     }
 
-    private static boolean dfs(DirectedGraph graph, int v, boolean[] marked, boolean[] onStack) {
+    private static boolean dfs(DirectedWeightedGraph graph, int v, boolean[] marked, boolean[] onStack) {
         onStack[v] = true;
         marked[v] = true;
 
-        for (int w : graph.neighbors(v)) {
-            if (!marked[w]) {
+        for (Edge edge : graph.adj(v)) {
+            int w = edge.to();
+
+            if (!marked[w]) { 
                 if (dfs(graph, w, marked, onStack)) {
                     return true;
                 }
-            } else if (onStack[w]) {
+            } else if (onStack[w]) { //marked and on stack means cycle 
                 return true;
             }
         }
 
-        onStack[v] = false;
+        onStack[v] = false; //marked and backtracking, so we remove it from the stack
         return false;
     }
 }
