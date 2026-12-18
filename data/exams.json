@@ -8,5 +8,150 @@
     "examId": "EX002",
     "courseId": "MTH201",
     "durationMinutes": 180
+  },
+  {
+    "examId": "EX003",
+    "courseId": "MTH101",
+    "durationMinutes": 180
+  },
+  {
+    "examId": "EX004",
+    "courseId": "MTH102",
+    "durationMinutes": 180
+  },
+  {
+    "examId": "EX005",
+    "courseId": "MTH202",
+    "durationMinutes": 120
+  },
+  {
+    "examId": "EX006",
+    "courseId": "MTH301",
+    "durationMinutes": 180
+  },
+  {
+    "examId": "EX007",
+    "courseId": "PHY101",
+    "durationMinutes": 120
+  },
+  {
+    "examId": "EX008",
+    "courseId": "PHY102",
+    "durationMinutes": 120
+  },
+  {
+    "examId": "EX009",
+    "courseId": "CE101",
+    "durationMinutes": 120
+  },
+  {
+    "examId": "EX010",
+    "courseId": "CE102",
+    "durationMinutes": 120
+  },
+  {
+    "examId": "EX011",
+    "courseId": "CE201",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX012",
+    "courseId": "CS201",
+    "durationMinutes": 120
+  },
+  {
+    "examId": "EX013",
+    "courseId": "DS201",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX014",
+    "courseId": "DS301",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX015",
+    "courseId": "ALG301",
+    "durationMinutes": 180
+  },
+  {
+    "examId": "EX016",
+    "courseId": "DB301",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX017",
+    "courseId": "SE301",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX018",
+    "courseId": "NET301",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX019",
+    "courseId": "AI401",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX020",
+    "courseId": "CS301",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX021",
+    "courseId": "CS302",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX022",
+    "courseId": "CS401",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX023",
+    "courseId": "CS402",
+    "durationMinutes": 120
+  },
+  {
+    "examId": "EX024",
+    "courseId": "EE101",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX025",
+    "courseId": "EE102",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX026",
+    "courseId": "EE201",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX027",
+    "courseId": "EE301",
+    "durationMinutes": 180
+  },
+  {
+    "examId": "EX028",
+    "courseId": "ME101",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX029",
+    "courseId": "ME201",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX030",
+    "courseId": "CV201",
+    "durationMinutes": 150
+  },
+  {
+    "examId": "EX031",
+    "courseId": "BME301",
+    "durationMinutes": 120
   }
 ]

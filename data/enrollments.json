@@ -8,5 +8,725 @@
     "studentId": "STU002",
     "courseId": "DS201",
     "semester": "2026-1"
+  },
+  {
+    "studentId": "STU001",
+    "courseId": "PHY101",
+    "semester": "2025-2"
+  },
+  {
+    "studentId": "STU001",
+    "courseId": "ENG201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU001",
+    "courseId": "MTH102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU002",
+    "courseId": "PHY101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU002",
+    "courseId": "ENG201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU002",
+    "courseId": "MTH102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU002",
+    "courseId": "MTH202",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU003",
+    "courseId": "MTH101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU003",
+    "courseId": "PHY101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU003",
+    "courseId": "CE101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU004",
+    "courseId": "MTH101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU004",
+    "courseId": "PHY101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU005",
+    "courseId": "CE101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU005",
+    "courseId": "ENG201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU005",
+    "courseId": "MTH102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU006",
+    "courseId": "PHY101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU006",
+    "courseId": "CE101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU006",
+    "courseId": "ENG201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU006",
+    "courseId": "MTH102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU007",
+    "courseId": "ENG201",
+    "semester": "2025-2"
+  },
+  {
+    "studentId": "STU007",
+    "courseId": "MTH102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU007",
+    "courseId": "PHY102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU008",
+    "courseId": "MTH101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU008",
+    "courseId": "PHY101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU009",
+    "courseId": "MTH102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU009",
+    "courseId": "PHY102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU009",
+    "courseId": "CS101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU010",
+    "courseId": "MTH202",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU010",
+    "courseId": "ENG301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU010",
+    "courseId": "MTH201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU010",
+    "courseId": "CE102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU011",
+    "courseId": "MTH201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU011",
+    "courseId": "CE102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU011",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU012",
+    "courseId": "CS101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU012",
+    "courseId": "MTH202",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU013",
+    "courseId": "ENG301",
+    "semester": "2025-2"
+  },
+  {
+    "studentId": "STU013",
+    "courseId": "MTH201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU013",
+    "courseId": "ME101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU014",
+    "courseId": "MTH202",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU014",
+    "courseId": "ENG301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU014",
+    "courseId": "MTH201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU014",
+    "courseId": "ME101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU015",
+    "courseId": "MTH201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU015",
+    "courseId": "EE101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU015",
+    "courseId": "MTH301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU016",
+    "courseId": "CE102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU016",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU017",
+    "courseId": "EE102",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU017",
+    "courseId": "EE201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU017",
+    "courseId": "MTH301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU018",
+    "courseId": "CS101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU018",
+    "courseId": "MTH202",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU018",
+    "courseId": "ENG301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU018",
+    "courseId": "MTH201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU019",
+    "courseId": "ME101",
+    "semester": "2025-2"
+  },
+  {
+    "studentId": "STU019",
+    "courseId": "ME201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU019",
+    "courseId": "MTH301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU020",
+    "courseId": "ALG301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU020",
+    "courseId": "DB301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU021",
+    "courseId": "NET301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU021",
+    "courseId": "CS302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU021",
+    "courseId": "DS301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU022",
+    "courseId": "MTH301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU022",
+    "courseId": "BME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU022",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU022",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU023",
+    "courseId": "MTH301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU023",
+    "courseId": "ME302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU023",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU024",
+    "courseId": "CV301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU024",
+    "courseId": "CV302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU025",
+    "courseId": "MTH301",
+    "semester": "2025-2"
+  },
+  {
+    "studentId": "STU025",
+    "courseId": "BME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU025",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU026",
+    "courseId": "DS301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU026",
+    "courseId": "AI401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU026",
+    "courseId": "CS301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU026",
+    "courseId": "NET302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU027",
+    "courseId": "EE302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU027",
+    "courseId": "BME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU027",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU028",
+    "courseId": "ME302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU028",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU029",
+    "courseId": "CV301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU029",
+    "courseId": "CV302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU029",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU030",
+    "courseId": "MTH301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU030",
+    "courseId": "BME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU030",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU030",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU031",
+    "courseId": "DS301",
+    "semester": "2025-2"
+  },
+  {
+    "studentId": "STU031",
+    "courseId": "AI401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU031",
+    "courseId": "CS301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU032",
+    "courseId": "CS301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU032",
+    "courseId": "NET302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU033",
+    "courseId": "SE302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU033",
+    "courseId": "SE401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU033",
+    "courseId": "CS401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU034",
+    "courseId": "EE401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU034",
+    "courseId": "BME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU034",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU034",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU035",
+    "courseId": "ME302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU035",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU035",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU036",
+    "courseId": "CV302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU036",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU037",
+    "courseId": "BME301",
+    "semester": "2025-2"
+  },
+  {
+    "studentId": "STU037",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU037",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU038",
+    "courseId": "SE401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU038",
+    "courseId": "CS401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU038",
+    "courseId": "CS402",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU038",
+    "courseId": "CS403",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU039",
+    "courseId": "CS401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU039",
+    "courseId": "CS402",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU039",
+    "courseId": "CS403",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU040",
+    "courseId": "EE302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU040",
+    "courseId": "BME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU041",
+    "courseId": "ME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU041",
+    "courseId": "ME302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU041",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU042",
+    "courseId": "CV301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU042",
+    "courseId": "CV302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU042",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU042",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU043",
+    "courseId": "EE301",
+    "semester": "2025-2"
+  },
+  {
+    "studentId": "STU043",
+    "courseId": "BME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU043",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU044",
+    "courseId": "CS402",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU044",
+    "courseId": "CS403",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU045",
+    "courseId": "CE401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU045",
+    "courseId": "MTH301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU045",
+    "courseId": "EE101",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU046",
+    "courseId": "EE302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU046",
+    "courseId": "BME301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU046",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU046",
+    "courseId": "DS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU047",
+    "courseId": "MTH301",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU047",
+    "courseId": "ME302",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU047",
+    "courseId": "CS201",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU048",
+    "courseId": "SE401",
+    "semester": "2026-1"
+  },
+  {
+    "studentId": "STU048",
+    "courseId": "CS401",
+    "semester": "2026-1"
   }
 ]

@@ -24,5 +24,854 @@
     "studentId": "STU003",
     "name": "Youssef Adel",
     "completedCourseIds": []
+  },
+  {
+    "studentId": "STU004",
+    "name": "Ahmed Fathy",
+    "completedCourseIds": []
+  },
+  {
+    "studentId": "STU005",
+    "name": "Nour El-Din",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101"
+    ]
+  },
+  {
+    "studentId": "STU006",
+    "name": "Salma Ibrahim",
+    "completedCourseIds": [
+      "MTH101"
+    ]
+  },
+  {
+    "studentId": "STU007",
+    "name": "Khaled Mostafa",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101"
+    ]
+  },
+  {
+    "studentId": "STU008",
+    "name": "Hana Youssef",
+    "completedCourseIds": []
+  },
+  {
+    "studentId": "STU009",
+    "name": "Mahmoud Ezzat",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201"
+    ]
+  },
+  {
+    "studentId": "STU010",
+    "name": "Aya Tarek",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101"
+    ]
+  },
+  {
+    "studentId": "STU011",
+    "name": "Karim Nabil",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301"
+    ]
+  },
+  {
+    "studentId": "STU012",
+    "name": "Dina Samir",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102"
+    ]
+  },
+  {
+    "studentId": "STU013",
+    "name": "Mohamed Ashraf",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202"
+    ]
+  },
+  {
+    "studentId": "STU014",
+    "name": "Rana Hossam",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101"
+    ]
+  },
+  {
+    "studentId": "STU015",
+    "name": "Amr Gamal",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301"
+    ]
+  },
+  {
+    "studentId": "STU016",
+    "name": "Farah Adel",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201"
+    ]
+  },
+  {
+    "studentId": "STU017",
+    "name": "Hussein Kamal",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101"
+    ]
+  },
+  {
+    "studentId": "STU018",
+    "name": "Menna Sherif",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102"
+    ]
+  },
+  {
+    "studentId": "STU019",
+    "name": "Ali Abdelrahman",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201"
+    ]
+  },
+  {
+    "studentId": "STU020",
+    "name": "Nada Fawzy",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201"
+    ]
+  },
+  {
+    "studentId": "STU021",
+    "name": "Tamer Magdy",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301"
+    ]
+  },
+  {
+    "studentId": "STU022",
+    "name": "Sara Hesham",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201"
+    ]
+  },
+  {
+    "studentId": "STU023",
+    "name": "Omar Farouk",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201"
+    ]
+  },
+  {
+    "studentId": "STU024",
+    "name": "Laila Nasser",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201",
+      "MTH301",
+      "CV201"
+    ]
+  },
+  {
+    "studentId": "STU025",
+    "name": "Yara Mahmoud",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201"
+    ]
+  },
+  {
+    "studentId": "STU026",
+    "name": "Hassan Aziz",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302"
+    ]
+  },
+  {
+    "studentId": "STU027",
+    "name": "Mona Reda",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201",
+      "MTH301",
+      "EE301"
+    ]
+  },
+  {
+    "studentId": "STU028",
+    "name": "Ibrahim Saleh",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201",
+      "MTH301",
+      "ME301"
+    ]
+  },
+  {
+    "studentId": "STU029",
+    "name": "Rania Fouad",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201",
+      "MTH301",
+      "CV201"
+    ]
+  },
+  {
+    "studentId": "STU030",
+    "name": "Mostafa Kamel",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201"
+    ]
+  },
+  {
+    "studentId": "STU031",
+    "name": "Nourhan Sameh",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302"
+    ]
+  },
+  {
+    "studentId": "STU032",
+    "name": "Ziad Emad",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302",
+      "DS301",
+      "SE301",
+      "AI401"
+    ]
+  },
+  {
+    "studentId": "STU033",
+    "name": "Alaa Hany",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302",
+      "DS301",
+      "SE301",
+      "AI401",
+      "CS301",
+      "NET302"
+    ]
+  },
+  {
+    "studentId": "STU034",
+    "name": "Marwan Ayman",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201",
+      "MTH301",
+      "EE301",
+      "EE302"
+    ]
+  },
+  {
+    "studentId": "STU035",
+    "name": "Heba Galal",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201",
+      "MTH301",
+      "ME301"
+    ]
+  },
+  {
+    "studentId": "STU036",
+    "name": "Sameh Osman",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201",
+      "MTH301",
+      "CV201",
+      "CV301"
+    ]
+  },
+  {
+    "studentId": "STU037",
+    "name": "Reem Wael",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201",
+      "MTH301",
+      "EE301"
+    ]
+  },
+  {
+    "studentId": "STU038",
+    "name": "Adham Fouad",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302",
+      "DS301",
+      "SE301",
+      "AI401",
+      "CS301",
+      "NET302",
+      "SE302"
+    ]
+  },
+  {
+    "studentId": "STU039",
+    "name": "Jana Ashraf",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302",
+      "DS301",
+      "SE301",
+      "AI401",
+      "CS301",
+      "NET302",
+      "SE302",
+      "SE401"
+    ]
+  },
+  {
+    "studentId": "STU040",
+    "name": "Bassem Nabil",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201",
+      "MTH301",
+      "EE301"
+    ]
+  },
+  {
+    "studentId": "STU041",
+    "name": "Dalia Mansour",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201",
+      "MTH301"
+    ]
+  },
+  {
+    "studentId": "STU042",
+    "name": "Sherif Hamdy",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201",
+      "MTH301",
+      "CV201"
+    ]
+  },
+  {
+    "studentId": "STU043",
+    "name": "Malak Tamer",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201",
+      "MTH301"
+    ]
+  },
+  {
+    "studentId": "STU044",
+    "name": "Fady George",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302",
+      "DS301",
+      "SE301",
+      "AI401",
+      "CS301",
+      "NET302",
+      "SE302",
+      "SE401",
+      "CS401"
+    ]
+  },
+  {
+    "studentId": "STU045",
+    "name": "Nesma Atef",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302",
+      "DS301",
+      "SE301",
+      "AI401",
+      "CS301",
+      "NET302",
+      "SE302",
+      "SE401",
+      "CS401",
+      "CS402",
+      "CS403"
+    ]
+  },
+  {
+    "studentId": "STU046",
+    "name": "Rami Khalil",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "EE101",
+      "EE102",
+      "EE201",
+      "MTH301",
+      "EE301"
+    ]
+  },
+  {
+    "studentId": "STU047",
+    "name": "Amina Wagdy",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "ME101",
+      "ME201"
+    ]
+  },
+  {
+    "studentId": "STU048",
+    "name": "Tarek Salah",
+    "completedCourseIds": [
+      "MTH101",
+      "PHY101",
+      "CE101",
+      "ENG201",
+      "MTH102",
+      "PHY102",
+      "CS101",
+      "MTH202",
+      "ENG301",
+      "MTH201",
+      "CE102",
+      "DS201",
+      "CS201",
+      "CE201",
+      "ALG301",
+      "DB301",
+      "NET301",
+      "CS302",
+      "DS301",
+      "SE301",
+      "AI401",
+      "CS301",
+      "NET302",
+      "SE302"
+    ]
   }
 ]

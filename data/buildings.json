@@ -30,5 +30,37 @@
   {
     "buildingId": "B08",
     "name": "Laboratories Building"
+  },
+  {
+    "buildingId": "B09",
+    "name": "Mechanical Engineering Building"
+  },
+  {
+    "buildingId": "B10",
+    "name": "Civil Engineering Building"
+  },
+  {
+    "buildingId": "B11",
+    "name": "Biomedical Engineering Building"
+  },
+  {
+    "buildingId": "B12",
+    "name": "Research and Innovation Center"
+  },
+  {
+    "buildingId": "B13",
+    "name": "Examination Halls"
+  },
+  {
+    "buildingId": "B14",
+    "name": "Cafeteria and Student Center"
+  },
+  {
+    "buildingId": "B15",
+    "name": "Sports Complex"
+  },
+  {
+    "buildingId": "B16",
+    "name": "Maintenance and Facilities"
   }
 ]

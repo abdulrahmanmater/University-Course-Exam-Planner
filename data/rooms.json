@@ -10,5 +10,113 @@
     "name": "Lab 3",
     "capacity": 40,
     "buildingId": "B08"
+  },
+  {
+    "roomId": "R03",
+    "name": "Hall B",
+    "capacity": 150,
+    "buildingId": "B06"
+  },
+  {
+    "roomId": "R04",
+    "name": "Hall C",
+    "capacity": 100,
+    "buildingId": "B06"
+  },
+  {
+    "roomId": "R05",
+    "name": "Lecture Hall 1",
+    "capacity": 200,
+    "buildingId": "B13"
+  },
+  {
+    "roomId": "R06",
+    "name": "Lecture Hall 2",
+    "capacity": 180,
+    "buildingId": "B13"
+  },
+  {
+    "roomId": "R07",
+    "name": "Exam Hall 1",
+    "capacity": 160,
+    "buildingId": "B13"
+  },
+  {
+    "roomId": "R08",
+    "name": "Exam Hall 2",
+    "capacity": 160,
+    "buildingId": "B13"
+  },
+  {
+    "roomId": "R09",
+    "name": "Computer Lab 1",
+    "capacity": 45,
+    "buildingId": "B03"
+  },
+  {
+    "roomId": "R10",
+    "name": "Computer Lab 2",
+    "capacity": 45,
+    "buildingId": "B03"
+  },
+  {
+    "roomId": "R11",
+    "name": "Networks Lab",
+    "capacity": 35,
+    "buildingId": "B03"
+  },
+  {
+    "roomId": "R12",
+    "name": "Electronics Lab",
+    "capacity": 40,
+    "buildingId": "B04"
+  },
+  {
+    "roomId": "R13",
+    "name": "Circuits Lab",
+    "capacity": 40,
+    "buildingId": "B04"
+  },
+  {
+    "roomId": "R14",
+    "name": "Power Systems Lab",
+    "capacity": 30,
+    "buildingId": "B04"
+  },
+  {
+    "roomId": "R15",
+    "name": "Mechanics Lab",
+    "capacity": 35,
+    "buildingId": "B09"
+  },
+  {
+    "roomId": "R16",
+    "name": "Thermodynamics Lab",
+    "capacity": 30,
+    "buildingId": "B09"
+  },
+  {
+    "roomId": "R17",
+    "name": "Materials Lab",
+    "capacity": 30,
+    "buildingId": "B10"
+  },
+  {
+    "roomId": "R18",
+    "name": "Biomedical Lab",
+    "capacity": 25,
+    "buildingId": "B11"
+  },
+  {
+    "roomId": "R19",
+    "name": "Research Seminar Room",
+    "capacity": 60,
+    "buildingId": "B12"
+  },
+  {
+    "roomId": "R20",
+    "name": "Design Studio",
+    "capacity": 50,
+    "buildingId": "B12"
   }
 ]

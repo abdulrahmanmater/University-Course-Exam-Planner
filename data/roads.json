@@ -58,5 +58,95 @@
     "fromBuildingId": "B07",
     "toBuildingId": "B08",
     "distance": 125
+  },
+  {
+    "fromBuildingId": "B02",
+    "toBuildingId": "B09",
+    "distance": 150
+  },
+  {
+    "fromBuildingId": "B03",
+    "toBuildingId": "B09",
+    "distance": 120
+  },
+  {
+    "fromBuildingId": "B03",
+    "toBuildingId": "B10",
+    "distance": 140
+  },
+  {
+    "fromBuildingId": "B04",
+    "toBuildingId": "B10",
+    "distance": 110
+  },
+  {
+    "fromBuildingId": "B04",
+    "toBuildingId": "B11",
+    "distance": 130
+  },
+  {
+    "fromBuildingId": "B08",
+    "toBuildingId": "B11",
+    "distance": 100
+  },
+  {
+    "fromBuildingId": "B05",
+    "toBuildingId": "B12",
+    "distance": 160
+  },
+  {
+    "fromBuildingId": "B08",
+    "toBuildingId": "B12",
+    "distance": 120
+  },
+  {
+    "fromBuildingId": "B09",
+    "toBuildingId": "B12",
+    "distance": 180
+  },
+  {
+    "fromBuildingId": "B06",
+    "toBuildingId": "B13",
+    "distance": 70
+  },
+  {
+    "fromBuildingId": "B08",
+    "toBuildingId": "B13",
+    "distance": 85
+  },
+  {
+    "fromBuildingId": "B07",
+    "toBuildingId": "B14",
+    "distance": 90
+  },
+  {
+    "fromBuildingId": "B13",
+    "toBuildingId": "B14",
+    "distance": 60
+  },
+  {
+    "fromBuildingId": "B07",
+    "toBuildingId": "B15",
+    "distance": 150
+  },
+  {
+    "fromBuildingId": "B14",
+    "toBuildingId": "B15",
+    "distance": 110
+  },
+  {
+    "fromBuildingId": "B10",
+    "toBuildingId": "B16",
+    "distance": 130
+  },
+  {
+    "fromBuildingId": "B09",
+    "toBuildingId": "B16",
+    "distance": 170
+  },
+  {
+    "fromBuildingId": "B15",
+    "toBuildingId": "B16",
+    "distance": 140
   }
 ]

@@ -94,5 +94,283 @@
       "ALG301",
       "MTH201"
     ]
+  },
+  {
+    "courseId": "MTH102",
+    "code": "MTH102",
+    "name": "Calculus II",
+    "prerequisiteCourseIds": [
+      "MTH101"
+    ]
+  },
+  {
+    "courseId": "MTH202",
+    "code": "MTH202",
+    "name": "Linear Algebra and Vector Geometry",
+    "prerequisiteCourseIds": [
+      "MTH101"
+    ]
+  },
+  {
+    "courseId": "MTH301",
+    "code": "MTH301",
+    "name": "Differential Equations",
+    "prerequisiteCourseIds": [
+      "MTH102"
+    ]
+  },
+  {
+    "courseId": "PHY101",
+    "code": "PHY101",
+    "name": "Engineering Physics I",
+    "prerequisiteCourseIds": []
+  },
+  {
+    "courseId": "PHY102",
+    "code": "PHY102",
+    "name": "Engineering Physics II",
+    "prerequisiteCourseIds": [
+      "PHY101",
+      "MTH101"
+    ]
+  },
+  {
+    "courseId": "CE102",
+    "code": "CE102",
+    "name": "Digital Logic Design",
+    "prerequisiteCourseIds": [
+      "CE101"
+    ]
+  },
+  {
+    "courseId": "CE201",
+    "code": "CE201",
+    "name": "Computer Organization and Architecture",
+    "prerequisiteCourseIds": [
+      "CE102"
+    ]
+  },
+  {
+    "courseId": "CS301",
+    "code": "CS301",
+    "name": "Operating Systems",
+    "prerequisiteCourseIds": [
+      "DS201",
+      "CE201"
+    ]
+  },
+  {
+    "courseId": "CS302",
+    "code": "CS302",
+    "name": "Computer Graphics",
+    "prerequisiteCourseIds": [
+      "DS201",
+      "MTH202"
+    ]
+  },
+  {
+    "courseId": "CS401",
+    "code": "CS401",
+    "name": "Machine Learning",
+    "prerequisiteCourseIds": [
+      "AI401",
+      "MTH202"
+    ]
+  },
+  {
+    "courseId": "CS402",
+    "code": "CS402",
+    "name": "Computer and Network Security",
+    "prerequisiteCourseIds": [
+      "NET301",
+      "CS301"
+    ]
+  },
+  {
+    "courseId": "CS403",
+    "code": "CS403",
+    "name": "Compiler Design",
+    "prerequisiteCourseIds": [
+      "ALG301",
+      "CS201"
+    ]
+  },
+  {
+    "courseId": "SE302",
+    "code": "SE302",
+    "name": "Software Design and Architecture",
+    "prerequisiteCourseIds": [
+      "SE301"
+    ]
+  },
+  {
+    "courseId": "SE401",
+    "code": "SE401",
+    "name": "Software Testing and Quality Assurance",
+    "prerequisiteCourseIds": [
+      "SE301"
+    ]
+  },
+  {
+    "courseId": "NET302",
+    "code": "NET302",
+    "name": "Network Protocols and Security",
+    "prerequisiteCourseIds": [
+      "NET301"
+    ]
+  },
+  {
+    "courseId": "CE401",
+    "code": "CE401",
+    "name": "Graduation Project I",
+    "prerequisiteCourseIds": [
+      "SE301"
+    ]
+  },
+  {
+    "courseId": "CE402",
+    "code": "CE402",
+    "name": "Graduation Project II",
+    "prerequisiteCourseIds": [
+      "CE401"
+    ]
+  },
+  {
+    "courseId": "EE101",
+    "code": "EE101",
+    "name": "Electrical Circuits I",
+    "prerequisiteCourseIds": [
+      "PHY101",
+      "MTH101"
+    ]
+  },
+  {
+    "courseId": "EE102",
+    "code": "EE102",
+    "name": "Electrical Circuits II",
+    "prerequisiteCourseIds": [
+      "EE101",
+      "MTH102"
+    ]
+  },
+  {
+    "courseId": "EE201",
+    "code": "EE201",
+    "name": "Electronics I",
+    "prerequisiteCourseIds": [
+      "EE101",
+      "PHY102"
+    ]
+  },
+  {
+    "courseId": "EE301",
+    "code": "EE301",
+    "name": "Signals and Systems",
+    "prerequisiteCourseIds": [
+      "MTH301",
+      "EE102"
+    ]
+  },
+  {
+    "courseId": "EE302",
+    "code": "EE302",
+    "name": "Control Systems",
+    "prerequisiteCourseIds": [
+      "EE301",
+      "MTH202"
+    ]
+  },
+  {
+    "courseId": "EE401",
+    "code": "EE401",
+    "name": "Power Systems Analysis",
+    "prerequisiteCourseIds": [
+      "EE302"
+    ]
+  },
+  {
+    "courseId": "ME101",
+    "code": "ME101",
+    "name": "Engineering Mechanics",
+    "prerequisiteCourseIds": [
+      "PHY101",
+      "MTH101"
+    ]
+  },
+  {
+    "courseId": "ME201",
+    "code": "ME201",
+    "name": "Engineering Thermodynamics",
+    "prerequisiteCourseIds": [
+      "PHY102",
+      "MTH102"
+    ]
+  },
+  {
+    "courseId": "ME301",
+    "code": "ME301",
+    "name": "Fluid Mechanics",
+    "prerequisiteCourseIds": [
+      "ME201",
+      "MTH301"
+    ]
+  },
+  {
+    "courseId": "ME302",
+    "code": "ME302",
+    "name": "Machine Design",
+    "prerequisiteCourseIds": [
+      "ME101",
+      "MTH202"
+    ]
+  },
+  {
+    "courseId": "CV201",
+    "code": "CV201",
+    "name": "Structural Analysis",
+    "prerequisiteCourseIds": [
+      "ME101",
+      "MTH102"
+    ]
+  },
+  {
+    "courseId": "CV301",
+    "code": "CV301",
+    "name": "Reinforced Concrete Design",
+    "prerequisiteCourseIds": [
+      "CV201"
+    ]
+  },
+  {
+    "courseId": "CV302",
+    "code": "CV302",
+    "name": "Geotechnical Engineering",
+    "prerequisiteCourseIds": [
+      "CV201",
+      "ME201"
+    ]
+  },
+  {
+    "courseId": "BME301",
+    "code": "BME301",
+    "name": "Biomedical Instrumentation",
+    "prerequisiteCourseIds": [
+      "EE201",
+      "PHY102"
+    ]
+  },
+  {
+    "courseId": "ENG201",
+    "code": "ENG201",
+    "name": "Technical Writing and Communication",
+    "prerequisiteCourseIds": []
+  },
+  {
+    "courseId": "ENG301",
+    "code": "ENG301",
+    "name": "Engineering Economics",
+    "prerequisiteCourseIds": [
+      "MTH101"
+    ]
   }
 ]
