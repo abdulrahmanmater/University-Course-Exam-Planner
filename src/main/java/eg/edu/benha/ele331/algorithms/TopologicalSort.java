@@ -1,14 +1,12 @@
 package eg.edu.benha.ele331.algorithms;
 
-import eg.edu.benha.ele331.structures.DirectedGraph;
+import eg.edu.benha.ele331.structures.DirectedWeightedGraph;
+import eg.edu.benha.ele331.structures.Edge;
 import eg.edu.benha.ele331.structures.Stack;
 
-/**
- * Static algorithm over our structures; no JavaFX, no file access.
- */
 public class TopologicalSort {
 
-    public static int[] sort(DirectedGraph graph) {
+    public static int[] sort(DirectedWeightedGraph graph) {
         if (graph == null) {
             throw new IllegalArgumentException("Graph cannot be null");
         }
@@ -31,17 +29,18 @@ public class TopologicalSort {
         return order;
     }
 
-    private static void dfs(DirectedGraph graph, int v, boolean[] marked,
+    private static void dfs(DirectedWeightedGraph graph, int v, boolean[] marked,
                             boolean[] onStack, Stack<Integer> reversePostorder) {
         onStack[v] = true;
         marked[v] = true;
 
-        for (int w : graph.neighbors(v)) {
-            if (onStack[w]) {
-                throw new IllegalArgumentException("Graph contains a directed cycle; topological sort is impossible.");
-            }
+        for (Edge edge : graph.adj(v)) {
+            int w = edge.to();
+
             if (!marked[w]) {
                 dfs(graph, w, marked, onStack, reversePostorder);
+            } else if (onStack[w]) {
+                throw new IllegalArgumentException("Graph contains a directed cycle; topological sort is impossible.");
             }
         }
 
