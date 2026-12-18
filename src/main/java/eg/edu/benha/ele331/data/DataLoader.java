@@ -27,72 +27,77 @@ public class DataLoader {
     public static synchronized void loadAll(String dataDirectory)
             throws JsonError {
 
-        Path directory;
-
         try {
-            directory = Paths.get(dataDirectory);
-        } catch (InvalidPathException | NullPointerException e) {
-            throw new JsonError(
-                "Invalid data directory path",
-                String.valueOf(dataDirectory),
-                0,
-                0
+            Path directory;
+
+            try {
+                directory = Paths.get(dataDirectory);
+            } catch (InvalidPathException | NullPointerException e) {
+                throw new JsonError(
+                    "Invalid data directory path",
+                    String.valueOf(dataDirectory),
+                    0,
+                    0
+                );
+            }
+
+            Course[] courses = CoursesLoader.load(
+                directory.resolve("courses.json").toString()
             );
+
+            Student[] students = StudentsLoader.load(
+                directory.resolve("students.json").toString()
+            );
+
+            Enrollment[] enrollments = EnrollmentsLoader.load(
+                directory.resolve("enrollments.json").toString()
+            );
+
+            Building[] buildings = BuildingsLoader.load(
+                directory.resolve("buildings.json").toString()
+            );
+
+            Road[] roads = RoadsLoader.load(
+                directory.resolve("roads.json").toString()
+            );
+
+            Room[] rooms = RoomsLoader.load(
+                directory.resolve("rooms.json").toString()
+            );
+
+            ExamSlot[] examSlots = ExamSlotsLoader.load(
+                directory.resolve("exam_slots.json").toString()
+            );
+
+            Exam[] exams = ExamsLoader.load(
+                directory.resolve("exams.json").toString()
+            );
+
+            DataValidator.validate(
+                courses,
+                students,
+                enrollments,
+                buildings,
+                roads,
+                rooms,
+                examSlots,
+                exams
+            );
+
+            data = new DataSet(
+                courses,
+                students,
+                enrollments,
+                buildings,
+                roads,
+                rooms,
+                examSlots,
+                exams
+            );
+        } catch (JsonError | RuntimeException error) {
+            data = DataSet.empty();
+            throw error;
         }
-
-        Course[] courses = CoursesLoader.load(
-            directory.resolve("courses.json").toString()
-        );
-
-        Student[] students = StudentsLoader.load(
-            directory.resolve("students.json").toString()
-        );
-
-        Enrollment[] enrollments = EnrollmentsLoader.load(
-            directory.resolve("enrollments.json").toString()
-        );
-
-        Building[] buildings = BuildingsLoader.load(
-            directory.resolve("buildings.json").toString()
-        );
-
-        Road[] roads = RoadsLoader.load(
-            directory.resolve("roads.json").toString()
-        );
-
-        Room[] rooms = RoomsLoader.load(
-            directory.resolve("rooms.json").toString()
-        );
-
-        ExamSlot[] examSlots = ExamSlotsLoader.load(
-            directory.resolve("exam_slots.json").toString()
-        );
-
-        Exam[] exams = ExamsLoader.load(
-            directory.resolve("exams.json").toString()
-        );
-
-        DataValidator.validate(
-            courses,
-            students,
-            enrollments,
-            buildings,
-            roads,
-            rooms,
-            examSlots,
-            exams
-        );
-
-        data = new DataSet(
-            courses,
-            students,
-            enrollments,
-            buildings,
-            roads,
-            rooms,
-            examSlots,
-            exams
-        );
     }
 
     public static Course[] courses() {
