@@ -3,13 +3,13 @@ package eg.edu.benha.ele331.algorithms;
 
 import eg.edu.benha.ele331.structures.UndirectedWeightedGraph;
 import eg.edu.benha.ele331.structures.Edge;
+import eg.edu.benha.ele331.structures.Queue;
 
 public class BFS {
 
     private final boolean[] marked;
     private final int[] edgeTo;
     private final int[] distTo;
-    private final int source;
 
     public BFS(
             UndirectedWeightedGraph graph, int source) {
@@ -17,8 +17,6 @@ public class BFS {
         if (source < 0 || source >= graph.vertexCount()) {
             throw new IllegalArgumentException("Invalid source");
         }
-
-        this.source = source;
 
         int V = graph.vertexCount();
 
@@ -36,36 +34,33 @@ public class BFS {
 
     private void bfs(UndirectedWeightedGraph graph, int source) {
 
-        int[] queue = new int[graph.vertexCount()];
+       Queue<Integer> queue = new Queue<>();
 
-        int head = 0;
-        int tail = 0;
+       marked[source] = true;
+       distTo[source] = 0;
 
-        marked[source] = true;
-        distTo[source] = 0;
+       queue.enqueue(source);
 
-        queue[tail++] = source;
+       while (!queue.isEmpty()) {
 
-        while (head < tail) {
+           int v = queue.dequeue();
 
-            int v = queue[head++];
+           for (Edge edge : graph.adj(v)) {
 
-            for (Edge edge : graph.adj(v)) {
+               int w = edge.other(v);
 
-                int w = edge.other(v);
+               if (!marked[w]) {
 
-                if (!marked[w]) {
+                   marked[w] = true;
 
-                    marked[w] = true;
+                   edgeTo[w] = v;
+                   distTo[w] = distTo[v] + 1;
 
-                    edgeTo[w] = v;
-                    distTo[w] = distTo[v] + 1;
-
-                    queue[tail++] = w;
-                }
-            }
-        }
-    }
+                   queue.enqueue(w);
+               }
+           }
+       }
+   }
 
     public boolean hasPathTo(int vertex) {
         validate(vertex);
