@@ -146,6 +146,11 @@
     -fx-min-height: 92;
 }
 
+.summary-card.wide-summary-card {
+    -fx-pref-width: 230;
+    -fx-min-width: 230;
+}
+
 .summary-value {
     -fx-font-size: 26px;
     -fx-font-weight: bold;
