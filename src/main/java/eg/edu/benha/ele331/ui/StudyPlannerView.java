@@ -1,3 +1,4 @@
+
 package eg.edu.benha.ele331.ui;
 
 import eg.edu.benha.ele331.data.DataLoader;
@@ -23,25 +24,24 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * JavaFX screen: shows the course and exam information that can support study
- * planning. It does not generate plans or persist study sessions because the
- * project does not provide those features yet.
- */
 public class StudyPlannerView extends VBox {
 
     private final StudyPlannerService service;
+
     private final VBox content = new VBox();
     private final ScrollPane scrollPane = new ScrollPane(content);
     private final ComboBox<Student> studentSelector = new ComboBox<>();
 
     private boolean updatingStudentSelector;
     private String selectedStudentId;
+
     private final List<Course> courses = new ArrayList<>();
     private final List<Student> students = new ArrayList<>();
     private final List<Enrollment> enrollments = new ArrayList<>();
     private final List<Exam> exams = new ArrayList<>();
+
     private final Map<String, Course> coursesById = new HashMap<>();
+
     private Student currentStudent;
 
     public StudyPlannerView() {
@@ -60,21 +60,26 @@ public class StudyPlannerView extends VBox {
         scrollPane.setFitToWidth(true);
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
 
         configureStudentSelector();
+
         getChildren().add(scrollPane);
+
         refresh();
     }
 
     private void configureStudentSelector() {
         studentSelector.getStyleClass().add("student-selector");
+
         studentSelector.setConverter(new StringConverter<Student>() {
             @Override
             public String toString(Student student) {
                 if (student == null) {
                     return "";
                 }
+
                 return safeText(student.name(), "Unnamed student")
                         + " (" + safeText(student.studentId(), "Unknown ID") + ")";
             }
@@ -84,12 +89,18 @@ public class StudyPlannerView extends VBox {
                 return null;
             }
         });
+
         studentSelector.setOnAction(event -> {
             if (updatingStudentSelector) {
                 return;
             }
+
             Student selected = studentSelector.getValue();
-            selectedStudentId = selected == null ? null : selected.studentId();
+
+            selectedStudentId = selected == null
+                    ? null
+                    : selected.studentId();
+
             refresh();
         });
     }
@@ -102,7 +113,9 @@ public class StudyPlannerView extends VBox {
 
     private void loadData() {
         courses.clear();
+
         Course[] loadedCourses = DataLoader.courses();
+
         if (loadedCourses != null) {
             for (Course course : loadedCourses) {
                 if (course != null) {
@@ -112,6 +125,7 @@ public class StudyPlannerView extends VBox {
         }
 
         coursesById.clear();
+
         for (Course course : courses) {
             if (course.courseId() != null) {
                 coursesById.put(course.courseId(), course);
@@ -119,7 +133,9 @@ public class StudyPlannerView extends VBox {
         }
 
         students.clear();
+
         Student[] loadedStudents = DataLoader.students();
+
         if (loadedStudents != null) {
             for (Student student : loadedStudents) {
                 if (student != null) {
@@ -129,7 +145,9 @@ public class StudyPlannerView extends VBox {
         }
 
         enrollments.clear();
+
         Enrollment[] loadedEnrollments = DataLoader.enrollments();
+
         if (loadedEnrollments != null) {
             for (Enrollment enrollment : loadedEnrollments) {
                 if (enrollment != null) {
@@ -139,7 +157,9 @@ public class StudyPlannerView extends VBox {
         }
 
         exams.clear();
+
         Exam[] loadedExams = DataLoader.exams();
+
         if (loadedExams != null) {
             for (Exam exam : loadedExams) {
                 if (exam != null) {
@@ -151,6 +171,7 @@ public class StudyPlannerView extends VBox {
 
     private void updateSelectedStudent() {
         Student desired = null;
+
         for (Student student : students) {
             if (student.studentId() != null
                     && student.studentId().equals(selectedStudentId)) {
@@ -158,17 +179,23 @@ public class StudyPlannerView extends VBox {
                 break;
             }
         }
+
         if (desired == null && !students.isEmpty()) {
             desired = students.get(0);
         }
 
         currentStudent = desired;
-        selectedStudentId = desired == null ? null : desired.studentId();
+
+        selectedStudentId = desired == null
+                ? null
+                : desired.studentId();
 
         updatingStudentSelector = true;
+
         studentSelector.getItems().setAll(students);
         studentSelector.setValue(desired);
         studentSelector.setDisable(students.isEmpty());
+
         updatingStudentSelector = false;
     }
 
@@ -178,34 +205,55 @@ public class StudyPlannerView extends VBox {
         int coursesWithExams = courseIdsWithExams().size();
 
         content.getChildren().clear();
-        content.getChildren().add(buildHeaderSection());
-        content.getChildren().add(buildSupportCard());
-        content.getChildren().add(buildSummaryRow(completedCount, enrolledCount, coursesWithExams));
-        content.getChildren().add(buildStudentCard());
-        content.getChildren().add(buildPlanningRow());
-        content.getChildren().add(buildStudySessionsCard());
+
+        content.getChildren().addAll(
+                buildHeaderSection(),
+                buildSupportCard(),
+                buildSummaryRow(
+                        completedCount,
+                        enrolledCount,
+                        coursesWithExams
+                ),
+                buildStudentCard(),
+                buildPlanningRow(),
+                buildStudySessionsCard()
+        );
     }
+
+    // --------------------------------------------------
+    // Header
+    // --------------------------------------------------
 
     private VBox buildHeaderSection() {
         Label heading = new Label("Study Planner");
         heading.getStyleClass().add("dashboard-heading");
 
         Label description = new Label(
-                "Review the course and exam information currently available for planning. "
-                        + "This screen shows data-backed context only; it does not generate "
-                        + "optimized plans or save study sessions."
+                "Review the course and exam information currently available "
+                        + "for planning. This screen shows data-backed context only; "
+                        + "it does not generate optimized plans or save study sessions."
         );
+
         description.getStyleClass().add("dashboard-description");
         description.setWrapText(true);
 
         VBox section = new VBox(6, heading, description);
         section.getStyleClass().add("dashboard-heading-section");
+
         return section;
     }
 
+    // --------------------------------------------------
+    // Current Support
+    // --------------------------------------------------
+
     private VBox buildSupportCard() {
         VBox card = new VBox();
-        card.getStyleClass().addAll("dashboard-card", "exam-scheduling-card");
+        card.getStyleClass().addAll(
+                "dashboard-card",
+                "exam-scheduling-card"
+        );
+
         card.setMaxWidth(Double.MAX_VALUE);
 
         Label title = new Label("Current Support");
@@ -221,38 +269,73 @@ public class StudyPlannerView extends VBox {
                 "The loaded data can show completed courses, recorded enrollments, "
                         + "direct prerequisite context, and exam records with durations."
         );
+
         summary.getStyleClass().add("scheduling-text");
         summary.setWrapText(true);
 
         Label missing = new Label(
                 "Study sessions, task completion, priorities, deadlines, exam dates, "
-                        + "date-based preparation planning, and persistence are not available "
-                        + "in the current project."
+                        + "date-based preparation planning, and persistence are not "
+                        + "available in the current project."
         );
+
         missing.getStyleClass().add("scheduling-meta");
         missing.setWrapText(true);
 
-        card.getChildren().addAll(titleRow, summary, missing);
+        card.getChildren().addAll(
+                titleRow,
+                summary,
+                missing
+        );
+
         return card;
     }
 
-    private FlowPane buildSummaryRow(int completedCount, int enrolledCount, int coursesWithExams) {
+    // --------------------------------------------------
+    // Summary
+    // --------------------------------------------------
+
+    private FlowPane buildSummaryRow(
+            int completedCount,
+            int enrolledCount,
+            int coursesWithExams
+    ) {
         FlowPane row = new FlowPane();
+
         row.getStyleClass().add("summary-row");
         row.setHgap(12);
         row.setVgap(12);
 
         row.getChildren().addAll(
-                buildSummaryCard("Total Courses", String.valueOf(courses.size())),
-                buildSummaryCard("Completed by Student", String.valueOf(completedCount)),
-                buildSummaryCard("Enrolled Courses", String.valueOf(enrolledCount)),
-                buildSummaryCard("Courses with Exams", String.valueOf(coursesWithExams)),
-                buildSummaryCard("Study Sessions", "Not available")
+                buildSummaryCard(
+                        "Total Courses",
+                        String.valueOf(courses.size())
+                ),
+                buildSummaryCard(
+                        "Completed by Student",
+                        String.valueOf(completedCount)
+                ),
+                buildSummaryCard(
+                        "Enrolled Courses",
+                        String.valueOf(enrolledCount)
+                ),
+                buildSummaryCard(
+                        "Courses with Exams",
+                        String.valueOf(coursesWithExams)
+                ),
+                buildSummaryCard(
+                        "Study Sessions",
+                        "Not available"
+                )
         );
+
         return row;
     }
 
-    private VBox buildSummaryCard(String labelText, String valueText) {
+    private VBox buildSummaryCard(
+            String labelText,
+            String valueText
+    ) {
         Label value = new Label(valueText);
         value.getStyleClass().add("summary-value");
 
@@ -261,13 +344,20 @@ public class StudyPlannerView extends VBox {
         label.setWrapText(true);
 
         VBox card = new VBox(6, value, label);
+
         card.getStyleClass().add("summary-card");
         card.setAlignment(Pos.CENTER_LEFT);
+
         return card;
     }
 
+    // --------------------------------------------------
+    // Student Context
+    // --------------------------------------------------
+
     private VBox buildStudentCard() {
         VBox card = new VBox();
+
         card.getStyleClass().add("dashboard-card");
         card.setMaxWidth(Double.MAX_VALUE);
 
@@ -275,8 +365,10 @@ public class StudyPlannerView extends VBox {
         title.getStyleClass().add("section-title");
 
         Label caption = new Label(
-                "Planning context is shown for the selected student using recorded data only."
+                "Planning context is shown for the selected student "
+                        + "using recorded data only."
         );
+
         caption.getStyleClass().add("section-caption");
         caption.setWrapText(true);
 
@@ -284,39 +376,54 @@ public class StudyPlannerView extends VBox {
 
         if (students.isEmpty()) {
             Label empty = new Label(
-                    "No student data is loaded. Completed-course and enrollment context "
-                            + "cannot be shown."
+                    "No student data is loaded. Completed-course and "
+                            + "enrollment context cannot be shown."
             );
+
             empty.getStyleClass().add("empty-state");
             empty.setWrapText(true);
+
             card.getChildren().add(empty);
+
             return card;
         }
 
         Label viewingAs = new Label("Viewing as:");
         viewingAs.getStyleClass().add("student-label");
 
-        HBox selectorRow = new HBox(10, viewingAs, studentSelector);
+        HBox selectorRow = new HBox(
+                10,
+                viewingAs,
+                studentSelector
+        );
+
         selectorRow.getStyleClass().add("courses-student-row");
         selectorRow.setAlignment(Pos.CENTER_LEFT);
 
         Label completed = new Label(completedCoursesText());
+
         completed.getStyleClass().add("student-completed");
         completed.setWrapText(true);
 
-        card.getChildren().addAll(selectorRow, completed);
-        card.getChildren().add(buildEnrollmentsSection());
+        card.getChildren().addAll(
+                selectorRow,
+                completed,
+                buildEnrollmentsSection()
+        );
+
         return card;
     }
 
     private VBox buildEnrollmentsSection() {
         VBox section = new VBox(5);
+
         section.getStyleClass().add("course-list");
 
         Label enrollmentsLabel = new Label("Recorded enrollments:");
         enrollmentsLabel.getStyleClass().add("detail-label");
 
         List<Enrollment> studentEnrollments = new ArrayList<>();
+
         for (Enrollment enrollment : enrollments) {
             if (currentStudent != null
                     && currentStudent.studentId() != null
@@ -326,39 +433,62 @@ public class StudyPlannerView extends VBox {
         }
 
         if (studentEnrollments.isEmpty()) {
-            Label empty = new Label("No enrollment records for this student.");
+            Label empty = new Label(
+                    "No enrollment records for this student."
+            );
+
             empty.getStyleClass().add("empty-state");
-            section.getChildren().addAll(enrollmentsLabel, empty);
+
+            section.getChildren().addAll(
+                    enrollmentsLabel,
+                    empty
+            );
+
             return section;
         }
 
         section.getChildren().add(enrollmentsLabel);
+
         for (Enrollment enrollment : studentEnrollments) {
             Course course = coursesById.get(enrollment.courseId());
-            String codeText = courseCodeText(enrollment.courseId(), course);
-            String nameText = courseNameText(enrollment.courseId(), course);
 
-            Label code = new Label(codeText);
+            Label code = new Label(
+                    courseCodeText(enrollment.courseId(), course)
+            );
+
             code.getStyleClass().add("course-code");
 
-            Label name = new Label(nameText);
+            Label name = new Label(
+                    courseNameText(enrollment.courseId(), course)
+            );
+
             name.getStyleClass().add("course-name");
             name.setWrapText(true);
+
             HBox.setHgrow(name, Priority.ALWAYS);
 
             Label semester = new Label(
-                    "Semester: " + safeText(enrollment.semester(), "Not specified")
+                    "Semester: "
+                            + safeText(enrollment.semester(), "Not specified")
             );
+
             semester.getStyleClass().add("course-prerequisites");
 
             HBox top = new HBox(8, code, name);
             top.setAlignment(Pos.CENTER_LEFT);
+
             VBox row = new VBox(3, top, semester);
             row.getStyleClass().add("course-row");
+
             section.getChildren().add(row);
         }
+
         return section;
     }
+
+    // --------------------------------------------------
+    // Planning Context
+    // --------------------------------------------------
 
     private HBox buildPlanningRow() {
         VBox courseCard = buildCourseContextCard();
@@ -366,18 +496,30 @@ public class StudyPlannerView extends VBox {
 
         courseCard.setMaxWidth(Double.MAX_VALUE);
         courseCard.setMinWidth(0);
+
         HBox.setHgrow(courseCard, Priority.ALWAYS);
 
         examCard.setPrefWidth(340);
         examCard.setMinWidth(280);
 
-        HBox row = new HBox(20, courseCard, examCard);
+        HBox row = new HBox(
+                20,
+                courseCard,
+                examCard
+        );
+
         row.getStyleClass().add("exams-layout-row");
+
         return row;
     }
 
+    // --------------------------------------------------
+    // Course Context
+    // --------------------------------------------------
+
     private VBox buildCourseContextCard() {
         VBox card = new VBox();
+
         card.getStyleClass().add("dashboard-card");
         card.setMaxWidth(Double.MAX_VALUE);
 
@@ -391,97 +533,173 @@ public class StudyPlannerView extends VBox {
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
         Label caption = new Label(
-                "Informational status from recorded completed courses and direct "
-                        + "prerequisites. It is not a generated study order or a "
-                        + "measure of student performance."
+                "Informational status from recorded completed courses and "
+                        + "direct prerequisites. It is not a generated study "
+                        + "order or a measure of student performance."
         );
+
         caption.getStyleClass().add("section-caption");
         caption.setWrapText(true);
 
-        card.getChildren().addAll(titleRow, caption);
+        card.getChildren().addAll(
+                titleRow,
+                caption
+        );
 
         if (courses.isEmpty()) {
             Label empty = new Label("No course data is available.");
+
             empty.getStyleClass().add("empty-state");
+
             card.getChildren().add(empty);
+
             return card;
         }
 
         VBox list = new VBox();
+
         list.getStyleClass().add("course-list");
+
         for (Course course : courses) {
-            list.getChildren().add(buildCourseContextRow(course));
+            list.getChildren().add(
+                    buildCourseContextRow(course)
+            );
         }
+
         card.getChildren().add(list);
+
         return card;
     }
 
     private VBox buildCourseContextRow(Course course) {
-        Label code = new Label(safeText(course.code(), "Unknown code"));
+        Label code = new Label(
+                safeText(course.code(), "Unknown code")
+        );
+
         code.getStyleClass().add("course-code");
 
-        Label name = new Label(safeText(course.name(), "Unnamed course"));
+        Label name = new Label(
+                safeText(course.name(), "Unnamed course")
+        );
+
         name.getStyleClass().add("course-name");
         name.setWrapText(true);
+
         HBox.setHgrow(name, Priority.ALWAYS);
 
         String[] prerequisiteIds = prerequisitesOf(course);
+
         boolean canEvaluate = currentStudent != null;
-        boolean ready = canEvaluate && missingPrerequisiteIds(course, currentStudent).length == 0;
+
+        boolean ready = canEvaluate
+                && missingPrerequisiteIds(course, currentStudent).length == 0;
 
         Label status;
+
         if (!canEvaluate) {
             status = new Label("Status not evaluated");
-            status.getStyleClass().addAll("availability-badge", "unavailable");
+
+            status.getStyleClass().addAll(
+                    "availability-badge",
+                    "unavailable"
+            );
         } else {
-            status = new Label(ready ? "Prerequisites recorded" : "Prerequisites missing");
+            status = new Label(
+                    ready
+                            ? "Prerequisites recorded"
+                            : "Prerequisites missing"
+            );
+
             status.getStyleClass().addAll(
                     "availability-badge",
                     ready ? "available" : "unavailable"
             );
         }
 
-        HBox top = new HBox(8, code, name, status);
+        HBox top = new HBox(
+                8,
+                code,
+                name,
+                status
+        );
+
         top.setAlignment(Pos.CENTER_LEFT);
 
         VBox details = new VBox(3);
+
         if (prerequisiteIds.length == 0) {
             Label noPrerequisites = new Label("No prerequisites");
+
             noPrerequisites.getStyleClass().add("course-prerequisites");
+
             details.getChildren().add(noPrerequisites);
         } else {
-            Label prerequisites = new Label("Prerequisites: " + joinCourseCodes(prerequisiteIds));
+            Label prerequisites = new Label(
+                    "Prerequisites: "
+                            + joinCourseCodes(prerequisiteIds)
+            );
+
             prerequisites.getStyleClass().add("course-prerequisites");
             prerequisites.setWrapText(true);
+
             details.getChildren().add(prerequisites);
         }
 
         if (!canEvaluate) {
-            Label noStudent = new Label("No student data is loaded to evaluate prerequisites.");
+            Label noStudent = new Label(
+                    "No student data is loaded to evaluate prerequisites."
+            );
+
             noStudent.getStyleClass().add("course-unavailable-reason");
             noStudent.setWrapText(true);
+
             details.getChildren().add(noStudent);
         } else if (!ready) {
-            String[] missing = missingPrerequisiteIds(course, currentStudent);
-            Label missingLabel = new Label("Missing recorded courses: " + joinCourseCodes(missing));
+            String[] missing = missingPrerequisiteIds(
+                    course,
+                    currentStudent
+            );
+
+            Label missingLabel = new Label(
+                    "Missing recorded courses: "
+                            + joinCourseCodes(missing)
+            );
+
             missingLabel.getStyleClass().add("course-unavailable-reason");
             missingLabel.setWrapText(true);
+
             details.getChildren().add(missingLabel);
         }
 
-        if (course.courseId() != null && !course.courseId().equals(course.code())) {
-            Label courseId = new Label("Course ID: " + course.courseId());
+        if (course.courseId() != null
+                && !course.courseId().equals(course.code())) {
+            Label courseId = new Label(
+                    "Course ID: " + course.courseId()
+            );
+
             courseId.getStyleClass().add("course-id");
+
             details.getChildren().add(courseId);
         }
 
-        VBox row = new VBox(5, top, details);
+        VBox row = new VBox(
+                5,
+                top,
+                details
+        );
+
         row.getStyleClass().add("course-row");
+
         return row;
     }
 
+    // --------------------------------------------------
+    // Exam Preparation
+    // --------------------------------------------------
+
     private VBox buildExamPreparationCard() {
         VBox card = new VBox();
+
         card.getStyleClass().add("dashboard-card");
         card.setMaxWidth(Double.MAX_VALUE);
 
@@ -497,82 +715,142 @@ public class StudyPlannerView extends VBox {
         Label caption = new Label(
                 "Exam records can be reviewed by course and duration."
         );
+
         caption.getStyleClass().add("section-caption");
         caption.setWrapText(true);
 
-        card.getChildren().addAll(titleRow, caption);
+        card.getChildren().addAll(
+                titleRow,
+                caption
+        );
 
         Label dateNote = new Label(
                 "Exam dates are required for date-based preparation planning. "
                         + "No countdowns, deadlines, or upcoming-exam schedules are shown."
         );
+
         dateNote.getStyleClass().add("exam-schedule-unavailable");
         dateNote.setWrapText(true);
+
         card.getChildren().add(dateNote);
 
         if (exams.isEmpty()) {
             Label empty = new Label("No exam data is available.");
+
             empty.getStyleClass().add("empty-state");
+
             card.getChildren().add(empty);
+
             return card;
         }
 
         VBox list = new VBox();
+
         list.getStyleClass().add("course-list");
+
         for (Exam exam : exams) {
-            list.getChildren().add(buildExamContextRow(exam));
+            list.getChildren().add(
+                    buildExamContextRow(exam)
+            );
         }
+
         card.getChildren().add(list);
+
         return card;
     }
 
     private VBox buildExamContextRow(Exam exam) {
         Course course = coursesById.get(exam.courseId());
 
-        Label examId = new Label(safeText(exam.examId(), "Unknown exam ID"));
+        Label examId = new Label(
+                safeText(exam.examId(), "Unknown exam ID")
+        );
+
         examId.getStyleClass().add("exam-id");
 
         Label duration = new Label(
-                exam.durationMinutes() > 0 ? exam.durationMinutes() + " min" : "Not specified"
+                exam.durationMinutes() > 0
+                        ? exam.durationMinutes() + " min"
+                        : "Not specified"
         );
+
         duration.getStyleClass().add("exam-duration-badge");
 
-        HBox top = new HBox(8, examId, duration);
+        HBox top = new HBox(
+                8,
+                examId,
+                duration
+        );
+
         top.setAlignment(Pos.CENTER_LEFT);
 
-        Label code = new Label(courseCodeText(exam.courseId(), course));
+        Label code = new Label(
+                courseCodeText(exam.courseId(), course)
+        );
+
         code.getStyleClass().add("course-code");
 
-        Label name = new Label(courseNameText(exam.courseId(), course));
+        Label name = new Label(
+                courseNameText(exam.courseId(), course)
+        );
+
         name.getStyleClass().add("course-name");
         name.setWrapText(true);
+
         HBox.setHgrow(name, Priority.ALWAYS);
 
-        HBox courseRow = new HBox(8, code, name);
+        HBox courseRow = new HBox(
+                8,
+                code,
+                name
+        );
+
         courseRow.setAlignment(Pos.CENTER_LEFT);
 
-        VBox row = new VBox(5, top, courseRow);
+        VBox row = new VBox(
+                5,
+                top,
+                courseRow
+        );
+
         row.getStyleClass().add("course-row");
 
         if (course == null) {
             Label warning = new Label(
-                    "Course reference \"" + safeText(exam.courseId(), "unknown")
+                    "Course reference \""
+                            + safeText(exam.courseId(), "unknown")
                             + "\" could not be resolved from loaded courses."
             );
+
             warning.getStyleClass().add("exam-unresolved-warning");
             warning.setWrapText(true);
+
             row.getChildren().add(warning);
         }
 
-        Label scheduling = new Label("Scheduling: Not available");
+        Label scheduling = new Label(
+                "Scheduling: Not available"
+        );
+
         scheduling.getStyleClass().add("exam-schedule-unavailable");
+
         row.getChildren().add(scheduling);
+
         return row;
     }
 
+    // --------------------------------------------------
+    // Study Sessions
+    // --------------------------------------------------
+
     private VBox buildStudySessionsCard() {
         VBox card = new VBox();
-        card.getStyleClass().addAll("dashboard-card", "exam-scheduling-card");
+
+        card.getStyleClass().addAll(
+                "dashboard-card",
+                "exam-scheduling-card"
+        );
+
         card.setMaxWidth(Double.MAX_VALUE);
 
         Label title = new Label("Study Sessions");
@@ -581,32 +859,53 @@ public class StudyPlannerView extends VBox {
         Label badge = new Label("Not Implemented");
         badge.getStyleClass().add("scheduling-badge");
 
-        HBox titleRow = new HBox(8, title, badge);
+        HBox titleRow = new HBox(
+                8,
+                title,
+                badge
+        );
+
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
         Label summary = new Label(
-                "There is no study-session model, study data file, completion flag, "
-                        + "priority field, deadline, or persistence API in the current project."
+                "There is no study-session model, study data file, "
+                        + "completion flag, priority field, deadline, "
+                        + "or persistence API in the current project."
         );
+
         summary.getStyleClass().add("scheduling-text");
         summary.setWrapText(true);
 
         Label noFakeData = new Label(
-                "No sessions are created or saved here, and no completion status is inferred."
+                "No sessions are created or saved here, "
+                        + "and no completion status is inferred."
         );
+
         noFakeData.getStyleClass().add("scheduling-meta");
         noFakeData.setWrapText(true);
 
-        card.getChildren().addAll(titleRow, summary, noFakeData);
+        card.getChildren().addAll(
+                titleRow,
+                summary,
+                noFakeData
+        );
+
         return card;
     }
 
+    // --------------------------------------------------
+    // Data Helpers
+    // --------------------------------------------------
+
     private Set<String> completedCourseIds() {
         Set<String> result = new LinkedHashSet<>();
+
         if (currentStudent == null) {
             return result;
         }
+
         String[] ids = currentStudent.completedCourseIds();
+
         if (ids != null) {
             for (String id : ids) {
                 if (id != null && coursesById.containsKey(id)) {
@@ -614,14 +913,18 @@ public class StudyPlannerView extends VBox {
                 }
             }
         }
+
         return result;
     }
 
     private Set<String> enrolledCourseIds() {
         Set<String> result = new LinkedHashSet<>();
-        if (currentStudent == null || currentStudent.studentId() == null) {
+
+        if (currentStudent == null
+                || currentStudent.studentId() == null) {
             return result;
         }
+
         for (Enrollment enrollment : enrollments) {
             if (currentStudent.studentId().equals(enrollment.studentId())
                     && enrollment.courseId() != null
@@ -629,16 +932,20 @@ public class StudyPlannerView extends VBox {
                 result.add(enrollment.courseId());
             }
         }
+
         return result;
     }
 
     private Set<String> courseIdsWithExams() {
         Set<String> result = new LinkedHashSet<>();
+
         for (Exam exam : exams) {
-            if (exam.courseId() != null && coursesById.containsKey(exam.courseId())) {
+            if (exam.courseId() != null
+                    && coursesById.containsKey(exam.courseId())) {
                 result.add(exam.courseId());
             }
         }
+
         return result;
     }
 
@@ -646,10 +953,13 @@ public class StudyPlannerView extends VBox {
         if (currentStudent == null) {
             return "Completed courses: No student selected";
         }
+
         String[] ids = currentStudent.completedCourseIds();
+
         if (ids == null || ids.length == 0) {
             return "Completed courses: None on record";
         }
+
         return "Completed courses: " + joinCourseCodes(ids);
     }
 
@@ -657,14 +967,24 @@ public class StudyPlannerView extends VBox {
         if (course == null) {
             return new String[0];
         }
+
         String[] ids = course.prerequisiteCourseIds();
-        return ids == null ? new String[0] : ids;
+
+        return ids == null
+                ? new String[0]
+                : ids;
     }
 
-    private String[] missingPrerequisiteIds(Course course, Student student) {
+    private String[] missingPrerequisiteIds(
+            Course course,
+            Student student
+    ) {
         String[] prerequisites = prerequisitesOf(course);
+
         Set<String> completed = new LinkedHashSet<>();
-        if (student != null && student.completedCourseIds() != null) {
+
+        if (student != null
+                && student.completedCourseIds() != null) {
             for (String id : student.completedCourseIds()) {
                 if (id != null) {
                     completed.add(id);
@@ -673,22 +993,34 @@ public class StudyPlannerView extends VBox {
         }
 
         List<String> missing = new ArrayList<>();
+
         for (String prerequisite : prerequisites) {
-            if (prerequisite == null || !completed.contains(prerequisite)) {
-                missing.add(prerequisite == null ? "Unknown" : prerequisite);
+            if (prerequisite == null
+                    || !completed.contains(prerequisite)) {
+                missing.add(
+                        prerequisite == null
+                                ? "Unknown"
+                                : prerequisite
+                );
             }
         }
+
         return missing.toArray(new String[0]);
     }
 
     private String joinCourseCodes(String[] courseIds) {
         StringBuilder builder = new StringBuilder();
+
         for (int i = 0; i < courseIds.length; i++) {
             if (i > 0) {
                 builder.append(", ");
             }
-            builder.append(resolveCourseCode(courseIds[i]));
+
+            builder.append(
+                    resolveCourseCode(courseIds[i])
+            );
         }
+
         return builder.toString();
     }
 
@@ -696,31 +1028,56 @@ public class StudyPlannerView extends VBox {
         if (courseId == null) {
             return "Unknown";
         }
+
         Course course = coursesById.get(courseId);
-        if (course != null && course.code() != null && !course.code().isEmpty()) {
+
+        if (course != null
+                && course.code() != null
+                && !course.code().isEmpty()) {
             return course.code();
         }
+
         return courseId;
     }
 
-    private String courseCodeText(String courseId, Course course) {
+    private String courseCodeText(
+            String courseId,
+            Course course
+    ) {
         if (course != null) {
-            return safeText(course.code(), safeText(courseId, "Unknown course"));
+            return safeText(
+                    course.code(),
+                    safeText(courseId, "Unknown course")
+            );
         }
+
         return safeText(courseId, "Unknown course");
     }
 
-    private String courseNameText(String courseId, Course course) {
+    private String courseNameText(
+            String courseId,
+            Course course
+    ) {
         if (course != null) {
-            return safeText(course.name(), "Unnamed course");
+            return safeText(
+                    course.name(),
+                    "Unnamed course"
+            );
         }
+
         if (courseId == null) {
             return "Missing course reference";
         }
+
         return "Course not found in loaded courses";
     }
 
-    private String safeText(String text, String fallback) {
-        return text == null || text.isEmpty() ? fallback : text;
+    private String safeText(
+            String text,
+            String fallback
+    ) {
+        return text == null || text.isEmpty()
+                ? fallback
+                : text;
     }
 }

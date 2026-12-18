@@ -1,3 +1,4 @@
+
 package eg.edu.benha.ele331.ui;
 
 import eg.edu.benha.ele331.data.DataLoader;
@@ -30,11 +31,8 @@ import java.util.Set;
  */
 public class CoursesView extends VBox {
 
-    /**
-     * Selections are kept only in memory for the current app session.
-     * They are not written to JSON or shared with other services.
-     */
-    private static final Map<String, Set<String>> SESSION_SELECTIONS = new LinkedHashMap<>();
+    private static final Map<String, Set<String>> SESSION_SELECTIONS =
+            new LinkedHashMap<>();
 
     private final CourseService service;
     private final VBox content = new VBox();
@@ -63,15 +61,18 @@ public class CoursesView extends VBox {
         scrollPane.setFitToWidth(true);
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
 
         configureStudentSelector();
         getChildren().add(scrollPane);
+
         refresh();
     }
 
     private void configureStudentSelector() {
         studentSelector.getStyleClass().add("student-selector");
+
         studentSelector.setConverter(new StringConverter<Student>() {
             @Override
             public String toString(Student student) {
@@ -86,12 +87,16 @@ public class CoursesView extends VBox {
                 return null;
             }
         });
+
         studentSelector.setOnAction(event -> {
             if (updatingStudentSelector) {
                 return;
             }
+
             Student selected = studentSelector.getValue();
-            selectedStudentId = selected == null ? null : selected.studentId();
+            selectedStudentId =
+                    selected == null ? null : selected.studentId();
+
             refresh();
         });
     }
@@ -105,6 +110,7 @@ public class CoursesView extends VBox {
     private void loadData() {
         Course[] loadedCourses = DataLoader.courses();
         List<Course> courseList = new ArrayList<>();
+
         if (loadedCourses != null) {
             for (Course course : loadedCourses) {
                 if (course != null) {
@@ -112,10 +118,12 @@ public class CoursesView extends VBox {
                 }
             }
         }
+
         courses = courseList.toArray(new Course[0]);
 
         Student[] loadedStudents = DataLoader.students();
         students = new ArrayList<>();
+
         if (loadedStudents != null) {
             for (Student student : loadedStudents) {
                 if (student != null) {
@@ -127,6 +135,7 @@ public class CoursesView extends VBox {
 
     private void updateSelectedStudent() {
         Student desired = null;
+
         for (Student student : students) {
             if (student.studentId() != null
                     && student.studentId().equals(selectedStudentId)) {
@@ -134,12 +143,14 @@ public class CoursesView extends VBox {
                 break;
             }
         }
+
         if (desired == null && !students.isEmpty()) {
             desired = students.get(0);
         }
 
         currentStudent = desired;
-        selectedStudentId = desired == null ? null : desired.studentId();
+        selectedStudentId =
+                desired == null ? null : desired.studentId();
 
         updatingStudentSelector = true;
         studentSelector.getItems().setAll(students);
@@ -154,6 +165,7 @@ public class CoursesView extends VBox {
 
         List<Course> available = new ArrayList<>();
         List<Course> unavailable = new ArrayList<>();
+
         for (Course course : courses) {
             if (isCourseAvailable(course)) {
                 available.add(course);
@@ -163,12 +175,22 @@ public class CoursesView extends VBox {
         }
 
         content.getChildren().clear();
+
         content.getChildren().add(buildHeaderSection());
         content.getChildren().add(buildStudentCard(coursesById));
+
         content.getChildren().add(
-                buildSummaryRow(courses.length, available.size(), unavailable.size(), selectedIds.size())
+                buildSummaryRow(
+                        courses.length,
+                        available.size(),
+                        unavailable.size(),
+                        selectedIds.size()
+                )
         );
-        content.getChildren().add(buildSelectedCard(coursesById, selectedIds));
+
+        content.getChildren().add(
+                buildSelectedCard(coursesById, selectedIds)
+        );
 
         if (courses.length == 0) {
             content.getChildren().add(buildEmptyCoursesCard());
@@ -183,6 +205,7 @@ public class CoursesView extends VBox {
                             coursesById
                     )
             );
+
             content.getChildren().add(
                     buildCourseSection(
                             "Unavailable Courses",
@@ -209,6 +232,7 @@ public class CoursesView extends VBox {
 
         VBox section = new VBox(6, heading, description);
         section.getStyleClass().add("dashboard-heading-section");
+
         return section;
     }
 
@@ -235,6 +259,7 @@ public class CoursesView extends VBox {
             );
             empty.getStyleClass().add("empty-state");
             empty.setWrapText(true);
+
             card.getChildren().add(empty);
             return card;
         }
@@ -251,6 +276,7 @@ public class CoursesView extends VBox {
         completed.setWrapText(true);
 
         card.getChildren().addAll(selectorRow, completed);
+
         return card;
     }
 
@@ -271,6 +297,7 @@ public class CoursesView extends VBox {
                 buildSummaryCard("Unavailable", String.valueOf(unavailableCourses)),
                 buildSummaryCard("Selected", String.valueOf(selectedCourses))
         );
+
         return row;
     }
 
@@ -285,10 +312,14 @@ public class CoursesView extends VBox {
         VBox card = new VBox(6, value, label);
         card.getStyleClass().add("summary-card");
         card.setAlignment(Pos.CENTER_LEFT);
+
         return card;
     }
 
-    private VBox buildSelectedCard(Map<String, Course> coursesById, Set<String> selectedIds) {
+    private VBox buildSelectedCard(
+            Map<String, Course> coursesById,
+            Set<String> selectedIds
+    ) {
         VBox card = new VBox();
         card.getStyleClass().add("dashboard-card");
         card.setMaxWidth(Double.MAX_VALUE);
@@ -305,7 +336,9 @@ public class CoursesView extends VBox {
         card.getChildren().addAll(title, caption);
 
         if (currentStudent == null) {
-            Label empty = new Label("Select a student to manage course selections.");
+            Label empty = new Label(
+                    "Select a student to manage course selections."
+            );
             empty.getStyleClass().add("empty-state");
             card.getChildren().add(empty);
             return card;
@@ -320,12 +353,16 @@ public class CoursesView extends VBox {
 
         VBox list = new VBox();
         list.getStyleClass().add("course-list");
+
         for (Course course : courses) {
-            if (course.courseId() != null && selectedIds.contains(course.courseId())) {
+            if (course.courseId() != null
+                    && selectedIds.contains(course.courseId())) {
                 list.getChildren().add(buildSelectedRow(course));
             }
         }
+
         card.getChildren().add(list);
+
         return card;
     }
 
@@ -333,18 +370,26 @@ public class CoursesView extends VBox {
         Label code = new Label(safeText(course.code(), "Unknown code"));
         code.getStyleClass().add("course-code");
 
-        Label name = new Label(safeText(course.name(), "Unnamed course"));
+        Label name = new Label(
+                safeText(course.name(), "Unnamed course")
+        );
         name.getStyleClass().add("course-name");
         name.setWrapText(true);
         HBox.setHgrow(name, Priority.ALWAYS);
 
         Button remove = new Button("Remove");
-        remove.getStyleClass().addAll("course-action-button", "remove-button");
-        remove.setOnAction(event -> removeSelection(course.courseId()));
+        remove.getStyleClass().addAll(
+                "course-action-button",
+                "remove-button"
+        );
+        remove.setOnAction(
+                event -> removeSelection(course.courseId())
+        );
 
         HBox row = new HBox(10, code, name, remove);
         row.getStyleClass().add("selected-course-row");
         row.setAlignment(Pos.CENTER_LEFT);
+
         return row;
     }
 
@@ -363,7 +408,9 @@ public class CoursesView extends VBox {
         Label title = new Label(titleText);
         title.getStyleClass().add("section-title");
 
-        Label count = new Label(String.valueOf(sectionCourses.size()));
+        Label count = new Label(
+                String.valueOf(sectionCourses.size())
+        );
         count.getStyleClass().add("section-count");
 
         HBox titleRow = new HBox(8, title, count);
@@ -382,18 +429,27 @@ public class CoursesView extends VBox {
                             : "No unavailable courses."
             );
             empty.getStyleClass().add("empty-state");
+
             card.getChildren().add(empty);
             return card;
         }
 
         VBox list = new VBox();
         list.getStyleClass().add("course-list");
+
         for (Course course : sectionCourses) {
             list.getChildren().add(
-                    buildCourseRow(course, available, selectedIds, coursesById)
+                    buildCourseRow(
+                            course,
+                            available,
+                            selectedIds,
+                            coursesById
+                    )
             );
         }
+
         card.getChildren().add(list);
+
         return card;
     }
 
@@ -406,10 +462,14 @@ public class CoursesView extends VBox {
         boolean selected = course.courseId() != null
                 && selectedIds.contains(course.courseId());
 
-        Label code = new Label(safeText(course.code(), "Unknown code"));
+        Label code = new Label(
+                safeText(course.code(), "Unknown code")
+        );
         code.getStyleClass().add("course-code");
 
-        Label name = new Label(safeText(course.name(), "Unnamed course"));
+        Label name = new Label(
+                safeText(course.name(), "Unnamed course")
+        );
         name.getStyleClass().add("course-name");
         name.setWrapText(true);
         HBox.setHgrow(name, Priority.ALWAYS);
@@ -418,11 +478,16 @@ public class CoursesView extends VBox {
 
         if (selected) {
             Label selectedBadge = new Label("Selected");
-            selectedBadge.getStyleClass().addAll("availability-badge", "selected-badge");
+            selectedBadge.getStyleClass().addAll(
+                    "availability-badge",
+                    "selected-badge"
+            );
             top.getChildren().add(selectedBadge);
         }
 
-        Label statusBadge = new Label(available ? "Available" : "Unavailable");
+        Label statusBadge = new Label(
+                available ? "Available" : "Unavailable"
+        );
         statusBadge.getStyleClass().addAll(
                 "availability-badge",
                 available ? "available" : "unavailable"
@@ -431,6 +496,7 @@ public class CoursesView extends VBox {
 
         Button action = new Button();
         action.getStyleClass().add("course-action-button");
+
         if (!available) {
             action.setText("Select");
             action.setDisable(true);
@@ -438,42 +504,63 @@ public class CoursesView extends VBox {
         } else if (selected) {
             action.setText("Remove");
             action.getStyleClass().add("remove-button");
-            action.setOnAction(event -> removeSelection(course.courseId()));
+            action.setOnAction(
+                    event -> removeSelection(course.courseId())
+            );
         } else {
             action.setText("Select");
             action.getStyleClass().add("select-button");
-            action.setOnAction(event -> selectCourse(course));
+            action.setOnAction(
+                    event -> selectCourse(course)
+            );
         }
+
         top.getChildren().add(action);
         top.setAlignment(Pos.CENTER_LEFT);
 
         VBox details = new VBox(3);
 
         String[] prerequisiteIds = prerequisitesOf(course);
-        Label prerequisites = new Label(prerequisiteText(prerequisiteIds, coursesById));
+
+        Label prerequisites = new Label(
+                prerequisiteText(prerequisiteIds, coursesById)
+        );
         prerequisites.getStyleClass().add("course-prerequisites");
         prerequisites.setWrapText(true);
+
         details.getChildren().add(prerequisites);
 
-        if (course.courseId() != null && !course.courseId().equals(course.code())) {
-            Label courseId = new Label("Course ID: " + course.courseId());
+        if (course.courseId() != null
+                && !course.courseId().equals(course.code())) {
+            Label courseId = new Label(
+                    "Course ID: " + course.courseId()
+            );
             courseId.getStyleClass().add("course-id");
             courseId.setWrapText(true);
+
             details.getChildren().add(courseId);
         }
 
         if (!available) {
-            Label reason = new Label(unavailableReason(course, coursesById));
+            Label reason = new Label(
+                    unavailableReason(course, coursesById)
+            );
             reason.getStyleClass().add("course-unavailable-reason");
             reason.setWrapText(true);
+
             details.getChildren().add(reason);
         }
 
         VBox row = new VBox(6, top, details);
-        row.getStyleClass().addAll("course-row", "course-card-row");
+        row.getStyleClass().addAll(
+                "course-row",
+                "course-card-row"
+        );
+
         if (selected) {
             row.getStyleClass().add("course-row-selected");
         }
+
         return row;
     }
 
@@ -489,67 +576,107 @@ public class CoursesView extends VBox {
         empty.getStyleClass().add("empty-state");
 
         card.getChildren().addAll(title, empty);
+
         return card;
     }
 
-    private String prerequisiteText(String[] prerequisiteIds, Map<String, Course> coursesById) {
+    private String prerequisiteText(
+            String[] prerequisiteIds,
+            Map<String, Course> coursesById
+    ) {
         if (prerequisiteIds.length == 0) {
             return "No prerequisites";
         }
-        return "Prerequisites: " + joinCourseCodes(prerequisiteIds, coursesById);
+
+        return "Prerequisites: "
+                + joinCourseCodes(prerequisiteIds, coursesById);
     }
 
-    private String unavailableReason(Course course, Map<String, Course> coursesById) {
+    private String unavailableReason(
+            Course course,
+            Map<String, Course> coursesById
+    ) {
         if (currentStudent == null) {
             return "Unavailable: no student data is available to evaluate prerequisites.";
         }
-        String[] missing = missingPrerequisiteIds(course, currentStudent);
+
+        String[] missing = missingPrerequisiteIds(
+                course,
+                currentStudent
+        );
+
         if (missing.length == 0) {
             return "Unavailable: prerequisite requirements are not satisfied.";
         }
-        return "Missing prerequisites: " + joinCourseCodes(missing, coursesById);
+
+        return "Missing prerequisites: "
+                + joinCourseCodes(missing, coursesById);
     }
 
-    private String completedCoursesText(Map<String, Course> coursesById) {
+    private String completedCoursesText(
+            Map<String, Course> coursesById
+    ) {
         if (currentStudent == null) {
             return "";
         }
+
         String[] completed = currentStudent.completedCourseIds();
+
         if (completed == null || completed.length == 0) {
             return "Completed courses: None on record";
         }
-        return "Completed courses: " + joinCourseCodes(completed, coursesById);
+
+        return "Completed courses: "
+                + joinCourseCodes(completed, coursesById);
     }
 
     private boolean isCourseAvailable(Course course) {
         if (currentStudent == null) {
             return false;
         }
-        return missingPrerequisiteIds(course, currentStudent).length == 0;
+
+        return missingPrerequisiteIds(
+                course,
+                currentStudent
+        ).length == 0;
     }
 
-    private String[] missingPrerequisiteIds(Course course, Student student) {
+    private String[] missingPrerequisiteIds(
+            Course course,
+            Student student
+    ) {
         String[] prerequisiteIds = prerequisitesOf(course);
+
         if (prerequisiteIds.length == 0) {
             return new String[0];
         }
 
         Set<String> completed = completedCourseIdSet(student);
         List<String> missing = new ArrayList<>();
+
         for (String prerequisiteId : prerequisiteIds) {
-            if (prerequisiteId == null || !completed.contains(prerequisiteId)) {
-                missing.add(prerequisiteId == null ? "Unknown prerequisite" : prerequisiteId);
+            if (prerequisiteId == null
+                    || !completed.contains(prerequisiteId)) {
+                missing.add(
+                        prerequisiteId == null
+                                ? "Unknown prerequisite"
+                                : prerequisiteId
+                );
             }
         }
+
         return missing.toArray(new String[0]);
     }
 
     private Set<String> completedCourseIdSet(Student student) {
         Set<String> completed = new LinkedHashSet<>();
+
         if (student == null) {
             return completed;
         }
+
         String[] ids = student.completedCourseIds();
+
         if (ids != null) {
             for (String id : ids) {
                 if (id != null) {
@@ -557,6 +684,7 @@ public class CoursesView extends VBox {
                 }
             }
         }
+
         return completed;
     }
 
@@ -564,39 +692,55 @@ public class CoursesView extends VBox {
         if (course == null) {
             return new String[0];
         }
+
         String[] ids = course.prerequisiteCourseIds();
+
         return ids == null ? new String[0] : ids;
     }
 
     private Set<String> selectedCourseIds() {
         Set<String> valid = new LinkedHashSet<>();
+
         if (currentStudent == null) {
             return valid;
         }
-        Set<String> stored = SESSION_SELECTIONS.get(currentStudent.studentId());
+
+        Set<String> stored = SESSION_SELECTIONS.get(
+                currentStudent.studentId()
+        );
+
         if (stored == null) {
             return valid;
         }
+
         for (Course course : courses) {
-            if (course.courseId() != null && stored.contains(course.courseId())) {
+            if (course.courseId() != null
+                    && stored.contains(course.courseId())) {
                 valid.add(course.courseId());
             }
         }
+
         return valid;
     }
 
     private void selectCourse(Course course) {
-        if (currentStudent == null || course == null || course.courseId() == null) {
+        if (currentStudent == null
+                || course == null
+                || course.courseId() == null) {
             return;
         }
+
         if (!isCourseAvailable(course)) {
             return;
         }
+
         Set<String> selected = SESSION_SELECTIONS.computeIfAbsent(
                 currentStudent.studentId(),
                 id -> new LinkedHashSet<>()
         );
+
         selected.add(course.courseId());
+
         rebuildPreservingScroll();
     }
 
@@ -604,58 +748,89 @@ public class CoursesView extends VBox {
         if (currentStudent == null || courseId == null) {
             return;
         }
-        Set<String> selected = SESSION_SELECTIONS.get(currentStudent.studentId());
+
+        Set<String> selected = SESSION_SELECTIONS.get(
+                currentStudent.studentId()
+        );
+
         if (selected == null) {
             return;
         }
+
         selected.remove(courseId);
+
         if (selected.isEmpty()) {
             SESSION_SELECTIONS.remove(currentStudent.studentId());
         }
+
         rebuildPreservingScroll();
     }
 
     private void rebuildPreservingScroll() {
         double previousScroll = scrollPane.getVvalue();
+
         rebuildContent();
+
         if (previousScroll > 0) {
-            Platform.runLater(() -> scrollPane.setVvalue(previousScroll));
+            Platform.runLater(
+                    () -> scrollPane.setVvalue(previousScroll)
+            );
         }
     }
 
     private Map<String, Course> indexCourses() {
         Map<String, Course> result = new HashMap<>();
+
         for (Course course : courses) {
             if (course.courseId() != null) {
                 result.put(course.courseId(), course);
             }
         }
+
         return result;
     }
 
-    private String joinCourseCodes(String[] courseIds, Map<String, Course> coursesById) {
+    private String joinCourseCodes(
+            String[] courseIds,
+            Map<String, Course> coursesById
+    ) {
         StringBuilder builder = new StringBuilder();
+
         for (int i = 0; i < courseIds.length; i++) {
             if (i > 0) {
                 builder.append(", ");
             }
-            builder.append(resolveCourseCode(courseIds[i], coursesById));
+
+            builder.append(
+                    resolveCourseCode(courseIds[i], coursesById)
+            );
         }
+
         return builder.toString();
     }
 
-    private String resolveCourseCode(String courseId, Map<String, Course> coursesById) {
+    private String resolveCourseCode(
+            String courseId,
+            Map<String, Course> coursesById
+    ) {
         if (courseId == null) {
             return "Unknown";
         }
+
         Course course = coursesById.get(courseId);
-        if (course != null && course.code() != null && !course.code().isEmpty()) {
+
+        if (course != null
+                && course.code() != null
+                && !course.code().isEmpty()) {
             return course.code();
         }
+
         return courseId;
     }
 
     private String safeText(String text, String fallback) {
-        return text == null || text.isEmpty() ? fallback : text;
+        return text == null || text.isEmpty()
+                ? fallback
+                : text;
     }
 }

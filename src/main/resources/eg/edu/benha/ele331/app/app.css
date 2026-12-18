@@ -1,467 +1,1441 @@
 .root {
-    -fx-font-family: "Segoe UI", "Arial", sans-serif;
-    -fx-background-color: #f4f6fa;
+  -fx-font-family: "Segoe UI", "Arial", sans-serif;
+  -fx-background-color: #f4f6fa;
 }
 
 .app-root {
-    -fx-background-color: #f4f6fa;
+  -fx-background-color: #f4f6fa;
 }
 
 .sidebar {
-    -fx-background-color: #17233d;
-    -fx-padding: 24 16 24 16;
-    -fx-spacing: 6;
-    -fx-min-width: 230;
-    -fx-pref-width: 230;
-    -fx-max-width: 230;
+  -fx-background-color: #17233d;
+  -fx-padding: 24 16 24 16;
+  -fx-spacing: 6;
+  -fx-min-width: 230;
+  -fx-pref-width: 230;
+  -fx-max-width: 230;
 }
 
 .sidebar-brand-box {
-    -fx-padding: 0 8 20 8;
-    -fx-spacing: 4;
+  -fx-padding: 0 8 20 8;
+  -fx-spacing: 4;
 }
 
 .sidebar-brand {
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #ffffff;
+  -fx-font-size: 18px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #ffffff;
 }
 
 .sidebar-subtitle {
-    -fx-font-size: 11px;
-    -fx-text-fill: #9fb0cc;
+  -fx-font-size: 11px;
+  -fx-text-fill: #9fb0cc;
 }
 
 .nav-button {
-    -fx-background-color: transparent;
-    -fx-background-radius: 8;
-    -fx-border-color: transparent;
-    -fx-border-radius: 8;
-    -fx-border-width: 1;
-    -fx-text-fill: #d7e1f1;
-    -fx-font-size: 14px;
-    -fx-padding: 11 14 11 14;
-    -fx-cursor: hand;
+  -fx-background-color: transparent;
+  -fx-background-radius: 8;
+  -fx-border-color: transparent;
+  -fx-border-radius: 8;
+  -fx-border-width: 1;
+  -fx-text-fill: #d7e1f1;
+  -fx-font-size: 14px;
+  -fx-padding: 11 14 11 14;
+  -fx-cursor: hand;
 }
 
 .nav-button:hover {
-    -fx-background-color: #223252;
-    -fx-text-fill: #ffffff;
+  -fx-background-color: #223252;
+  -fx-text-fill: #ffffff;
 }
 
 .nav-button.selected {
-    -fx-background-color: #2f5faa;
-    -fx-text-fill: #ffffff;
-    -fx-font-weight: bold;
+  -fx-background-color: #2f5faa;
+  -fx-text-fill: #ffffff;
+  -fx-font-weight: bold;
 }
 
 .nav-button:focused {
-    -fx-border-color: #5b8fd6;
+  -fx-border-color: #5b8fd6;
 }
 
 .header {
-    -fx-background-color: #ffffff;
-    -fx-padding: 18 28 18 28;
-    -fx-border-color: transparent transparent #e2e8f0 transparent;
-    -fx-border-width: 0 0 1 0;
-    -fx-min-height: 64;
+  -fx-background-color: #ffffff;
+  -fx-padding: 18 28 18 28;
+  -fx-border-color: transparent transparent #e2e8f0 transparent;
+  -fx-border-width: 0 0 1 0;
+  -fx-min-height: 64;
 }
 
 .header-title {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1f2a44;
+  -fx-font-size: 22px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
 }
 
 .content-area {
-    -fx-background-color: #f4f6fa;
-    -fx-padding: 28;
-    -fx-alignment: top-left;
+  -fx-background-color: #f4f6fa;
+  -fx-padding: 28;
+  -fx-alignment: top-left;
 }
 
 .view-placeholder {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-border-color: #dbe3ee;
-    -fx-border-radius: 10;
-    -fx-border-width: 1;
-    -fx-padding: 28 32 28 32;
-    -fx-spacing: 10;
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10;
+  -fx-border-color: #dbe3ee;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 28 32 28 32;
+  -fx-spacing: 10;
 }
 
 .view-title {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1f2a44;
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
 }
 
 .view-description {
-    -fx-font-size: 14px;
-    -fx-text-fill: #52627a;
+  -fx-font-size: 14px;
+  -fx-text-fill: #52627a;
 }
 
 .dashboard-scroll {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-padding: 0;
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 0;
 }
 
 .dashboard-scroll > .viewport {
-    -fx-background-color: transparent;
+  -fx-background-color: transparent;
 }
 
 .dashboard-content {
-    -fx-spacing: 22;
-    -fx-padding: 0 6 24 0;
+  -fx-spacing: 22;
+  -fx-padding: 0 6 24 0;
 }
 
 .dashboard-heading-section {
-    -fx-spacing: 6;
+  -fx-spacing: 6;
 }
 
 .dashboard-heading {
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1f2a44;
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
 }
 
 .dashboard-description {
-    -fx-font-size: 14px;
-    -fx-text-fill: #52627a;
+  -fx-font-size: 14px;
+  -fx-text-fill: #52627a;
 }
 
 .summary-row {
-    -fx-padding: 0;
+  -fx-padding: 0;
 }
 
 .summary-card {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-border-color: #dbe3ee;
-    -fx-border-radius: 10;
-    -fx-border-width: 1;
-    -fx-padding: 16 16 16 16;
-    -fx-pref-width: 140;
-    -fx-min-width: 140;
-    -fx-min-height: 92;
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10;
+  -fx-border-color: #dbe3ee;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 16 16 16 16;
+  -fx-pref-width: 140;
+  -fx-min-width: 140;
+  -fx-min-height: 92;
 }
 
 .summary-card.wide-summary-card {
-    -fx-pref-width: 230;
-    -fx-min-width: 230;
+  -fx-pref-width: 230;
+  -fx-min-width: 230;
 }
 
 .summary-value {
-    -fx-font-size: 26px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1f2a44;
+  -fx-font-size: 26px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
 }
 
 .summary-label {
-    -fx-font-size: 12px;
-    -fx-text-fill: #52627a;
+  -fx-font-size: 12px;
+  -fx-text-fill: #52627a;
 }
 
 .dashboard-card {
-    -fx-background-color: #ffffff;
-    -fx-background-radius: 10;
-    -fx-border-color: #dbe3ee;
-    -fx-border-radius: 10;
-    -fx-border-width: 1;
-    -fx-padding: 22 24 22 24;
-    -fx-spacing: 12;
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10;
+  -fx-border-color: #dbe3ee;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 22 24 22 24;
+  -fx-spacing: 12;
 }
 
 .section-title {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1f2a44;
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
 }
 
 .section-caption {
-    -fx-font-size: 12px;
-    -fx-text-fill: #6b7c93;
+  -fx-font-size: 12px;
+  -fx-text-fill: #6b7c93;
 }
 
 .empty-state {
-    -fx-font-size: 13px;
-    -fx-text-fill: #6b7c93;
-    -fx-padding: 8 0 8 0;
+  -fx-font-size: 13px;
+  -fx-text-fill: #6b7c93;
+  -fx-padding: 8 0 8 0;
 }
 
 .course-list {
-    -fx-spacing: 0;
+  -fx-spacing: 0;
 }
 
 .course-row {
-    -fx-padding: 10 4 10 4;
-    -fx-border-color: transparent transparent #eef2f7 transparent;
-    -fx-border-width: 0 0 1 0;
+  -fx-padding: 10 4 10 4;
+  -fx-border-color: transparent transparent #eef2f7 transparent;
+  -fx-border-width: 0 0 1 0;
 }
 
 .course-code {
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2f5faa;
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
 }
 
 .course-name {
-    -fx-font-size: 13px;
-    -fx-text-fill: #1f2a44;
+  -fx-font-size: 13px;
+  -fx-text-fill: #1f2a44;
 }
 
 .course-prerequisites {
-    -fx-font-size: 12px;
-    -fx-text-fill: #6b7c93;
+  -fx-font-size: 12px;
+  -fx-text-fill: #6b7c93;
 }
 
 .exam-duration {
-    -fx-font-size: 12px;
-    -fx-text-fill: #6b7c93;
+  -fx-font-size: 12px;
+  -fx-text-fill: #6b7c93;
 }
 
 .quick-link-row {
-    -fx-padding: 4 0 0 0;
+  -fx-padding: 4 0 0 0;
 }
 
 .quick-link-button {
-    -fx-background-color: #f4f7fc;
-    -fx-background-radius: 7;
-    -fx-border-color: #d5dfec;
-    -fx-border-radius: 7;
-    -fx-border-width: 1;
-    -fx-text-fill: #1f2a44;
-    -fx-font-size: 13px;
-    -fx-padding: 9 14 9 14;
-    -fx-cursor: hand;
+  -fx-background-color: #f4f7fc;
+  -fx-background-radius: 7;
+  -fx-border-color: #d5dfec;
+  -fx-border-radius: 7;
+  -fx-border-width: 1;
+  -fx-text-fill: #1f2a44;
+  -fx-font-size: 13px;
+  -fx-padding: 9 14 9 14;
+  -fx-cursor: hand;
 }
 
 .quick-link-button:hover {
-    -fx-background-color: #e6eefb;
-    -fx-border-color: #9fb9df;
+  -fx-background-color: #e6eefb;
+  -fx-border-color: #9fb9df;
 }
 
 .quick-link-button:focused {
-    -fx-border-color: #5b8fd6;
+  -fx-border-color: #5b8fd6;
 }
 
 .courses-student-row {
-    -fx-alignment: center-left;
-    -fx-spacing: 10;
+  -fx-alignment: center-left;
+  -fx-spacing: 10;
 }
 
 .student-label {
-    -fx-font-size: 12px;
-    -fx-text-fill: #52627a;
+  -fx-font-size: 12px;
+  -fx-text-fill: #52627a;
 }
 
 .student-selector {
-    -fx-pref-width: 260;
-    -fx-font-size: 13px;
+  -fx-pref-width: 260;
+  -fx-font-size: 13px;
 }
 
 .student-completed {
-    -fx-font-size: 12px;
-    -fx-text-fill: #6b7c93;
+  -fx-font-size: 12px;
+  -fx-text-fill: #6b7c93;
 }
 
 .section-count {
-    -fx-background-color: #eef3fb;
-    -fx-background-radius: 999;
-    -fx-padding: 2 9 2 9;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2f5faa;
+  -fx-background-color: #eef3fb;
+  -fx-background-radius: 999;
+  -fx-padding: 2 9 2 9;
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
 }
 
 .course-card-row {
-    -fx-padding: 12 8 12 8;
+  -fx-padding: 12 8 12 8;
 }
 
 .course-row-selected {
-    -fx-background-color: #f0f5ff;
-    -fx-background-radius: 8;
-    -fx-border-color: transparent;
+  -fx-background-color: #f0f5ff;
+  -fx-background-radius: 8;
+  -fx-border-color: transparent;
 }
 
 .course-id {
-    -fx-font-size: 12px;
-    -fx-text-fill: #6b7c93;
+  -fx-font-size: 12px;
+  -fx-text-fill: #6b7c93;
 }
 
 .availability-badge {
-    -fx-background-radius: 999;
-    -fx-padding: 4 10 4 10;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
+  -fx-background-radius: 999;
+  -fx-padding: 4 10 4 10;
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
 }
 
 .availability-badge.available {
-    -fx-background-color: #e3f5ea;
-    -fx-text-fill: #1e7a46;
+  -fx-background-color: #e3f5ea;
+  -fx-text-fill: #1e7a46;
 }
 
 .availability-badge.unavailable {
-    -fx-background-color: #fdeaea;
-    -fx-text-fill: #b43c3c;
+  -fx-background-color: #fdeaea;
+  -fx-text-fill: #b43c3c;
 }
 
 .availability-badge.selected-badge {
-    -fx-background-color: #e3edff;
-    -fx-text-fill: #2f5faa;
+  -fx-background-color: #e3edff;
+  -fx-text-fill: #2f5faa;
 }
 
 .course-unavailable-reason {
-    -fx-font-size: 12px;
-    -fx-text-fill: #b43c3c;
+  -fx-font-size: 12px;
+  -fx-text-fill: #b43c3c;
 }
 
 .course-action-button {
-    -fx-background-radius: 7;
-    -fx-border-radius: 7;
-    -fx-border-width: 1;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-padding: 7 14 7 14;
-    -fx-cursor: hand;
+  -fx-background-radius: 7;
+  -fx-border-radius: 7;
+  -fx-border-width: 1;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-padding: 7 14 7 14;
+  -fx-cursor: hand;
 }
 
 .select-button {
-    -fx-background-color: #2f5faa;
-    -fx-border-color: #2f5faa;
-    -fx-text-fill: #ffffff;
+  -fx-background-color: #2f5faa;
+  -fx-border-color: #2f5faa;
+  -fx-text-fill: #ffffff;
 }
 
 .select-button:hover {
-    -fx-background-color: #264f91;
-    -fx-border-color: #264f91;
+  -fx-background-color: #264f91;
+  -fx-border-color: #264f91;
 }
 
 .remove-button {
-    -fx-background-color: #f4f7fc;
-    -fx-border-color: #d5dfec;
-    -fx-text-fill: #1f2a44;
+  -fx-background-color: #f4f7fc;
+  -fx-border-color: #d5dfec;
+  -fx-text-fill: #1f2a44;
 }
 
 .remove-button:hover {
-    -fx-background-color: #e6eefb;
-    -fx-border-color: #9fb9df;
+  -fx-background-color: #e6eefb;
+  -fx-border-color: #9fb9df;
 }
 
 .course-action-button:disabled {
-    -fx-background-color: #eef1f6;
-    -fx-border-color: #e2e8f0;
-    -fx-text-fill: #8a97aa;
-    -fx-opacity: 1;
-    -fx-cursor: default;
+  -fx-background-color: #eef1f6;
+  -fx-border-color: #e2e8f0;
+  -fx-text-fill: #8a97aa;
+  -fx-opacity: 1;
+  -fx-cursor: default;
 }
 
 .selected-course-row {
-    -fx-padding: 10 4 10 4;
-    -fx-border-color: transparent transparent #eef2f7 transparent;
-    -fx-border-width: 0 0 1 0;
-    -fx-alignment: center-left;
-    -fx-spacing: 10;
+  -fx-padding: 10 4 10 4;
+  -fx-border-color: transparent transparent #eef2f7 transparent;
+  -fx-border-width: 0 0 1 0;
+  -fx-alignment: center-left;
+  -fx-spacing: 10;
 }
 
 .exams-layout-row {
-    -fx-alignment: top-left;
+  -fx-alignment: top-left;
 }
 
 .exam-scheduling-card {
-    -fx-background-color: #fff8eb;
-    -fx-border-color: #f0d9a8;
+  -fx-background-color: #fff8eb;
+  -fx-border-color: #f0d9a8;
 }
 
 .scheduling-badge {
-    -fx-background-color: #fdecc8;
-    -fx-background-radius: 999;
-    -fx-padding: 4 10 4 10;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #8a5a00;
+  -fx-background-color: #fdecc8;
+  -fx-background-radius: 999;
+  -fx-padding: 4 10 4 10;
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #8a5a00;
 }
 
 .scheduling-text {
-    -fx-font-size: 13px;
-    -fx-text-fill: #4a4130;
+  -fx-font-size: 13px;
+  -fx-text-fill: #4a4130;
 }
 
 .scheduling-meta {
-    -fx-font-size: 12px;
-    -fx-text-fill: #7a6a4f;
+  -fx-font-size: 12px;
+  -fx-text-fill: #7a6a4f;
 }
 
 .exam-id {
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1f2a44;
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
 }
 
 .exam-duration-badge {
-    -fx-background-color: #eef3fb;
-    -fx-background-radius: 999;
-    -fx-padding: 4 10 4 10;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2f5faa;
+  -fx-background-color: #eef3fb;
+  -fx-background-radius: 999;
+  -fx-padding: 4 10 4 10;
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
 }
 
 .exam-card-row {
-    -fx-padding: 12 6 12 6;
+  -fx-padding: 12 6 12 6;
 }
 
 .exam-row-selected {
-    -fx-background-color: #f0f5ff;
-    -fx-background-radius: 8;
-    -fx-border-color: transparent;
+  -fx-background-color: #f0f5ff;
+  -fx-background-radius: 8;
+  -fx-border-color: transparent;
 }
 
 .exam-schedule-unavailable {
-    -fx-font-size: 12px;
-    -fx-text-fill: #7a6a4f;
+  -fx-font-size: 12px;
+  -fx-text-fill: #7a6a4f;
 }
 
 .exam-unresolved-warning {
-    -fx-font-size: 12px;
-    -fx-text-fill: #b43c3c;
+  -fx-font-size: 12px;
+  -fx-text-fill: #b43c3c;
 }
 
 .details-button {
-    -fx-background-color: #f4f7fc;
-    -fx-border-color: #d5dfec;
-    -fx-text-fill: #1f2a44;
+  -fx-background-color: #f4f7fc;
+  -fx-border-color: #d5dfec;
+  -fx-text-fill: #1f2a44;
 }
 
 .details-button:hover {
-    -fx-background-color: #e6eefb;
-    -fx-border-color: #9fb9df;
+  -fx-background-color: #e6eefb;
+  -fx-border-color: #9fb9df;
 }
 
 .details-button-selected {
-    -fx-background-color: #2f5faa;
-    -fx-border-color: #2f5faa;
-    -fx-text-fill: #ffffff;
+  -fx-background-color: #2f5faa;
+  -fx-border-color: #2f5faa;
+  -fx-text-fill: #ffffff;
 }
 
 .details-button-selected:hover {
-    -fx-background-color: #264f91;
-    -fx-border-color: #264f91;
+  -fx-background-color: #264f91;
+  -fx-border-color: #264f91;
 }
 
 .detail-row {
-    -fx-spacing: 8;
-    -fx-alignment: top-left;
+  -fx-spacing: 8;
+  -fx-alignment: top-left;
 }
 
 .detail-label {
-    -fx-font-size: 11px;
-    -fx-text-fill: #6b7c93;
-    -fx-min-width: 88;
-    -fx-pref-width: 88;
+  -fx-font-size: 11px;
+  -fx-text-fill: #6b7c93;
+  -fx-min-width: 88;
+  -fx-pref-width: 88;
 }
 
 .detail-value {
-    -fx-font-size: 13px;
-    -fx-text-fill: #1f2a44;
+  -fx-font-size: 13px;
+  -fx-text-fill: #1f2a44;
+}
+
+/* ================================
+   Prerequisite Analyzer
+   ================================ */
+
+.analysis-context {
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+  -fx-background-color: #eaf1fd;
+  -fx-background-radius: 8;
+  -fx-padding: 12 14 12 14;
+}
+
+.analysis-summary-row {
+  -fx-padding: 0;
+}
+
+.analysis-summary-card {
+  -fx-pref-width: 175;
+  -fx-min-width: 155;
+  -fx-min-height: 88;
+}
+
+/* Dependency graph nodes */
+
+.dependency-node {
+  -fx-background-color: #f8faff;
+  -fx-background-radius: 12;
+  -fx-border-color: #d5dfec;
+  -fx-border-radius: 12;
+  -fx-border-width: 1;
+  -fx-padding: 14 16 14 16;
+  -fx-spacing: 5;
+  -fx-min-width: 180;
+}
+
+.dependency-node.selected-dependency-node {
+  -fx-background-color: #eaf1fd;
+  -fx-border-color: #2f5faa;
+  -fx-border-width: 2;
+}
+
+.dependency-node-code {
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+}
+
+.dependency-node-name {
+  -fx-font-size: 13px;
+  -fx-text-fill: #1f2a44;
+}
+
+.dependency-node-role {
+  -fx-font-size: 11px;
+  -fx-text-fill: #6b7c93;
+}
+
+.graph-connector {
+  -fx-font-size: 28px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+}
+
+/* Indirect prerequisites and dependent courses */
+
+.relationship-course-chip {
+  -fx-background-color: #f4f7fc;
+  -fx-background-radius: 9;
+  -fx-border-color: #e0e7f1;
+  -fx-border-radius: 9;
+  -fx-border-width: 1;
+  -fx-padding: 10 12 10 12;
+  -fx-spacing: 8;
+}
+
+.relationship-course-code {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+}
+
+.relationship-course-name {
+  -fx-font-size: 12px;
+  -fx-text-fill: #1f2a44;
+}
+
+/* Graph validation */
+
+.graph-status {
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-padding: 10 12 10 12;
+  -fx-background-radius: 8;
+}
+
+.graph-status-valid {
+  -fx-background-color: #e3f5ea;
+  -fx-text-fill: #1e7a46;
+}
+
+.graph-status-invalid {
+  -fx-background-color: #fdeaea;
+  -fx-text-fill: #b43c3c;
+}
+
+/* Topological study order */
+
+.study-order-item {
+  -fx-background-color: #f8faff;
+  -fx-background-radius: 10;
+  -fx-border-color: #dbe3ee;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 12 14 12 14;
+  -fx-spacing: 10;
+  -fx-min-height: 66;
+}
+
+.study-order-number {
+  -fx-background-color: #2f5faa;
+  -fx-background-radius: 999;
+  -fx-min-width: 30;
+  -fx-min-height: 30;
+  -fx-pref-width: 30;
+  -fx-pref-height: 30;
+  -fx-alignment: center;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #ffffff;
+}
+
+.study-order-code {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+}
+
+.study-order-name {
+  -fx-font-size: 12px;
+  -fx-text-fill: #1f2a44;
+}
+
+/* ================================
+   Campus Graph Map
+   ================================ */
+
+.campus-map-scroll {
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 0;
+}
+
+.campus-map-scroll > .viewport {
+  -fx-background-color: transparent;
+}
+
+.campus-map-pane {
+  -fx-background-color: #f8faff;
+  -fx-background-radius: 12;
+  -fx-border-color: #dbe3ee;
+  -fx-border-radius: 12;
+  -fx-border-width: 1;
+}
+
+/* Graph edges */
+
+.campus-road {
+  -fx-stroke: #c4cedd;
+  -fx-stroke-width: 2.5;
+  -fx-opacity: 0.85;
+}
+
+.campus-road-active {
+  -fx-stroke: #2f5faa;
+  -fx-stroke-width: 4.5;
+  -fx-opacity: 1;
+}
+
+/* Distance labels on active edges */
+
+.campus-road-distance {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 999;
+  -fx-border-color: #2f5faa;
+  -fx-border-radius: 999;
+  -fx-border-width: 1;
+  -fx-padding: 3.6 6.3 3.6 6.3;
+  -fx-font-size: 19px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+}
+
+/* Circular graph nodes */
+
+.campus-map-node {
+  -fx-alignment: center;
+  -fx-spacing: 3;
+}
+
+.campus-map-node-circle {
+  -fx-fill: #ffffff;
+  -fx-stroke: #94a3b8;
+  -fx-stroke-width: 2.5;
+}
+
+.campus-map-node-code {
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
+}
+
+.campus-map-node-name {
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #52627a;
+  -fx-text-alignment: center;
+}
+
+/* Start node */
+
+.campus-map-node-start {
+  -fx-fill: #e3f5ea;
+  -fx-stroke: #23965b;
+  -fx-stroke-width: 3;
+}
+
+/* Destination node */
+
+.campus-map-node-destination {
+  -fx-fill: #fdeaea;
+  -fx-stroke: #d34b4b;
+  -fx-stroke-width: 3;
+}
+
+/* Intermediate route nodes */
+
+.campus-map-node-route {
+  -fx-fill: #eaf1fd;
+  -fx-stroke: #2f5faa;
+  -fx-stroke-width: 3;
+}
+
+/* Legend */
+
+.campus-map-legend-item {
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+}
+
+.legend-building {
+  -fx-text-fill: #52627a;
+}
+
+.legend-road {
+  -fx-text-fill: #94a3b8;
+}
+
+.legend-route {
+  -fx-text-fill: #2f5faa;
+}
+
+.legend-start {
+  -fx-text-fill: #23965b;
+}
+
+.legend-destination {
+  -fx-text-fill: #d34b4b;
+}
+
+/* =========================================
+   Dashboard - Hero
+   ========================================= */
+
+.dashboard-hero {
+  -fx-background-color: #17233d;
+  -fx-background-radius: 14;
+  -fx-padding: 26 28 26 28;
+  -fx-spacing: 10;
+}
+
+.dashboard-hero-eyebrow {
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-letter-spacing: 1.4px;
+  -fx-text-fill: #9fb9df;
+}
+
+.dashboard-hero-title {
+  -fx-font-size: 29px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #ffffff;
+}
+
+.dashboard-hero-description {
+  -fx-font-size: 13px;
+  -fx-text-fill: #c4d0e2;
+  -fx-max-width: 620;
+}
+
+.dashboard-hero-button {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 7;
+  -fx-border-color: transparent;
+  -fx-text-fill: #17233d;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-padding: 9 15 9 15;
+  -fx-cursor: hand;
+}
+
+.dashboard-hero-button:hover {
+  -fx-background-color: #eaf1fd;
+}
+
+.dashboard-hero-button:disabled {
+  -fx-opacity: 0.5;
+}
+
+/* =========================================
+   Dashboard - Metrics
+   ========================================= */
+
+.dashboard-summary-grid {
+  -fx-padding: 0;
+}
+
+.dashboard-metric-card {
+  -fx-pref-width: 165;
+  -fx-min-width: 145;
+  -fx-min-height: 105;
+  -fx-padding: 17 18 17 18;
+}
+
+.dashboard-metric-value {
+  -fx-font-size: 27px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
+}
+
+.dashboard-metric-label {
+  -fx-font-size: 12px;
+  -fx-text-fill: #6b7c93;
+}
+
+.dashboard-metric-primary {
+  -fx-border-color: #2f5faa;
+  -fx-border-width: 0 0 0 3;
+}
+
+.dashboard-metric-blue {
+  -fx-border-color: #5286ca;
+  -fx-border-width: 0 0 0 3;
+}
+
+.dashboard-metric-purple {
+  -fx-border-color: #8872c8;
+  -fx-border-width: 0 0 0 3;
+}
+
+.dashboard-metric-teal {
+  -fx-border-color: #379c9a;
+  -fx-border-width: 0 0 0 3;
+}
+
+.dashboard-metric-orange {
+  -fx-border-color: #d69a49;
+  -fx-border-width: 0 0 0 3;
+}
+
+/* =========================================
+   Dashboard - Insights
+   ========================================= */
+
+.dashboard-insights-row {
+  -fx-alignment: top-left;
+}
+
+.dashboard-insight-card {
+  -fx-min-height: 205;
+}
+
+.dashboard-insight-value {
+  -fx-font-size: 28px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+}
+
+.dashboard-insight-caption {
+  -fx-font-size: 12px;
+  -fx-text-fill: #52627a;
+}
+
+.dashboard-insight-divider {
+  -fx-min-height: 1;
+  -fx-pref-height: 1;
+  -fx-max-height: 1;
+  -fx-background-color: #e8edf4;
+}
+
+.dashboard-progress {
+  -fx-pref-height: 10;
+  -fx-min-height: 10;
+  -fx-max-height: 10;
+  -fx-accent: #2f5faa;
+}
+
+.dashboard-progress > .track {
+  -fx-background-color: #e8edf4;
+  -fx-background-radius: 999;
+}
+
+.dashboard-progress > .bar {
+  -fx-background-color: #2f5faa;
+  -fx-background-radius: 999;
+  -fx-background-insets: 0;
+}
+
+/* =========================================
+   Dashboard - Preview Sections
+   ========================================= */
+
+.dashboard-preview-row {
+  -fx-alignment: top-left;
+}
+
+.dashboard-preview-card {
+  -fx-min-height: 300;
+}
+
+.dashboard-preview-code {
+  -fx-background-color: #eef3fb;
+  -fx-background-radius: 6;
+  -fx-padding: 5 8 5 8;
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+}
+
+.dashboard-preview-badge {
+  -fx-background-color: #f1f4f8;
+  -fx-background-radius: 999;
+  -fx-padding: 4 8 4 8;
+  -fx-font-size: 10px;
+  -fx-text-fill: #52627a;
+}
+
+.dashboard-preview-row-item {
+  -fx-padding: 11 4 11 4;
+  -fx-border-color: transparent transparent #eef2f7 transparent;
+  -fx-border-width: 0 0 1 0;
+}
+
+.dashboard-preview-button {
+  -fx-background-color: #f4f7fc;
+  -fx-background-radius: 7;
+  -fx-border-color: #d5dfec;
+  -fx-border-radius: 7;
+  -fx-text-fill: #2f5faa;
+  -fx-font-size: 11px;
+  -fx-font-weight: bold;
+  -fx-padding: 7 10 7 10;
+  -fx-cursor: hand;
+}
+
+.dashboard-preview-button:hover {
+  -fx-background-color: #e6eefb;
+  -fx-border-color: #9fb9df;
+}
+
+.dashboard-preview-footer {
+  -fx-font-size: 11px;
+  -fx-text-fill: #8492a6;
+  -fx-padding: 5 0 0 0;
+}
+
+/* =========================================
+   Dashboard - Quick Navigation
+   ========================================= */
+
+.dashboard-quick-links {
+  -fx-padding: 2 0 0 0;
+}
+
+/* =========================================
+   Exams View - Header
+   ========================================= */
+
+.exams-header-eyebrow {
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-letter-spacing: 1.2px;
+  -fx-text-fill: #6b83a5;
+}
+
+/* =========================================
+   Exams View - Metrics
+   ========================================= */
+
+.exams-metric-card {
+  -fx-pref-width: 175;
+  -fx-min-width: 150;
+  -fx-min-height: 100;
+  -fx-padding: 17 18 17 18;
+}
+
+.exams-metric-value {
+  -fx-font-size: 25px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
+}
+
+.exams-metric-blue {
+  -fx-border-color: #5286ca;
+  -fx-border-width: 0 0 0 3;
+}
+
+.exams-metric-purple {
+  -fx-border-color: #8872c8;
+  -fx-border-width: 0 0 0 3;
+}
+
+.exams-metric-teal {
+  -fx-border-color: #379c9a;
+  -fx-border-width: 0 0 0 3;
+}
+
+.exams-metric-orange {
+  -fx-border-color: #d69a49;
+  -fx-border-width: 0 0 0 3;
+}
+
+/* =========================================
+   Exams View - Scheduling Panel
+   ========================================= */
+
+.exams-scheduling-panel {
+  -fx-background-color: #fffaf0;
+  -fx-border-color: #f0dfbb;
+  -fx-border-width: 1;
+}
+
+.exams-scheduling-indicator {
+  -fx-background-color: #fdecc8;
+  -fx-background-radius: 999;
+  -fx-min-width: 38;
+  -fx-min-height: 38;
+  -fx-pref-width: 38;
+  -fx-pref-height: 38;
+  -fx-alignment: center;
+  -fx-font-size: 19px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #9a6710;
+}
+
+.exams-scheduling-badge {
+  -fx-background-color: #fdecc8;
+  -fx-background-radius: 999;
+  -fx-padding: 5 10 5 10;
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #8a5a00;
+}
+
+/* =========================================
+   Exams View - Main Layout
+   ========================================= */
+
+.exams-layout-row {
+  -fx-alignment: top-left;
+}
+
+.exams-list-panel {
+  -fx-spacing: 12;
+}
+
+.exam-details-panel {
+  -fx-spacing: 14;
+}
+
+/* =========================================
+   Exams View - Exam List Items
+   ========================================= */
+
+.exam-list-item {
+  -fx-background-color: #fbfcfe;
+  -fx-background-radius: 10;
+  -fx-border-color: #e5eaf1;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 13 12 13 12;
+  -fx-spacing: 8;
+}
+
+.exam-list-item-selected {
+  -fx-background-color: #f0f5ff;
+  -fx-border-color: #7298d1;
+  -fx-border-width: 1.5;
+}
+
+.exam-list-index {
+  -fx-background-color: #eef3fb;
+  -fx-background-radius: 6;
+  -fx-min-width: 30;
+  -fx-min-height: 26;
+  -fx-alignment: center;
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #526b91;
+}
+
+.exam-list-item-selected .exam-list-index {
+  -fx-background-color: #dce8fa;
+  -fx-text-fill: #2f5faa;
+}
+
+.exam-details-button {
+  -fx-font-size: 10px;
+  -fx-padding: 6 10 6 10;
+}
+
+/* =========================================
+   Exams View - Details Panel
+   ========================================= */
+
+.exam-details-id {
+  -fx-font-size: 17px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
+}
+
+.exam-details-status {
+  -fx-background-color: #fff1d6;
+  -fx-background-radius: 999;
+  -fx-padding: 4 9 4 9;
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #94630b;
+}
+
+.exam-duration-highlight {
+  -fx-background-color: #f0f5ff;
+  -fx-background-radius: 10;
+  -fx-border-color: #d8e4f5;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 15 16 15 16;
+}
+
+.exam-duration-value {
+  -fx-font-size: 27px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+}
+
+.exam-duration-unit {
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #6b7c93;
+}
+
+.exam-details-section-title {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2f5faa;
+  -fx-padding: 5 0 0 0;
+}
+
+.exam-details-panel .detail-row {
+  -fx-padding: 7 0 7 0;
+  -fx-border-color: transparent transparent #eef2f7 transparent;
+  -fx-border-width: 0 0 1 0;
+}
+
+.exam-details-panel .detail-label {
+  -fx-min-width: 82;
+  -fx-pref-width: 82;
+}
+
+.exam-schedule-unavailable {
+  -fx-background-color: #fff8eb;
+  -fx-background-radius: 8;
+  -fx-padding: 10 12 10 12;
+  -fx-font-size: 11px;
+  -fx-text-fill: #806a43;
+}
+
+/* =========================================
+   Study Planner - Header
+   ========================================= */
+
+.study-planner-hero {
+  -fx-background-color: #17233d;
+  -fx-background-radius: 14;
+  -fx-padding: 25 27 25 27;
+}
+
+.study-planner-hero .dashboard-heading {
+  -fx-font-size: 28px;
+  -fx-font-weight: bold;
+  -fx-text-fill: white;
+}
+
+.study-planner-hero .dashboard-description {
+  -fx-text-fill: #c4d0e2;
+  -fx-font-size: 12px;
+}
+
+/* =========================================
+   Study Planner - Support
+   ========================================= */
+
+.study-planner-support {
+  -fx-background-color: #f0f5ff;
+  -fx-border-color: #d6e3f6;
+  -fx-border-width: 1;
+}
+
+.study-planner-support .section-title {
+  -fx-text-fill: #2f5faa;
+}
+
+.study-planner-support .scheduling-badge {
+  -fx-background-color: #dce8fa;
+  -fx-text-fill: #2f5faa;
+}
+
+.study-planner-support .scheduling-text {
+  -fx-text-fill: #354966;
+}
+
+.study-planner-support .scheduling-meta {
+  -fx-text-fill: #718198;
+}
+
+/* =========================================
+   Study Planner - Metrics
+   ========================================= */
+
+.study-planner-metric {
+  -fx-pref-width: 165;
+  -fx-min-width: 140;
+  -fx-min-height: 100;
+  -fx-padding: 16 18 16 18;
+  -fx-border-color: #e1e8f1;
+  -fx-border-width: 0 0 0 3;
+}
+
+.study-planner-metric .summary-value {
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #253957;
+}
+
+.study-planner-metric .summary-label {
+  -fx-font-size: 11px;
+  -fx-text-fill: #718198;
+}
+
+/* =========================================
+   Study Planner - Student Context
+   ========================================= */
+
+.study-planner-student {
+  -fx-spacing: 14;
+}
+
+.study-planner-student .student-label {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #52627a;
+}
+
+.study-planner-student .student-completed {
+  -fx-background-color: #f0f5ff;
+  -fx-background-radius: 8;
+  -fx-padding: 11 13 11 13;
+  -fx-text-fill: #345783;
+  -fx-font-size: 12px;
+}
+
+.study-planner-student .student-selector {
+  -fx-pref-width: 250;
+  -fx-background-radius: 7;
+}
+
+.study-planner-student .course-row {
+  -fx-background-color: #fafbfd;
+  -fx-background-radius: 8;
+  -fx-padding: 11;
+}
+
+/* =========================================
+   Study Planner - Course Context
+   ========================================= */
+
+.study-planner-course-card,
+.study-planner-exam-card {
+  -fx-spacing: 12;
+}
+
+.study-planner-course-row {
+  -fx-background-color: #fbfcfe;
+  -fx-background-radius: 9;
+  -fx-border-color: #e7ecf3;
+  -fx-border-radius: 9;
+  -fx-padding: 12;
+  -fx-spacing: 7;
+}
+
+.study-planner-course-row:hover {
+  -fx-background-color: #f2f6fc;
+  -fx-border-color: #cbd9ec;
+}
+
+.study-planner-course-row .course-prerequisites {
+  -fx-font-size: 11px;
+  -fx-text-fill: #65758c;
+}
+
+.study-planner-course-row .course-unavailable-reason {
+  -fx-background-color: #fff6e9;
+  -fx-background-radius: 6;
+  -fx-padding: 6 8 6 8;
+  -fx-text-fill: #936b2e;
+  -fx-font-size: 10px;
+}
+
+.study-planner-course-row .course-id {
+  -fx-font-size: 10px;
+  -fx-text-fill: #99a5b5;
+}
+
+/* =========================================
+   Study Planner - Exam Preparation
+   ========================================= */
+
+.study-planner-exam-row {
+  -fx-background-color: #fbfcfe;
+  -fx-background-radius: 8;
+  -fx-border-color: #e7ecf3;
+  -fx-border-radius: 8;
+  -fx-padding: 11;
+}
+
+.study-planner-exam-row .exam-id {
+  -fx-font-weight: bold;
+  -fx-text-fill: #344967;
+}
+
+/* =========================================
+   Study Planner - Study Sessions
+   ========================================= */
+
+.study-planner-sessions {
+  -fx-background-color: #fafbfd;
+  -fx-border-color: #e2e8f0;
+  -fx-border-width: 1;
+}
+
+.study-planner-sessions .scheduling-badge {
+  -fx-background-color: #edf0f4;
+  -fx-text-fill: #68778b;
+}
+
+.study-planner-sessions .scheduling-text {
+  -fx-text-fill: #52627a;
+}
+
+.study-planner-sessions .scheduling-meta {
+  -fx-text-fill: #8492a6;
+}
+
+/* ================================
+   Performance Analysis View
+   ================================ */
+
+.performance-heading-section {
+  -fx-spacing: 8;
+  -fx-padding: 0 0 4 0;
+}
+
+.performance-student-card {
+  -fx-spacing: 14;
+  -fx-border-color: #d5dfec;
+}
+
+.performance-student-card .student-selector {
+  -fx-pref-width: 300;
+}
+
+.performance-notice-card {
+  -fx-background-color: #fff8eb;
+  -fx-border-color: #ecd6a8;
+  -fx-border-width: 1;
+  -fx-spacing: 14;
+}
+
+.performance-notice-summary {
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #59451f;
+  -fx-line-spacing: 3;
+}
+
+.performance-notice-detail {
+  -fx-font-size: 12px;
+  -fx-text-fill: #75664d;
+  -fx-line-spacing: 2;
+}
+
+.performance-summary-card {
+  -fx-pref-width: 165;
+  -fx-min-width: 145;
+  -fx-min-height: 100;
+  -fx-spacing: 8;
+  -fx-border-color: #dbe3ee;
+}
+
+.performance-summary-card .summary-value {
+  -fx-font-size: 28px;
+  -fx-text-fill: #2f5faa;
+}
+
+.performance-activity-card {
+  -fx-spacing: 18;
+}
+
+.performance-record-section {
+  -fx-spacing: 10;
+  -fx-padding: 12 0 4 0;
+}
+
+.performance-record-section .section-title {
+  -fx-font-size: 15px;
+}
+
+.performance-record-row {
+  -fx-background-color: #fbfcfe;
+  -fx-background-radius: 7;
+  -fx-border-color: transparent transparent #e8edf4 transparent;
+  -fx-padding: 13 10 13 10;
+}
+
+.performance-record-row:hover {
+  -fx-background-color: #f1f5fb;
+}
+
+.performance-exam-card {
+  -fx-spacing: 14;
+}
+
+.performance-exam-row {
+  -fx-background-color: #fbfcfe;
+  -fx-background-radius: 8;
+  -fx-border-color: transparent transparent #e8edf4 transparent;
+  -fx-padding: 14 12 14 12;
+  -fx-spacing: 7;
+}
+
+.performance-exam-row:hover {
+  -fx-background-color: #f1f5fb;
+}
+
+.performance-notes-card {
+  -fx-background-color: #fffdf8;
+  -fx-border-color: #eadfc9;
+  -fx-spacing: 12;
+}
+
+.performance-notes-card .section-title {
+  -fx-text-fill: #59451f;
 }

@@ -25,13 +25,13 @@ public class PrerequisiteAnalyzerView extends VBox {
     private final VBox content = new VBox(16);
     private final ComboBox<Course> courseSelector = new ComboBox<>();
 
-    private final VBox directPrerequisitesSection = new VBox(8);
+    private final FlowPane summaryRow = new FlowPane();
     private final VBox indirectPrerequisitesSection = new VBox(8);
     private final VBox dependentsSection = new VBox(8);
-    private final VBox graphSection = new VBox(8);
+    private final VBox graphSection = new VBox(12);
+    private final VBox studyOrderSection = new VBox(10);
 
     private final Label cycleStatus = new Label();
-    private final Label studyOrder = new Label();
     private final Label statusMessage = new Label();
 
     private Course[] courses = new Course[0];
@@ -42,7 +42,9 @@ public class PrerequisiteAnalyzerView extends VBox {
 
     public PrerequisiteAnalyzerView(PrerequisiteService service) {
         if (service == null) {
-            throw new IllegalArgumentException("PrerequisiteService cannot be null");
+            throw new IllegalArgumentException(
+                    "PrerequisiteService cannot be null"
+            );
         }
 
         this.service = service;
@@ -60,8 +62,8 @@ public class PrerequisiteAnalyzerView extends VBox {
         heading.getStyleClass().add("dashboard-heading");
 
         Label description = new Label(
-                "Explore direct and indirect prerequisites, dependent courses, "
-                        + "and the recommended study order."
+                "Explore course dependencies, prerequisite relationships, "
+                        + "and a valid study order."
         );
         description.getStyleClass().add("dashboard-description");
         description.setWrapText(true);
@@ -76,12 +78,13 @@ public class PrerequisiteAnalyzerView extends VBox {
         selectorTitle.getStyleClass().add("section-title");
 
         Label selectorDescription = new Label(
-                "Choose a course to analyze its prerequisite relationships."
+                "Choose a course to explore its prerequisite relationships."
         );
         selectorDescription.getStyleClass().add("section-caption");
         selectorDescription.setWrapText(true);
 
         courseSelector.setMaxWidth(Double.MAX_VALUE);
+
         courseSelector.setConverter(new StringConverter<Course>() {
             @Override
             public String toString(Course course) {
@@ -112,17 +115,35 @@ public class PrerequisiteAnalyzerView extends VBox {
                 courseSelector
         );
 
-        statusMessage.getStyleClass().add("empty-state");
+        statusMessage.getStyleClass().add("analysis-context");
         statusMessage.setWrapText(true);
+
+        summaryRow.getStyleClass().add("analysis-summary-row");
+        summaryRow.setHgap(12);
+        summaryRow.setVgap(12);
 
         content.getChildren().addAll(
                 header,
                 selectorCard,
                 statusMessage,
-                buildAnalysisCard("Direct Prerequisites", directPrerequisitesSection),
-                buildAnalysisCard("Indirect Prerequisites", indirectPrerequisitesSection),
-                buildAnalysisCard("Dependent Courses", dependentsSection),
-                buildAnalysisCard("Prerequisite Graph", graphSection),
+                summaryRow,
+                buildAnalysisCard(
+                        "Prerequisite Graph",
+                        "Arrows represent direct prerequisite relationships.",
+                        graphSection
+                ),
+                buildAnalysisCard(
+                        "Indirect Prerequisites",
+                        "These courses are prerequisites through one or more "
+                                + "intermediate courses, rather than direct requirements.",
+                        indirectPrerequisitesSection
+                ),
+                buildAnalysisCard(
+                        "Dependent Courses",
+                        "All courses that depend on this course, directly "
+                                + "or through other prerequisite relationships.",
+                        dependentsSection
+                ),
                 buildOverviewCard()
         );
 
@@ -136,7 +157,11 @@ public class PrerequisiteAnalyzerView extends VBox {
         getChildren().add(scrollPane);
     }
 
-    private VBox buildAnalysisCard(String titleText, VBox sectionContent) {
+    private VBox buildAnalysisCard(
+            String titleText,
+            String descriptionText,
+            VBox sectionContent
+    ) {
         VBox card = new VBox(10);
         card.getStyleClass().add("dashboard-card");
         card.setMaxWidth(Double.MAX_VALUE);
@@ -144,7 +169,16 @@ public class PrerequisiteAnalyzerView extends VBox {
         Label title = new Label(titleText);
         title.getStyleClass().add("section-title");
 
-        card.getChildren().addAll(title, sectionContent);
+        Label description = new Label(descriptionText);
+        description.getStyleClass().add("section-caption");
+        description.setWrapText(true);
+
+        card.getChildren().addAll(
+                title,
+                description,
+                sectionContent
+        );
+
         return card;
     }
 
@@ -158,21 +192,27 @@ public class PrerequisiteAnalyzerView extends VBox {
         Label cycleTitle = new Label("Cycle Detection");
         cycleTitle.getStyleClass().add("section-caption");
 
-        cycleStatus.getStyleClass().add("course-name");
+        cycleStatus.getStyleClass().add("graph-status");
         cycleStatus.setWrapText(true);
 
         Label orderTitle = new Label("Topological Study Order");
         orderTitle.getStyleClass().add("section-caption");
 
-        studyOrder.getStyleClass().add("course-prerequisites");
-        studyOrder.setWrapText(true);
+        Label orderDescription = new Label(
+                "The numbered cards show one valid ordering of all courses "
+                        + "that respects their prerequisite dependencies. "
+                        + "Two consecutive courses are not necessarily directly dependent."
+        );
+        orderDescription.getStyleClass().add("section-caption");
+        orderDescription.setWrapText(true);
 
         card.getChildren().addAll(
                 title,
                 cycleTitle,
                 cycleStatus,
                 orderTitle,
-                studyOrder
+                orderDescription,
+                studyOrderSection
         );
 
         return card;
@@ -181,11 +221,9 @@ public class PrerequisiteAnalyzerView extends VBox {
     private void loadCourses() {
         Course[] loadedCourses = DataLoader.courses();
 
-        if (loadedCourses == null) {
-            courses = new Course[0];
-        } else {
-            courses = loadedCourses;
-        }
+        courses = loadedCourses == null
+                ? new Course[0]
+                : loadedCourses;
 
         courseSelector.getItems().clear();
 
@@ -224,36 +262,57 @@ public class PrerequisiteAnalyzerView extends VBox {
             String[] dependent = service.dependents(courseId);
 
             boolean hasCycle = service.hasCycle();
-            int[] order = service.studyOrder();
+
+            /*
+             * Topological sorting is impossible when a cycle exists.
+             * Avoid calling studyOrder() in that case so the cycle
+             * information remains visible in the UI.
+             */
+            int[] order = hasCycle
+                    ? new int[0]
+                    : service.studyOrder();
 
             statusMessage.setText(
-                    "Analysis for " + selectedCourse.code()
-                            + " - " + selectedCourse.name()
+                    "Analysis for "
+                            + safeText(selectedCourse.code(), "Unknown")
+                            + " - "
+                            + safeText(selectedCourse.name(), "Unnamed course")
             );
 
-            displayCourses(directPrerequisitesSection, direct);
-            displayCourses(indirectPrerequisitesSection, indirect);
-            displayCourses(dependentsSection, dependent);
+            displaySummary(
+                    direct.length,
+                    indirect.length,
+                    dependent.length
+            );
 
             displayGraph(selectedCourse, direct);
 
-            cycleStatus.setText(
-                    hasCycle
-                            ? "A cycle was detected in the prerequisite graph."
-                            : "No cycles detected. The prerequisite graph is valid."
+            displayCourses(
+                    indirectPrerequisitesSection,
+                    indirect,
+                    "No indirect prerequisites found."
             );
 
-            studyOrder.setText(formatStudyOrder(order));
+            displayCourses(
+                    dependentsSection,
+                    dependent,
+                    "No dependent courses found."
+            );
+
+            displayCycleStatus(hasCycle);
+            displayStudyOrder(order, hasCycle);
 
         } catch (UnsupportedOperationException exception) {
             clearAnalysis();
+
             showMessage(
-                    "Prerequisite analysis is not implemented in "
-                            + "PrerequisiteService yet."
+                    "Prerequisite analysis is not implemented "
+                            + "in PrerequisiteService yet."
             );
 
         } catch (RuntimeException exception) {
             clearAnalysis();
+
             showMessage(
                     "Unable to analyze this course: "
                             + exception.getMessage()
@@ -261,100 +320,306 @@ public class PrerequisiteAnalyzerView extends VBox {
         }
     }
 
-    private void displayCourses(VBox section, String[] courseIds) {
+    private void displaySummary(
+            int directCount,
+            int indirectCount,
+            int dependentCount
+    ) {
+        summaryRow.getChildren().clear();
+
+        summaryRow.getChildren().addAll(
+                buildSummaryCard(
+                        String.valueOf(directCount),
+                        "Direct Prerequisites"
+                ),
+                buildSummaryCard(
+                        String.valueOf(indirectCount),
+                        "Indirect Prerequisites"
+                ),
+                buildSummaryCard(
+                        String.valueOf(dependentCount),
+                        "Dependent Courses"
+                )
+        );
+    }
+
+    private VBox buildSummaryCard(String valueText, String labelText) {
+        Label value = new Label(valueText);
+        value.getStyleClass().add("summary-value");
+
+        Label label = new Label(labelText);
+        label.getStyleClass().add("summary-label");
+        label.setWrapText(true);
+
+        VBox card = new VBox(6, value, label);
+        card.getStyleClass().addAll(
+                "summary-card",
+                "analysis-summary-card"
+        );
+
+        return card;
+    }
+
+    /**
+     * Displays the selected course and its direct prerequisites.
+     *
+     * The arrows represent actual direct prerequisite relationships.
+     */
+    private void displayGraph(
+            Course selectedCourse,
+            String[] prerequisites
+    ) {
+        graphSection.getChildren().clear();
+
+        if (prerequisites == null || prerequisites.length == 0) {
+            Label empty = new Label(
+                    "This course does not require any prerequisite courses."
+            );
+            empty.getStyleClass().add("empty-state");
+            empty.setWrapText(true);
+
+            graphSection.getChildren().addAll(
+                    empty,
+                    buildDependencyNode(
+                            selectedCourse,
+                            selectedCourse.courseId(),
+                            true
+                    )
+            );
+
+            return;
+        }
+
+        Label prerequisitesTitle = new Label("Direct Prerequisites");
+        prerequisitesTitle.getStyleClass().add("section-caption");
+
+        FlowPane prerequisiteNodes = new FlowPane();
+        prerequisiteNodes.setHgap(12);
+        prerequisiteNodes.setVgap(12);
+        prerequisiteNodes.setAlignment(Pos.CENTER);
+
+        for (String prerequisiteId : prerequisites) {
+            Course prerequisite = findCourse(prerequisiteId);
+
+            prerequisiteNodes.getChildren().add(
+                    buildDependencyNode(
+                            prerequisite,
+                            prerequisiteId,
+                            false
+                    )
+            );
+        }
+
+        Label connector = new Label("↓");
+        connector.getStyleClass().add("graph-connector");
+        connector.setMaxWidth(Double.MAX_VALUE);
+        connector.setAlignment(Pos.CENTER);
+
+        HBox selectedCourseContainer = new HBox(
+                buildDependencyNode(
+                        selectedCourse,
+                        selectedCourse.courseId(),
+                        true
+                )
+        );
+        selectedCourseContainer.setAlignment(Pos.CENTER);
+
+        graphSection.getChildren().addAll(
+                prerequisitesTitle,
+                prerequisiteNodes,
+                connector,
+                selectedCourseContainer
+        );
+    }
+
+    private VBox buildDependencyNode(
+            Course course,
+            String fallbackText,
+            boolean selected
+    ) {
+        String code = course == null
+                ? safeText(fallbackText, "Unknown")
+                : safeText(course.code(), safeText(fallbackText, "Unknown"));
+
+        String name = course == null
+                ? "Course details unavailable"
+                : safeText(course.name(), "Unnamed course");
+
+        Label codeLabel = new Label(code);
+        codeLabel.getStyleClass().add("dependency-node-code");
+        codeLabel.setWrapText(true);
+
+        Label nameLabel = new Label(name);
+        nameLabel.getStyleClass().add("dependency-node-name");
+        nameLabel.setWrapText(true);
+
+        Label roleLabel = new Label(
+                selected ? "Selected Course" : "Required Course"
+        );
+        roleLabel.getStyleClass().add("dependency-node-role");
+
+        VBox node = new VBox(
+                5,
+                codeLabel,
+                nameLabel,
+                roleLabel
+        );
+
+        node.getStyleClass().add("dependency-node");
+
+        if (selected) {
+            node.getStyleClass().add("selected-dependency-node");
+        }
+
+        node.setPrefWidth(210);
+        node.setMaxWidth(240);
+
+        return node;
+    }
+
+    private void displayCourses(
+            VBox section,
+            String[] courseIds,
+            String emptyMessage
+    ) {
         section.getChildren().clear();
 
         if (courseIds == null || courseIds.length == 0) {
-            addEmptyMessage(section, "No courses found.");
+            addEmptyMessage(section, emptyMessage);
             return;
         }
 
         FlowPane flow = new FlowPane();
-        flow.setHgap(8);
-        flow.setVgap(8);
+        flow.setHgap(10);
+        flow.setVgap(10);
 
         for (String courseId : courseIds) {
             Course course = findCourse(courseId);
 
-            String text;
-
-            if (course == null) {
-                text = courseId == null ? "Unknown course" : courseId;
-            } else {
-                text = course.code() + " - " + course.name();
-            }
-
-            Label courseLabel = new Label(text);
-            courseLabel.getStyleClass().add("availability-badge");
-
-            flow.getChildren().add(courseLabel);
+            flow.getChildren().add(
+                    buildRelationshipChip(course, courseId)
+            );
         }
 
         section.getChildren().add(flow);
     }
 
-    private void displayGraph(Course selectedCourse, String[] prerequisites) {
-        graphSection.getChildren().clear();
+    private HBox buildRelationshipChip(
+            Course course,
+            String fallbackText
+    ) {
+        String code = course == null
+                ? safeText(fallbackText, "Unknown")
+                : safeText(course.code(), safeText(fallbackText, "Unknown"));
 
-        if (prerequisites == null || prerequisites.length == 0) {
+        String name = course == null
+                ? "Course details unavailable"
+                : safeText(course.name(), "Unnamed course");
+
+        Label codeLabel = new Label(code);
+        codeLabel.getStyleClass().add("relationship-course-code");
+
+        Label nameLabel = new Label(name);
+        nameLabel.getStyleClass().add("relationship-course-name");
+        nameLabel.setWrapText(true);
+        nameLabel.setMaxWidth(220);
+
+        HBox chip = new HBox(8, codeLabel, nameLabel);
+        chip.setAlignment(Pos.CENTER_LEFT);
+        chip.getStyleClass().add("relationship-course-chip");
+
+        return chip;
+    }
+
+    private void displayCycleStatus(boolean hasCycle) {
+        cycleStatus.getStyleClass().removeAll(
+                "graph-status-valid",
+                "graph-status-invalid"
+        );
+
+        if (hasCycle) {
+            cycleStatus.setText(
+                    "A cycle was detected. A valid topological study order "
+                            + "cannot be generated."
+            );
+
+            cycleStatus.getStyleClass().add("graph-status-invalid");
+
+        } else {
+            cycleStatus.setText(
+                    "No cycles detected. The prerequisite graph is valid."
+            );
+
+            cycleStatus.getStyleClass().add("graph-status-valid");
+        }
+    }
+
+    private void displayStudyOrder(int[] order, boolean hasCycle) {
+        studyOrderSection.getChildren().clear();
+
+        if (hasCycle) {
             addEmptyMessage(
-                    graphSection,
-                    "This course has no prerequisite relationships."
+                    studyOrderSection,
+                    "Study order is unavailable because the graph contains a cycle."
             );
             return;
         }
 
-        FlowPane graph = new FlowPane();
-        graph.setHgap(8);
-        graph.setVgap(12);
-        graph.setAlignment(Pos.CENTER_LEFT);
-
-        for (String prerequisiteId : prerequisites) {
-            Course prerequisite = findCourse(prerequisiteId);
-
-            String prerequisiteCode = prerequisite == null
-                    ? prerequisiteId
-                    : prerequisite.code();
-
-            Label prerequisiteNode = new Label(
-                    prerequisiteCode == null ? "Unknown" : prerequisiteCode
-            );
-            prerequisiteNode.getStyleClass().add(
-                    "availability-badge"
-            );
-
-            Label arrow = new Label("→");
-            arrow.getStyleClass().add("course-name");
-
-            graph.getChildren().addAll(prerequisiteNode, arrow);
-        }
-
-        Label selectedNode = new Label(selectedCourse.code());
-        selectedNode.getStyleClass().addAll(
-                "availability-badge",
-                "selected-badge"
-        );
-
-        graph.getChildren().add(selectedNode);
-        graphSection.getChildren().add(graph);
-    }
-
-    private String formatStudyOrder(int[] order) {
         if (order == null || order.length == 0) {
-            return "No study order available.";
+            addEmptyMessage(
+                    studyOrderSection,
+                    "No study order available."
+            );
+            return;
         }
 
-        StringBuilder builder = new StringBuilder();
+        FlowPane flow = new FlowPane();
+        flow.setHgap(10);
+        flow.setVgap(10);
 
         for (int i = 0; i < order.length; i++) {
-            if (i > 0) {
-                builder.append(" → ");
-            }
+            /*
+             * The values returned by studyOrder() are graph vertex indices,
+             * not course IDs or course codes.
+             */
+            Course course = service.getCourseByVertex(order[i]);
 
-            builder.append(order[i]);
+            flow.getChildren().add(
+                    buildStudyOrderCard(course, i + 1)
+            );
         }
 
-        return builder.toString();
+        studyOrderSection.getChildren().add(flow);
+    }
+
+    private HBox buildStudyOrderCard(Course course, int position) {
+        Label number = new Label(String.valueOf(position));
+        number.getStyleClass().add("study-order-number");
+
+        Label code = new Label(
+                course == null
+                        ? "Unknown course"
+                        : safeText(course.code(), "Unknown code")
+        );
+        code.getStyleClass().add("study-order-code");
+
+        Label name = new Label(
+                course == null
+                        ? "Course details unavailable"
+                        : safeText(course.name(), "Unnamed course")
+        );
+        name.getStyleClass().add("study-order-name");
+        name.setWrapText(true);
+
+        VBox details = new VBox(4, code, name);
+        HBox.setHgrow(details, Priority.ALWAYS);
+
+        HBox card = new HBox(12, number, details);
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.getStyleClass().add("study-order-item");
+        card.setPrefWidth(220);
+
+        return card;
     }
 
     private Course findCourse(String courseId) {
@@ -385,12 +650,23 @@ public class PrerequisiteAnalyzerView extends VBox {
     }
 
     private void clearAnalysis() {
-        directPrerequisitesSection.getChildren().clear();
+        summaryRow.getChildren().clear();
+        graphSection.getChildren().clear();
         indirectPrerequisitesSection.getChildren().clear();
         dependentsSection.getChildren().clear();
-        graphSection.getChildren().clear();
+        studyOrderSection.getChildren().clear();
 
         cycleStatus.setText("");
-        studyOrder.setText("");
+
+        cycleStatus.getStyleClass().removeAll(
+                "graph-status-valid",
+                "graph-status-invalid"
+        );
+    }
+
+    private String safeText(String value, String fallback) {
+        return value == null || value.trim().isEmpty()
+                ? fallback
+                : value;
     }
 }

@@ -2,11 +2,7 @@
   {
     "studentId": "STU001",
     "name": "Omar Hassan",
-    "completedCourseIds": [
-      "CE101",
-      "MTH101",
-      "CS101"
-    ]
+    "completedCourseIds": ["CE101", "MTH101", "CS101"]
   },
   {
     "studentId": "STU002",
@@ -33,26 +29,17 @@
   {
     "studentId": "STU005",
     "name": "Nour El-Din",
-    "completedCourseIds": [
-      "MTH101",
-      "PHY101"
-    ]
+    "completedCourseIds": ["MTH101", "PHY101"]
   },
   {
     "studentId": "STU006",
     "name": "Salma Ibrahim",
-    "completedCourseIds": [
-      "MTH101"
-    ]
+    "completedCourseIds": ["MTH101"]
   },
   {
     "studentId": "STU007",
     "name": "Khaled Mostafa",
-    "completedCourseIds": [
-      "MTH101",
-      "PHY101",
-      "CE101"
-    ]
+    "completedCourseIds": ["MTH101", "PHY101", "CE101"]
   },
   {
     "studentId": "STU008",
@@ -62,12 +49,7 @@
   {
     "studentId": "STU009",
     "name": "Mahmoud Ezzat",
-    "completedCourseIds": [
-      "MTH101",
-      "PHY101",
-      "CE101",
-      "ENG201"
-    ]
+    "completedCourseIds": ["MTH101", "PHY101", "CE101", "ENG201"]
   },
   {
     "studentId": "STU010",
