@@ -6,6 +6,7 @@ import eg.edu.benha.ele331.model.Enrollment;
 import eg.edu.benha.ele331.model.Exam;
 import eg.edu.benha.ele331.model.Student;
 import eg.edu.benha.ele331.services.StudyPlannerService;
+
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -40,14 +41,25 @@ public class StudyPlannerView extends VBox {
     private final List<Exam> exams = new ArrayList<>();
 
     private final Map<String, Course> coursesById = new HashMap<>();
+    private final Map<String, String> unavailableReasonsByCourseId =
+            new HashMap<>();
 
     private Student currentStudent;
 
+    private int[] studyOrder = new int[0];
+    private String studyOrderError;
+
     public StudyPlannerView() {
-        this(null);
+        this(new StudyPlannerService());
     }
 
     public StudyPlannerView(StudyPlannerService service) {
+        if (service == null) {
+            throw new IllegalArgumentException(
+                    "StudyPlannerService cannot be null."
+            );
+        }
+
         this.service = service;
 
         setMaxWidth(Double.MAX_VALUE);
@@ -107,6 +119,7 @@ public class StudyPlannerView extends VBox {
     public void refresh() {
         loadData();
         updateSelectedStudent();
+        updateServiceResults();
         rebuildContent();
     }
 
@@ -198,6 +211,60 @@ public class StudyPlannerView extends VBox {
         updatingStudentSelector = false;
     }
 
+    private void updateServiceResults() {
+        unavailableReasonsByCourseId.clear();
+        studyOrder = new int[0];
+        studyOrderError = null;
+
+        try {
+            int[] generatedOrder = service.buildStudyOrder();
+
+            if (generatedOrder != null) {
+                studyOrder = generatedOrder;
+            }
+        } catch (RuntimeException exception) {
+            studyOrderError =
+                    "A valid study order could not be generated. "
+                            + "Check the prerequisite relationships.";
+        }
+
+        if (currentStudent == null
+                || currentStudent.studentId() == null) {
+            return;
+        }
+
+        try {
+            String[] reasons = service.unavailableReasons(
+                    currentStudent.studentId()
+            );
+
+            if (reasons == null) {
+                return;
+            }
+
+            for (Course course : courses) {
+                if (course == null || course.courseId() == null) {
+                    continue;
+                }
+
+                String marker = "(" + course.courseId() + "):";
+
+                for (String reason : reasons) {
+                    if (reason != null && reason.contains(marker)) {
+                        unavailableReasonsByCourseId.put(
+                                course.courseId(),
+                                reason
+                        );
+
+                        break;
+                    }
+                }
+            }
+        } catch (RuntimeException exception) {
+            unavailableReasonsByCourseId.clear();
+        }
+    }
+
     private void rebuildContent() {
         int completedCount = completedCourseIds().size();
         int enrolledCount = enrolledCourseIds().size();
@@ -217,16 +284,13 @@ public class StudyPlannerView extends VBox {
         );
     }
 
-    // --------------------------------------------------
-    // Header
-    // --------------------------------------------------
-
     private VBox buildHeaderSection() {
         Label heading = new Label("Study Planner");
         heading.getStyleClass().add("dashboard-heading");
 
         Label description = new Label(
-                "Review the available course and exam information."
+                "Review your course study order, availability, "
+                        + "and exam information."
         );
 
         description.getStyleClass().add("dashboard-description");
@@ -237,10 +301,6 @@ public class StudyPlannerView extends VBox {
 
         return section;
     }
-
-    // --------------------------------------------------
-    // Summary
-    // --------------------------------------------------
 
     private FlowPane buildSummaryRow(
             int completedCount,
@@ -293,10 +353,6 @@ public class StudyPlannerView extends VBox {
 
         return card;
     }
-
-    // --------------------------------------------------
-    // Student Context
-    // --------------------------------------------------
 
     private VBox buildStudentCard() {
         VBox card = new VBox();
@@ -428,12 +484,7 @@ public class StudyPlannerView extends VBox {
 
         return section;
     }
-
-    // --------------------------------------------------
-    // Planning Context
-    // --------------------------------------------------
-
-    private HBox buildPlanningRow() {
+        private HBox buildPlanningRow() {
         VBox courseCard = buildCourseContextCard();
         VBox examCard = buildExamPreparationCard();
 
@@ -456,10 +507,6 @@ public class StudyPlannerView extends VBox {
         return row;
     }
 
-    // --------------------------------------------------
-    // Course Context
-    // --------------------------------------------------
-
     private VBox buildCourseContextCard() {
         VBox card = new VBox();
 
@@ -476,7 +523,8 @@ public class StudyPlannerView extends VBox {
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
         Label caption = new Label(
-                "Status based on the student's recorded courses and prerequisites."
+                "Course availability and prerequisite information "
+                        + "are provided by the Study Planner service."
         );
 
         caption.getStyleClass().add("section-caption");
@@ -484,7 +532,8 @@ public class StudyPlannerView extends VBox {
 
         card.getChildren().addAll(
                 titleRow,
-                caption
+                caption,
+                buildStudyOrderSection()
         );
 
         if (courses.isEmpty()) {
@@ -512,6 +561,121 @@ public class StudyPlannerView extends VBox {
         return card;
     }
 
+    private VBox buildStudyOrderSection() {
+        VBox section = new VBox(8);
+
+        Label title = new Label("Generated Study Order");
+        title.getStyleClass().add("section-title");
+
+        Label description = new Label(
+                "Courses are ordered according to their prerequisite "
+                        + "dependencies. This is a general course order, "
+                        + "not a semester timetable."
+        );
+
+        description.getStyleClass().add("section-caption");
+        description.setWrapText(true);
+
+        section.getChildren().addAll(
+                title,
+                description
+        );
+
+        if (studyOrderError != null) {
+            Label error = new Label(studyOrderError);
+            error.getStyleClass().add("empty-state");
+            error.setWrapText(true);
+
+            section.getChildren().add(error);
+
+            return section;
+        }
+
+        if (studyOrder.length == 0) {
+            Label empty = new Label(
+                    "No study order is available."
+            );
+
+            empty.getStyleClass().add("empty-state");
+
+            section.getChildren().add(empty);
+
+            return section;
+        }
+
+        FlowPane orderList = new FlowPane();
+        orderList.setHgap(10);
+        orderList.setVgap(10);
+
+        for (int i = 0; i < studyOrder.length; i++) {
+            Course course;
+
+            try {
+                course = service.getCourseByVertex(studyOrder[i]);
+            } catch (RuntimeException exception) {
+                continue;
+            }
+
+            if (course == null) {
+                continue;
+            }
+
+            orderList.getChildren().add(
+                    buildStudyOrderCard(course, i + 1)
+            );
+        }
+
+        if (orderList.getChildren().isEmpty()) {
+            Label empty = new Label(
+                    "No courses could be displayed in the generated order."
+            );
+
+            empty.getStyleClass().add("empty-state");
+
+            section.getChildren().add(empty);
+        } else {
+            section.getChildren().add(orderList);
+        }
+
+        return section;
+    }
+
+    private HBox buildStudyOrderCard(
+            Course course,
+            int position
+    ) {
+        Label number = new Label(String.valueOf(position));
+        number.getStyleClass().add("study-order-number");
+
+        Label code = new Label(
+                safeText(course.code(), "Unknown code")
+        );
+
+        code.getStyleClass().add("study-order-code");
+
+        Label name = new Label(
+                safeText(course.name(), "Unnamed course")
+        );
+
+        name.getStyleClass().add("study-order-name");
+        name.setWrapText(true);
+
+        VBox details = new VBox(4, code, name);
+        HBox.setHgrow(details, Priority.ALWAYS);
+
+        HBox card = new HBox(
+                12,
+                number,
+                details
+        );
+
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.getStyleClass().add("study-order-item");
+        card.setPrefWidth(220);
+
+        return card;
+    }
+
     private VBox buildCourseContextRow(Course course) {
         Label code = new Label(
                 safeText(course.code(), "Unknown code")
@@ -530,10 +694,13 @@ public class StudyPlannerView extends VBox {
 
         String[] prerequisiteIds = prerequisitesOf(course);
 
+        String unavailableReason = course.courseId() == null
+                ? null
+                : unavailableReasonsByCourseId.get(course.courseId());
+
         boolean canEvaluate = currentStudent != null;
 
-        boolean ready = canEvaluate
-                && missingPrerequisiteIds(course, currentStudent).length == 0;
+        boolean ready = canEvaluate && unavailableReason == null;
 
         Label status;
 
@@ -546,9 +713,7 @@ public class StudyPlannerView extends VBox {
             );
         } else {
             status = new Label(
-                    ready
-                            ? "Prerequisites recorded"
-                            : "Prerequisites missing"
+                    ready ? "Available" : "Unavailable"
             );
 
             status.getStyleClass().addAll(
@@ -595,21 +760,23 @@ public class StudyPlannerView extends VBox {
             noStudent.setWrapText(true);
 
             details.getChildren().add(noStudent);
+
         } else if (!ready) {
-            String[] missing = missingPrerequisiteIds(
-                    course,
-                    currentStudent
+            String reason = unavailableReason == null
+                    ? "Availability could not be evaluated."
+                    : extractUnavailableReason(unavailableReason);
+
+            Label reasonLabel = new Label(
+                    "Unavailable reason: " + reason
             );
 
-            Label missingLabel = new Label(
-                    "Missing recorded courses: "
-                            + joinCourseCodes(missing)
+            reasonLabel.getStyleClass().add(
+                    "course-unavailable-reason"
             );
 
-            missingLabel.getStyleClass().add("course-unavailable-reason");
-            missingLabel.setWrapText(true);
+            reasonLabel.setWrapText(true);
 
-            details.getChildren().add(missingLabel);
+            details.getChildren().add(reasonLabel);
         }
 
         if (course.courseId() != null
@@ -634,9 +801,15 @@ public class StudyPlannerView extends VBox {
         return row;
     }
 
-    // --------------------------------------------------
-    // Exam Preparation
-    // --------------------------------------------------
+    private String extractUnavailableReason(String serviceReason) {
+        int separator = serviceReason.indexOf("->");
+
+        if (separator < 0) {
+            return serviceReason;
+        }
+
+        return serviceReason.substring(separator + 2).trim();
+    }
 
     private VBox buildExamPreparationCard() {
         VBox card = new VBox();
@@ -761,12 +934,7 @@ public class StudyPlannerView extends VBox {
 
         return row;
     }
-
-    // --------------------------------------------------
-    // Data Helpers
-    // --------------------------------------------------
-
-    private Set<String> completedCourseIds() {
+        private Set<String> completedCourseIds() {
         Set<String> result = new LinkedHashSet<>();
 
         if (currentStudent == null) {
@@ -844,40 +1012,11 @@ public class StudyPlannerView extends VBox {
                 : ids;
     }
 
-    private String[] missingPrerequisiteIds(
-            Course course,
-            Student student
-    ) {
-        String[] prerequisites = prerequisitesOf(course);
-
-        Set<String> completed = new LinkedHashSet<>();
-
-        if (student != null
-                && student.completedCourseIds() != null) {
-            for (String id : student.completedCourseIds()) {
-                if (id != null) {
-                    completed.add(id);
-                }
-            }
-        }
-
-        List<String> missing = new ArrayList<>();
-
-        for (String prerequisite : prerequisites) {
-            if (prerequisite == null
-                    || !completed.contains(prerequisite)) {
-                missing.add(
-                        prerequisite == null
-                                ? "Unknown"
-                                : prerequisite
-                );
-            }
-        }
-
-        return missing.toArray(new String[0]);
-    }
-
     private String joinCourseCodes(String[] courseIds) {
+        if (courseIds == null || courseIds.length == 0) {
+            return "";
+        }
+
         StringBuilder builder = new StringBuilder();
 
         for (int i = 0; i < courseIds.length; i++) {

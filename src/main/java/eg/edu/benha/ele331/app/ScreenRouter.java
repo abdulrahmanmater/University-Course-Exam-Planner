@@ -11,6 +11,8 @@ import eg.edu.benha.ele331.ui.ExamsView;
 import eg.edu.benha.ele331.ui.PerformanceAnalysisView;
 import eg.edu.benha.ele331.ui.PrerequisiteAnalyzerView;
 import eg.edu.benha.ele331.ui.StudyPlannerView;
+import eg.edu.benha.ele331.services.PrerequisiteService;
+import eg.edu.benha.ele331.services.StudyPlannerService;
 
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -27,6 +29,7 @@ public class ScreenRouter {
     public static final String DASHBOARD = "Dashboard";
 
     private static final String COURSES = "Courses";
+    private final StudyPlannerService studyPlannerService;
     private static final String EXAMS = "Exams";
     private static final String EXAM_SCHEDULING = "Exam Scheduling";
     private static final String STUDY_PLANNER = "Study Planner";
@@ -47,6 +50,7 @@ public class ScreenRouter {
     private final Map<String, Supplier<Node>> screenFactories =
             new LinkedHashMap<>();
 
+            
     public ScreenRouter(
             Label headerTitle,
             StackPane contentArea,
@@ -56,6 +60,9 @@ public class ScreenRouter {
         this.contentArea = contentArea;
         this.screenChangeListener = screenChangeListener;
 
+        studyPlannerService = new StudyPlannerService(
+                new PrerequisiteService()
+        );
         courseService = new CourseService();
         examSchedulingService = new ExamSchedulingService();
 
@@ -81,7 +88,7 @@ public class ScreenRouter {
 
         screenFactories.put(
                 STUDY_PLANNER,
-                StudyPlannerView::new
+                () -> new StudyPlannerView(studyPlannerService)
         );
 
         screenFactories.put(

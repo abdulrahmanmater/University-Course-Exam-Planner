@@ -96,4 +96,7 @@ public class StudyPlannerService {
         }
         return result;
     }
+        public Course getCourseByVertex(int vertex) {
+        return prerequisiteService.getCourseByVertex(vertex);
+    }
 }
