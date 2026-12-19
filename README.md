@@ -1,88 +1,285 @@
-# University-Course-Exam-Planner
+# University Course & Exam Planner
 
-ELE331 · Algorithms and Data Structures · Team Project 2, offline Java + JavaFX app.
+A desktop application for exploring university courses, prerequisite relationships, study information, exam scheduling, campus routes, and algorithm and data-structure performance.
 
-## Team & Work Split
+Developed for ELE331 – Algorithms and Data Structures (Team Project 2) using Java 17, JavaFX 17, and Maven.
 
-| Member   | Name                              | Track                   |
-| -------- | --------------------------------- | ----------------------- |
-| Member 1 | Mohamed Sayed Mostafa Abdel Hafiz | Exams & Performance     |
-| Member 2 | Sayed Ayman Sayed Ghazal          | Courses & Prerequisites |
-| Member 3 | Abdelrahman Hassan Hussein Matar  | Campus & App Shell      |
+## Overview
 
-**Data Structures (12, from scratch: 4 / 4 / 4)**
+The project combines custom implementations of fundamental data structures and algorithms with a JavaFX application that demonstrates their use in university-planning scenarios.
 
-- Member 1: DynamicArray, Stack, HashTable, BST
-- Member 2: Queue, MinHeap, DirectedGraph, Edge
-- Member 3: UndirectedWeightedGraph, UnionFind, IndexMinPQ, LLRB (balanced search tree)
+The application loads its initial dataset from JSON files in the data/ directory. It provides dedicated screens for course browsing, prerequisite analysis, study planning, exam information, exam scheduling, campus navigation, and performance benchmarking.
 
-`Graph` is a shared helper base class, not counted as one of the 12 structures.
+## Features
 
-Full proposal: [docs/Proposal.pdf](docs/Proposal.pdf)
+### Dashboard
 
-## Architecture
+- Displays a summary of the loaded university dataset.
+- Provides navigation to the application's main sections.
+- Displays course, exam, student and enrollment counts, prerequisite-coverage and exam-duration summaries, and previews of courses and exams.
 
-Layers call **only the layer below them**:
+### Courses
 
-```text
-app (Main, ScreenRouter)
-  -> ui (7 JavaFX screens)
-    -> services (7 features, in-memory state)
-      -> algorithms (11 static procedures)
-        -> structures (12 structures + Graph helper, from scratch)
-          -> model (9 plain field holders)
-            -> data (DataLoader + 8 loaders; the only JSON-importing package)
-```
+- Browse the available course catalogue and inspect course information.
+- Select a student profile to evaluate course availability against completed courses.
+- Separate courses into available and unavailable groups based on prerequisite requirements.
+- View the prerequisites required by each course.
+- Identify missing prerequisites for unavailable courses.
+- Add and remove temporary course selections for the selected student.
+- Show available, unavailable and selected course counts for the selected student.
 
-Helpers: `utils` (DateTimeUtil, TimeRange, AppError, ErrorHandler, FxUtil).
+> Course selections are maintained in memory during the current application session. They are not saved back to the JSON dataset.
 
-No `java.util` collections in `structures` or above. The JSON library is imported in `data` only.
+### Prerequisite Analyzer
 
-## Repository Tree
+- Review the direct prerequisites of a selected course in the graph and their count in the summary panels.
+- Identify indirect prerequisites through prerequisite relationships.
+- Identify courses that depend on the selected course.
+- Visualize the complete course dependency graph.
+- Detect cycles in the prerequisite graph.
+- Generate a valid topological study order when the graph is acyclic.
 
-```text
-├── pom.xml                      Maven build: JavaFX + one JSON library
-├── README.md                    this file
-├── data/                        eight read-only JSON files
-│   ├── courses.json · students.json · enrollments.json      (M2)
-│   ├── exams.json · exam_slots.json · rooms.json            (M1)
-│   └── buildings.json · roads.json                          (M3)
-├── docs/                        slides, complexity tables, doubling-ratio results
-└── src/
-    └── main/java/eg/edu/benha/ele331/
-        ├── app/         Main, ScreenRouter
-        ├── ui/          7 screens
-        ├── services/    7 services
-        ├── algorithms/  sorts, traversals, shortest path, MST
-        ├── structures/  12 structures + Graph helper
-        ├── model/       9 plain data classes
-        ├── data/        DataLoader + 8 loaders + JsonError
-        └── utils/       date/time, error type, FX helpers
-```
+The prerequisite graph draws the complete course dependency graph and highlights the selected course, its direct and indirect prerequisites, and its dependents. Click any node to analyze that course, and use the zoom and pan controls to explore the graph.
 
-## How to Run
+### Study Planner
+
+- Select a student profile to review their academic context.
+- Display completed-course information.
+- Review recorded student enrollments.
+- Browse course prerequisite and availability context.
+- Review exam information associated with courses.
+- Generate a study order from the prerequisite graph, alongside each course's availability and missing prerequisites for the selected student.
+
+### Exams
+
+- Browse the available exam records.
+- Inspect exam details and associated courses.
+- Review exam duration information.
+- Identify relevant exam information for course preparation.
+- Summarize the catalogue with total exams, courses with exams, and combined exam duration.
+
+### Exam Scheduling
+
+- Assign an exam to an available exam slot and room.
+- View scheduled exam assignments in a dedicated table.
+- Prevent assigning the same exam more than once.
+- Detect room scheduling conflicts.
+- Detect student exam conflicts.
+- Display the reason when an assignment is rejected.
+- Reject an exam whose duration is longer than the selected slot.
+- Check the selected exam, slot and room for conflicts before the assignment is submitted.
+- Display scheduled exams ordered by slot start time.
+
+Exam scheduling assignments are maintained by the scheduling service during the application session; they do not modify the original JSON dataset.
+
+### Campus Navigation
+
+- Represent campus buildings and roads as a weighted, undirected graph.
+- Explore routes between selected buildings.
+- Visualize the campus road network.
+- Compare different graph algorithms through a dedicated algorithm selector.
+- Show the total distance, the number of road segments, and the ordered list of buildings for the computed route.
+- List buildings grouped by connected component, and the selected MST roads with their total weight.
+
+Supported algorithms:
+
+- Dijkstra's Algorithm: Finds a route with the minimum total distance.
+- Breadth-First Search (BFS): Finds a route with the fewest road segments.
+- Depth-First Search (DFS): Explores a route using depth-first traversal.
+- Connected Components: Identifies separate connected groups of buildings.
+- Kruskal's Algorithm: Calculates a minimum spanning tree for the campus road network.
+
+### Performance Analysis
+
+The application provides runtime benchmarks for sorting algorithms and data structures.
+
+Sorting Algorithms
+
+- Insertion Sort
+- Merge Sort
+- Heap Sort
+
+The sorting benchmark measures execution time using input sizes of 1,000, 2,000, 4,000, and 8,000 elements. It displays measured execution times and doubling ratios.
+
+Data Structures
+
+- Binary Search Tree (BST)
+- Left-Leaning Red-Black Tree (LLRB)
+- Hash Table
+
+The data-structure benchmark compares insertion and search execution times using selectable input sizes of 250, 500, or 1,000 elements.
+
+Benchmark results are runtime measurements from the current execution environment. They are useful for practical comparison, but are not a substitute for formal complexity analysis or statistically controlled benchmarking.
+
+## Data Structures
+
+The project includes 12 primary data structures, implemented in the structures package, plus the Bag collection used by graph adjacency lists.
+
+| Data Structure | Main Use |
+|---|---|
+| Dynamic Array | Resizable indexed storage |
+| Stack | Last-in, first-out operations |
+| Queue | First-in, first-out operations |
+| Hash Table | Key-value lookup |
+| Binary Search Tree (BST) | Ordered key-value storage |
+| Left-Leaning Red-Black Tree (LLRB) | Balanced ordered key-value storage |
+| Min Heap | Priority-based minimum retrieval |
+| Index Min Priority Queue | Indexed priority queue |
+| Union-Find | Disjoint-set connectivity operations |
+| Directed Weighted Graph | Course-dependency relationships |
+| Undirected Weighted Graph | Campus road network |
+| Edge | Weighted graph edge representation |
+
+Additional helper: Bag, a linked collection used for graph adjacency-list storage.
+
+## Algorithms
+
+| Category | Implementations |
+|---|---|
+| Sorting | Insertion Sort, Merge Sort, Heap Sort |
+| Graph Traversal | BFS, DFS, Directed DFS |
+| Graph Analysis | Connected Components, Cycle Detection, Topological Sort |
+| Shortest Path | Dijkstra's Algorithm |
+| Minimum Spanning Tree | Kruskal's Algorithm |
+| Benchmark Support | Doubling Ratio calculation and Sorting Benchmark driver |
+
+The MST interface defines common result operations for the MST implementation.
+
+For implementation-specific time and space complexity, see [docs/complexity-tables.md](docs/complexity-tables.md).
+
+## Project Architecture
+
+| Package | Responsibility |
+|---|---|
+| app | JavaFX application startup and screen navigation |
+| ui | JavaFX screens and user interaction |
+| services | Application operations and domain logic coordination |
+| algorithms | Sorting, graph, and performance-related algorithms |
+| structures | Custom data structure implementations |
+| model | Domain objects such as Course, Student, Exam, Building, and Road |
+| data | JSON loading and dataset validation |
+| utils | Shared date/time and application utilities |
+
+The application starts through Main, which launches PlannerApplication. At startup, the application loads the JSON datasets through DataLoader, builds the main JavaFX shell, and uses ScreenRouter to navigate between screens.
+
+Services coordinate application operations and use custom data structures and algorithms where appropriate. Some UI screens also access loaded model data directly, so the project is package-organized rather than a strictly enforced one-way layered architecture.
+
+## Technology Stack
+
+- Language: Java 17
+- UI: JavaFX 17.0.10
+- Build Tool: Apache Maven
+- JSON: org.json (20240303)
+
+## Dataset
+
+The application loads eight JSON files from the data/ directory.
+
+| File | Records |
+|---|---:|
+| buildings.json | 16 |
+| courses.json | 45 |
+| students.json | 48 |
+| enrollments.json | 146 |
+| exams.json | 31 |
+| exam_slots.json | 20 |
+| rooms.json | 20 |
+| roads.json | 30 |
+| Total | 356 |
+
+The dataset is loaded at application startup. Keep the data/ directory in the project root when running the application.
+
+## Getting Started
+
+### Prerequisites
+
+- JDK 17
+- Apache Maven
+- A desktop environment capable of running JavaFX
+
+### Clone the Repository
 
 ```bash
-mvn compile          # compile the skeletons
-mvn javafx:run       # start the JavaFX app once Main is implemented
+git clone https://github.com/abdulrahmanmater/University-Course-Exam-Planner.git
+cd University-Course-Exam-Planner
 ```
 
-Every file is an **empty skeleton**: class declaration, method signatures and a TODO.
+### Build
 
-Methods throw `UnsupportedOperationException` so unfinished code fails loudly.
+```bash
+mvn clean compile
+```
 
-## Ownership
+### Run
 
-| Owner                        | Area                       | Files                                                                                                                                                                                                                                                                                                                                     |
-| ---------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M1 · Exams & Performance     | exams, performance, README | `ExamsView`, `PerformanceAnalysisView`, `ExamSchedulingService`, `ExamConflictService`, `PerformanceAnalysisService`, `InsertionSort`, `MergeSort`, `HeapSort`, `DoublingRatio`, `Exam`, `ExamSlot`, `ExamAssignment`, `Room`, `ExamsLoader`, `ExamSlotsLoader`, `RoomsLoader`, `DateTimeUtil`, `TimeRange`                               |
-| M2 · Courses & Prerequisites | courses, study plan, graph | `CoursesView`, `StudyPlannerView`, `PrerequisiteAnalyzerView`, `CourseService`, `StudyPlannerService`, `PrerequisiteService`, `DFS`, `CycleDetection`, `TopologicalSort`, `DirectedGraph`, `Edge`, `Course`, `Student`, `Enrollment`, `CoursesLoader`, `StudentsLoader`, `EnrollmentsLoader`                                              |
-| M3 · Campus & App Shell      | boot, navigation, campus   | `Main`, `ScreenRouter`, `Dashboard`, `CampusNavigationView`, `CampusNavigationService`, `BFS`, `ConnectedComponents`, `Dijkstra`, `Kruskal`, `Graph`, `UndirectedWeightedGraph`, `UnionFind`, `IndexMinPQ`, `LLRB`, `Building`, `Road`, `DataLoader`, `JsonError`, `BuildingsLoader`, `RoadsLoader`, `AppError`, `ErrorHandler`, `FxUtil` |
+```bash
+mvn javafx:run
+```
 
-Shared by all: the remaining structures (`DynamicArray`, `Stack`, `HashTable`, `BST`, `Queue`, `MinHeap`) and `utils` basics.
+The JavaFX Maven plugin launches:
 
-## Frozen Signatures
+```text
+eg.edu.benha.ele331.app.Main
+```
 
-Structure interfaces, model fields and the `DataLoader.loadAll(String)` signature must be agreed before Nov 29 so all three members can work in parallel.
+Run Maven commands from the repository root so the application can resolve the data/ directory.
 
-M2 owns `DFS`; M3 reuses it for undirected traversal, so its signature above is the shared one.
+## Project Structure
+
+```text
+University-Course-Exam-Planner/
+├── data/
+│   ├── buildings.json
+│   ├── courses.json
+│   ├── enrollments.json
+│   ├── exam_slots.json
+│   ├── exams.json
+│   ├── roads.json
+│   ├── rooms.json
+│   └── students.json
+├── docs/
+│   ├── Proposal.pdf
+│   ├── complexity-tables.md
+│   ├── doubling-ratio.md
+│   └── slides/
+├── src/
+│   └── main/
+│       ├── java/eg/edu/benha/ele331/
+│       │   ├── algorithms/
+│       │   ├── app/
+│       │   ├── data/
+│       │   ├── model/
+│       │   ├── services/
+│       │   ├── structures/
+│       │   ├── ui/
+│       │   └── utils/
+│       └── resources/eg/edu/benha/ele331/app/
+│           └── app.css
+├── pom.xml
+└── README.md
+```
+
+## Documentation
+
+- [Project Proposal](docs/Proposal.pdf)
+- [Data Structures and Algorithms Complexity Tables](docs/complexity-tables.md)
+- [Sorting Doubling-Ratio Results](docs/doubling-ratio.md)
+- [Team Presentation](docs/slides/University-Course-Exam-Planner-Team3-b76cbd49.pptx)
+
+## Team
+
+| Member | Name | Main Responsibility |
+|---|---|---|
+| Member 1 | Mohamed Sayed Mostafa Abdel Hafiz | Exams & Performance |
+| Member 2 | Sayed Ayman Sayed Ghazal | Courses & Prerequisites |
+| Member 3 | Abdelrahman Hassan Hussein Matar | Campus Navigation & Application Shell |
+
+### Primary Data Structure Ownership
+
+| Member | Assigned Structures |
+|---|---|
+| Member 1 | DynamicArray, Stack, HashTable, BST |
+| Member 2 | Queue, MinHeap, DirectedWeightedGraph, Edge |
+| Member 3 | UndirectedWeightedGraph, UnionFind, IndexMinPQ, LLRB |
+
+The Bag helper supports graph adjacency-list storage.
