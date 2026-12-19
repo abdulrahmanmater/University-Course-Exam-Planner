@@ -378,6 +378,7 @@ public class PrerequisiteAnalyzerView extends VBox {
 
         courseSelector.setDisable(false);
         courseSelector.getSelectionModel().selectFirst();
+        showAnalysis(courseSelector.getValue().courseId());
     }
 
     public void showAnalysis(String courseId) {
