@@ -1,5 +1,7 @@
+
 package eg.edu.benha.ele331.app;
 
+import eg.edu.benha.ele331.services.CourseService;
 import eg.edu.benha.ele331.services.ExamSchedulingService;
 import eg.edu.benha.ele331.ui.CampusNavigationView;
 import eg.edu.benha.ele331.ui.CoursesView;
@@ -39,6 +41,7 @@ public class ScreenRouter {
     private final StackPane contentArea;
     private final Consumer<String> screenChangeListener;
 
+    private final CourseService courseService;
     private final ExamSchedulingService examSchedulingService;
 
     private final Map<String, Supplier<Node>> screenFactories =
@@ -53,6 +56,7 @@ public class ScreenRouter {
         this.contentArea = contentArea;
         this.screenChangeListener = screenChangeListener;
 
+        courseService = new CourseService();
         examSchedulingService = new ExamSchedulingService();
 
         screenFactories.put(
@@ -62,7 +66,7 @@ public class ScreenRouter {
 
         screenFactories.put(
                 COURSES,
-                CoursesView::new
+                () -> new CoursesView(courseService)
         );
 
         screenFactories.put(
@@ -74,7 +78,8 @@ public class ScreenRouter {
                 EXAM_SCHEDULING,
                 () -> new ExamSchedulingView(examSchedulingService)
         );
-                screenFactories.put(
+
+        screenFactories.put(
                 STUDY_PLANNER,
                 StudyPlannerView::new
         );
@@ -107,7 +112,8 @@ public class ScreenRouter {
                 PERFORMANCE_ANALYSIS
         );
     }
-        public void showDashboard() {
+
+    public void showDashboard() {
         show(DASHBOARD);
     }
 

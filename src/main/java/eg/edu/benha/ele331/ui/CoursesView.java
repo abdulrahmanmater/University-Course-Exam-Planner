@@ -1,4 +1,3 @@
-
 package eg.edu.benha.ele331.ui;
 
 import eg.edu.benha.ele331.data.DataLoader;
@@ -19,20 +18,12 @@ import javafx.util.StringConverter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * JavaFX screen: browses courses, shows prerequisite availability for a student,
- * and manages temporary manual course selections.
- */
 public class CoursesView extends VBox {
-
-    private static final Map<String, Set<String>> SESSION_SELECTIONS =
-            new LinkedHashMap<>();
 
     private final CourseService service;
     private final VBox content = new VBox();
@@ -50,7 +41,9 @@ public class CoursesView extends VBox {
     }
 
     public CoursesView(CourseService service) {
-        this.service = service;
+        this.service = service == null
+                ? new CourseService()
+                : service;
 
         setMaxWidth(Double.MAX_VALUE);
         setMaxHeight(Double.MAX_VALUE);
@@ -108,18 +101,7 @@ public class CoursesView extends VBox {
     }
 
     private void loadData() {
-        Course[] loadedCourses = DataLoader.courses();
-        List<Course> courseList = new ArrayList<>();
-
-        if (loadedCourses != null) {
-            for (Course course : loadedCourses) {
-                if (course != null) {
-                    courseList.add(course);
-                }
-            }
-        }
-
-        courses = courseList.toArray(new Course[0]);
+        courses = service.allCourses();
 
         Student[] loadedStudents = DataLoader.students();
         students = new ArrayList<>();
@@ -162,12 +144,14 @@ public class CoursesView extends VBox {
     private void rebuildContent() {
         Map<String, Course> coursesById = indexCourses();
         Set<String> selectedIds = selectedCourseIds();
+        Set<String> availableIds = availableCourseIds();
 
         List<Course> available = new ArrayList<>();
         List<Course> unavailable = new ArrayList<>();
 
         for (Course course : courses) {
-            if (isCourseAvailable(course)) {
+            if (course.courseId() != null
+                    && availableIds.contains(course.courseId())) {
                 available.add(course);
             } else {
                 unavailable.add(course);
@@ -219,7 +203,26 @@ public class CoursesView extends VBox {
         }
     }
 
-    private VBox buildHeaderSection() {
+    private Set<String> availableCourseIds() {
+        Set<String> availableIds = new LinkedHashSet<>();
+
+        if (currentStudent == null) {
+            return availableIds;
+        }
+
+        String[] ids = service.availableCourses(
+                currentStudent.studentId()
+        );
+
+        for (String id : ids) {
+            if (id != null) {
+                availableIds.add(id);
+            }
+        }
+
+        return availableIds;
+    }
+        private VBox buildHeaderSection() {
         Label heading = new Label("Courses");
         heading.getStyleClass().add("dashboard-heading");
 
@@ -563,8 +566,7 @@ public class CoursesView extends VBox {
 
         return row;
     }
-
-    private VBox buildEmptyCoursesCard() {
+        private VBox buildEmptyCoursesCard() {
         VBox card = new VBox();
         card.getStyleClass().add("dashboard-card");
         card.setMaxWidth(Double.MAX_VALUE);
@@ -628,17 +630,6 @@ public class CoursesView extends VBox {
 
         return "Completed courses: "
                 + joinCourseCodes(completed, coursesById);
-    }
-
-    private boolean isCourseAvailable(Course course) {
-        if (currentStudent == null) {
-            return false;
-        }
-
-        return missingPrerequisiteIds(
-                course,
-                currentStudent
-        ).length == 0;
     }
 
     private String[] missingPrerequisiteIds(
@@ -705,17 +696,19 @@ public class CoursesView extends VBox {
             return valid;
         }
 
-        Set<String> stored = SESSION_SELECTIONS.get(
+        String[] selected = service.selectedCourses(
                 currentStudent.studentId()
         );
 
-        if (stored == null) {
-            return valid;
+        Set<String> selectedSet = new LinkedHashSet<>();
+
+        for (String id : selected) {
+            selectedSet.add(id);
         }
 
         for (Course course : courses) {
             if (course.courseId() != null
-                    && stored.contains(course.courseId())) {
+                    && selectedSet.contains(course.courseId())) {
                 valid.add(course.courseId());
             }
         }
@@ -730,18 +723,16 @@ public class CoursesView extends VBox {
             return;
         }
 
-        if (!isCourseAvailable(course)) {
-            return;
+        try {
+            service.addCourse(
+                    currentStudent.studentId(),
+                    course.courseId()
+            );
+
+            rebuildPreservingScroll();
+        } catch (IllegalArgumentException | IllegalStateException exception) {
+            rebuildContent();
         }
-
-        Set<String> selected = SESSION_SELECTIONS.computeIfAbsent(
-                currentStudent.studentId(),
-                id -> new LinkedHashSet<>()
-        );
-
-        selected.add(course.courseId());
-
-        rebuildPreservingScroll();
     }
 
     private void removeSelection(String courseId) {
@@ -749,19 +740,10 @@ public class CoursesView extends VBox {
             return;
         }
 
-        Set<String> selected = SESSION_SELECTIONS.get(
-                currentStudent.studentId()
+        service.removeCourse(
+                currentStudent.studentId(),
+                courseId
         );
-
-        if (selected == null) {
-            return;
-        }
-
-        selected.remove(courseId);
-
-        if (selected.isEmpty()) {
-            SESSION_SELECTIONS.remove(currentStudent.studentId());
-        }
 
         rebuildPreservingScroll();
     }
