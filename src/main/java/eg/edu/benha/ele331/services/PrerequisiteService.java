@@ -114,6 +114,9 @@ public class PrerequisiteService {
         }
         return courses[vertex];
     }
+    public Edge[] graphEdges() {
+        return dependencyGraph.edges();
+    }
 
     private int getCourseIndex(String courseId) {
         if (courseId == null || courseId.trim().isEmpty()) {

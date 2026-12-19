@@ -1637,3 +1637,136 @@
   -fx-text-fill: #7a6a4f;
   -fx-wrap-text: true;
 }
+
+.prerequisite-graph-viewer {
+  -fx-spacing: 10;
+}
+
+.prerequisite-graph-scroll {
+  -fx-background-color: #f8faff;
+  -fx-background-radius: 10;
+  -fx-border-color: #dbe3ee;
+  -fx-border-radius: 10;
+}
+
+.prerequisite-graph-canvas {
+  -fx-background-color: #f8faff;
+}
+
+.graph-zoom-button {
+  -fx-background-color: #eaf1fd;
+  -fx-text-fill: #2f5faa;
+  -fx-font-weight: bold;
+  -fx-background-radius: 7;
+  -fx-cursor: hand;
+}
+
+.graph-zoom-button:hover {
+  -fx-background-color: #d5e4fb;
+}
+
+.prerequisite-graph-node {
+  -fx-background-color: #f1f4f9;
+  -fx-background-radius: 10;
+  -fx-border-color: #d5dfec;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 9 12 9 12;
+  -fx-cursor: hand;
+}
+
+.prerequisite-graph-node:hover {
+  -fx-border-color: #2f5faa;
+}
+
+.prerequisite-graph-node-code {
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
+}
+
+.prerequisite-graph-node-name {
+  -fx-font-size: 11px;
+  -fx-text-fill: #52647d;
+}
+
+.prerequisite-graph-node-role {
+  -fx-font-size: 10px;
+  -fx-text-fill: #718198;
+}
+
+.graph-node-selected {
+  -fx-background-color: #dce9ff;
+  -fx-border-color: #2f5faa;
+  -fx-border-width: 2;
+}
+
+.graph-node-selected .prerequisite-graph-node-code {
+  -fx-text-fill: #17458b;
+}
+
+.graph-node-direct-prerequisite {
+  -fx-background-color: #e4f3ff;
+  -fx-border-color: #4b91c9;
+}
+
+.graph-node-prerequisite {
+  -fx-background-color: #edf5fc;
+  -fx-border-color: #a5c5e1;
+}
+
+.graph-node-direct-dependent {
+  -fx-background-color: #e5f5ed;
+  -fx-border-color: #4caa79;
+}
+
+.graph-node-dependent {
+  -fx-background-color: #f0f8f3;
+  -fx-border-color: #a5d2b7;
+}
+
+.graph-node-subdued {
+  -fx-opacity: 0.55;
+}
+
+.prerequisite-edge {
+  -fx-stroke: #c2ccda;
+  -fx-stroke-width: 1.4;
+}
+
+.prerequisite-edge-highlighted {
+  -fx-stroke: #2f5faa;
+  -fx-stroke-width: 2.2;
+}
+
+.prerequisite-arrow {
+  -fx-fill: #c2ccda;
+}
+
+.prerequisite-arrow-highlighted {
+  -fx-fill: #2f5faa;
+}
+
+.graph-legend-marker {
+  -fx-min-width: 12;
+  -fx-min-height: 12;
+  -fx-pref-width: 12;
+  -fx-pref-height: 12;
+  -fx-background-radius: 4;
+}
+
+.graph-legend-selected {
+  -fx-background-color: #2f5faa;
+}
+
+.graph-legend-prerequisite {
+  -fx-background-color: #4b91c9;
+}
+
+.graph-legend-dependent {
+  -fx-background-color: #4caa79;
+}
+
+.graph-legend-neutral {
+  -fx-background-color: #c2ccda;
+}
