@@ -1569,3 +1569,71 @@
   -fx-font-size: 11px;
   -fx-text-fill: #8492a6;
 }
+
+/* =========================================
+   Exam Scheduling View
+   ========================================= */
+
+.scheduling-status {
+  -fx-font-size: 12px;
+  -fx-text-fill: #52627a;
+  -fx-padding: 5 0 0 0;
+  -fx-wrap-text: true;
+}
+
+.scheduling-status-success {
+  -fx-background-color: #e3f5ea;
+  -fx-background-radius: 7;
+  -fx-padding: 10 12 10 12;
+  -fx-text-fill: #1e7a46;
+}
+
+.scheduling-status-error {
+  -fx-background-color: #fdeaea;
+  -fx-background-radius: 7;
+  -fx-padding: 10 12 10 12;
+  -fx-text-fill: #b43c3c;
+}
+
+.exam-scheduling-panel {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10;
+  -fx-border-color: #dbe3ee;
+  -fx-border-radius: 10;
+  -fx-border-width: 1;
+  -fx-padding: 22 24 22 24;
+  -fx-spacing: 14;
+}
+
+.exam-scheduling-panel .section-title {
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1f2a44;
+}
+
+.exam-scheduling-panel .section-caption {
+  -fx-font-size: 12px;
+  -fx-text-fill: #6b7c93;
+}
+
+.exam-scheduling-panel .student-label {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #52627a;
+}
+
+.exam-scheduling-panel .combo-box {
+  -fx-font-size: 12px;
+  -fx-background-radius: 7;
+  -fx-border-radius: 7;
+}
+
+.exam-scheduling-panel .combo-box:focused {
+  -fx-border-color: #5b8fd6;
+}
+
+.exam-scheduling-panel .scheduling-meta {
+  -fx-font-size: 11px;
+  -fx-text-fill: #7a6a4f;
+  -fx-wrap-text: true;
+}
