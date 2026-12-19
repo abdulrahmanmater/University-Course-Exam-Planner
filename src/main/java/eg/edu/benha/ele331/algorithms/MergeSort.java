@@ -29,6 +29,7 @@ public class MergeSort {
         merge(values, aux, lo, mid, hi);
     }
 
+    @SuppressWarnings("unchecked")
     public static <T extends Comparable<T>> void sort(T[] values) {
         T[] aux = (T[]) new Comparable[values.length];
         sort(values, aux, 0, values.length - 1);

@@ -34,6 +34,7 @@ public class DynamicArray<T> {
         return array[index];
     }
 
+    @SuppressWarnings("unchecked")
     public T remove(int index) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Index out of bounds: " + index);
@@ -47,6 +48,17 @@ public class DynamicArray<T> {
 
         array[size - 1] = null;
         size--;
+
+        if (array.length > 10 && size == array.length / 4) {
+            int newCapacity = Math.max(10, array.length / 2);
+            T[] newArray = (T[]) new Object[newCapacity];
+
+            for (int i = 0; i < size; i++) {
+                newArray[i] = array[i];
+            }
+
+            array = newArray;
+        }
 
         return removedValue;
     }
