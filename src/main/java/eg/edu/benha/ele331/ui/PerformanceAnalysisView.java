@@ -1,70 +1,82 @@
 
 package eg.edu.benha.ele331.ui;
 
-import eg.edu.benha.ele331.data.DataLoader;
-import eg.edu.benha.ele331.model.Course;
-import eg.edu.benha.ele331.model.Enrollment;
-import eg.edu.benha.ele331.model.Exam;
-import eg.edu.benha.ele331.model.Student;
 import eg.edu.benha.ele331.services.PerformanceAnalysisService;
-import javafx.application.Platform;
+import javafx.concurrent.Task;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.util.StringConverter;
+import javafx.beans.property.ReadOnlyStringWrapper;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 /**
- * JavaFX screen: summarizes the academic activity records that are actually
- * available for a selected student. Assessment results and grades are not part
- * of the loaded data, so the screen explicitly reports that limitation instead
- * of calculating unsupported performance metrics.
+ * Compares the execution time of sorting algorithms and data structures.
+ * Benchmark execution is performed on background threads.
  */
 public class PerformanceAnalysisView extends VBox {
 
-    /**
-     * Retained for compatibility with the original screen stub. The service
-     * benchmarks algorithm and structure runtimes; it does not contain student
-     * assessment records, so it is not used for the academic summary below.
-     */
+    private static final int[] SORT_INPUT_SIZES = {1000, 2000, 4000, 8000};
+
     private final PerformanceAnalysisService service;
 
-    private final VBox content = new VBox();
+    private final VBox content = new VBox(20);
     private final ScrollPane scrollPane = new ScrollPane(content);
-    private final ComboBox<Student> studentSelector = new ComboBox<>();
 
-    private boolean updatingStudentSelector;
-    private String selectedStudentId;
+    private final TableView<ObservableList<String>> sortingTable = createTable(
+            "Input Size",
+            "Insertion Sort (ns)",
+            "Merge Sort (ns)",
+            "Heap Sort (ns)"
+    );
 
-    private final List<Course> courses = new ArrayList<>();
-    private final Map<String, Course> coursesById = new LinkedHashMap<>();
-    private final List<Student> students = new ArrayList<>();
-    private final List<Enrollment> enrollments = new ArrayList<>();
-    private final List<Exam> exams = new ArrayList<>();
-    private Student currentStudent;
+    private final TableView<ObservableList<String>> ratiosTable = createTable(
+            "Size Transition",
+            "Insertion Sort",
+            "Merge Sort",
+            "Heap Sort"
+    );
+
+    private final TableView<ObservableList<String>> structuresTable = createTable(
+            "Operation",
+            "Execution Time"
+    );
+
+    private final Button sortingButton = new Button("Run Sorting Benchmark");
+    private final Button structuresButton = new Button("Run Structure Benchmark");
+
+    private final Label sortingStatus = new Label("Not run yet.");
+    private final Label structuresStatus = new Label("Not run yet.");
+
+    private final ComboBox<Integer> structureSizeSelector = new ComboBox<>();
 
     public PerformanceAnalysisView() {
-        this(null);
+        this(new PerformanceAnalysisService());
     }
 
     public PerformanceAnalysisView(PerformanceAnalysisService service) {
-        this.service = service;
+        this.service = service == null
+                ? new PerformanceAnalysisService()
+                : service;
 
         setMaxWidth(Double.MAX_VALUE);
         setMaxHeight(Double.MAX_VALUE);
 
         content.getStyleClass().add("dashboard-content");
+        content.getStyleClass().add("performance-content");
+        content.setPadding(new Insets(4, 4, 24, 4));
+        content.setFillWidth(true);
 
         scrollPane.getStyleClass().add("dashboard-scroll");
         scrollPane.setFitToWidth(true);
@@ -72,1295 +84,383 @@ public class PerformanceAnalysisView extends VBox {
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
 
-        configureStudentSelector();
-        getChildren().add(scrollPane);
-        refresh();
-    }
+        configureTables();
+        configureControls();
 
-    private void configureStudentSelector() {
-        studentSelector.getStyleClass().add("student-selector");
-
-        studentSelector.setConverter(new StringConverter<Student>() {
-            @Override
-            public String toString(Student student) {
-                if (student == null) {
-                    return "";
-                }
-
-                return safeText(student.name(), "Unnamed student")
-                        + " (" + safeText(student.studentId(), "Unknown ID") + ")";
-            }
-
-            @Override
-            public Student fromString(String text) {
-                return null;
-            }
-        });
-
-        studentSelector.setOnAction(event -> {
-            if (updatingStudentSelector) {
-                return;
-            }
-
-            Student selected = studentSelector.getValue();
-            selectedStudentId = selected == null ? null : selected.studentId();
-
-            refreshPreservingScroll();
-        });
-    }
-
-    public void refresh() {
-        loadData();
-        updateSelectedStudent();
-        rebuildContent();
-    }
-
-    private void refreshPreservingScroll() {
-        double previousScroll = scrollPane.getVvalue();
-
-        refresh();
-
-        if (previousScroll > 0) {
-            Platform.runLater(() -> scrollPane.setVvalue(previousScroll));
-        }
-    }
-
-    private void loadData() {
-        courses.clear();
-        coursesById.clear();
-
-        Course[] loadedCourses = DataLoader.courses();
-
-        if (loadedCourses != null) {
-            for (Course course : loadedCourses) {
-                if (course == null) {
-                    continue;
-                }
-
-                courses.add(course);
-
-                String courseId = course.courseId();
-
-                if (courseId != null
-                        && !courseId.isEmpty()
-                        && !coursesById.containsKey(courseId)) {
-                    coursesById.put(courseId, course);
-                }
-            }
-        }
-
-        students.clear();
-
-        Student[] loadedStudents = DataLoader.students();
-
-        if (loadedStudents != null) {
-            for (Student student : loadedStudents) {
-                if (student != null) {
-                    students.add(student);
-                }
-            }
-        }
-
-        enrollments.clear();
-
-        Enrollment[] loadedEnrollments = DataLoader.enrollments();
-
-        if (loadedEnrollments != null) {
-            for (Enrollment enrollment : loadedEnrollments) {
-                if (enrollment != null) {
-                    enrollments.add(enrollment);
-                }
-            }
-        }
-
-        exams.clear();
-
-        Exam[] loadedExams = DataLoader.exams();
-
-        if (loadedExams != null) {
-            for (Exam exam : loadedExams) {
-                if (exam != null) {
-                    exams.add(exam);
-                }
-            }
-        }
-    }
-
-    private void updateSelectedStudent() {
-        Student desired = null;
-
-        for (Student student : students) {
-            if (student.studentId() != null
-                    && student.studentId().equals(selectedStudentId)) {
-                desired = student;
-                break;
-            }
-        }
-
-        if (desired == null && !students.isEmpty()) {
-            desired = students.get(0);
-        }
-
-        currentStudent = desired;
-        selectedStudentId = desired == null ? null : desired.studentId();
-
-        updatingStudentSelector = true;
-
-        studentSelector.getItems().setAll(students);
-        studentSelector.setValue(desired);
-        studentSelector.setDisable(students.isEmpty());
-
-        updatingStudentSelector = false;
-    }
-
-    private void rebuildContent() {
-        StudentRecordData studentData = collectStudentRecordData();
-        List<RecordNote> notes = collectRecordNotes(studentData);
-
-        content.getChildren().clear();
-
-        content.getChildren().add(buildHeaderSection());
-        content.getChildren().add(buildStudentCard(studentData));
-        content.getChildren().add(buildPerformanceAvailabilityCard());
-        content.getChildren().add(buildSummaryRow(studentData));
-        content.getChildren().add(buildAcademicActivityCard(studentData));
-        content.getChildren().add(buildExamRecordsCard());
-
-        VBox notesCard = buildRecordNotesCard(notes);
-
-        if (notesCard != null) {
-            content.getChildren().add(notesCard);
-        }
-    }
-
-    private VBox buildHeaderSection() {
-        Label heading = new Label("Performance Analysis");
-        heading.getStyleClass().add("dashboard-heading");
-
-        Label description = new Label(
-                "Review available academic records for a student. Assessment results "
-                        + "and grades are not present in the current dataset, so no "
-                        + "academic performance scores are calculated."
+        content.getChildren().addAll(
+                buildHeader(),
+                buildSortingSection(),
+                buildStructuresSection()
         );
 
+        getChildren().add(scrollPane);
+    }
+
+    private void configureTables() {
+        sortingTable.setPlaceholder(new Label("Run the benchmark to display results."));
+        ratiosTable.setPlaceholder(new Label("Doubling ratios will appear after the benchmark."));
+        structuresTable.setPlaceholder(new Label("Run the benchmark to display results."));
+
+        sortingTable.setPrefHeight(220);
+        ratiosTable.setPrefHeight(190);
+        structuresTable.setPrefHeight(250);
+    }
+
+    private void configureControls() {
+        sortingButton.getStyleClass().add("performance-run-button");
+        sortingButton.setOnAction(event -> runSortingBenchmark());
+
+        structuresButton.getStyleClass().add("performance-run-button");
+        structuresButton.setOnAction(event -> runStructuresBenchmark());
+
+        structureSizeSelector.getItems().setAll(250, 500, 1000);
+        structureSizeSelector.setValue(500);
+        structureSizeSelector.setPrefWidth(130);
+    }
+
+    private VBox buildHeader() {
+        Label title = new Label("Performance Analysis");
+        title.getStyleClass().add("dashboard-heading");
+
+        Label description = new Label(
+                "Measure and compare sorting algorithms and data structures "
+                        + "using execution-time benchmarks."
+        );
         description.getStyleClass().add("dashboard-description");
         description.setWrapText(true);
 
-        VBox section = new VBox(6, heading, description);
-
-        section.getStyleClass().addAll(
+        VBox header = new VBox(7, title, description);
+        header.getStyleClass().addAll(
                 "dashboard-heading-section",
                 "performance-heading-section"
         );
 
-        return section;
+        return header;
     }
 
-    private VBox buildStudentCard(StudentRecordData data) {
-        VBox card = new VBox();
+    private VBox buildSortingSection() {
+        Label title = new Label("Sorting Algorithms");
+        title.getStyleClass().add("section-title");
+
+        Label description = new Label(
+                "Compare Insertion Sort, Merge Sort, and Heap Sort using the same "
+                        + "input size for each measurement."
+        );
+        description.getStyleClass().add("section-caption");
+        description.setWrapText(true);
+
+        Label sizes = new Label(
+                "Input sizes: 1,000 → 2,000 → 4,000 → 8,000 elements"
+        );
+        sizes.getStyleClass().add("performance-info");
+
+        HBox actionRow = new HBox(12, sortingButton, sortingStatus);
+        actionRow.setAlignment(Pos.CENTER_LEFT);
+        sortingStatus.getStyleClass().add("performance-status");
+
+        Label timingsTitle = new Label("Execution Times");
+        timingsTitle.getStyleClass().add("performance-subtitle");
+
+        Label ratiosTitle = new Label("Doubling Ratios");
+        ratiosTitle.getStyleClass().add("performance-subtitle");
+
+        Label ratioExplanation = new Label(
+                "Each ratio compares the measured time at an input size with the "
+                        + "previous size. These are observed measurements, not a proof "
+                        + "of theoretical time complexity."
+        );
+        ratioExplanation.getStyleClass().add("performance-info");
+        ratioExplanation.setWrapText(true);
+
+        VBox card = new VBox(
+                13,
+                title,
+                description,
+                sizes,
+                actionRow,
+                timingsTitle,
+                sortingTable,
+                ratiosTitle,
+                ratioExplanation,
+                ratiosTable
+        );
 
         card.getStyleClass().addAll(
                 "dashboard-card",
-                "performance-student-card"
+                "performance-section-card"
         );
-
         card.setMaxWidth(Double.MAX_VALUE);
 
-        Label title = new Label("Student Context");
+        return card;
+    }
+
+    private VBox buildStructuresSection() {
+        Label title = new Label("Data Structures");
         title.getStyleClass().add("section-title");
 
-        Label caption = new Label(
-                "Academic activity records are shown for the selected student. "
-                        + "Enrollment and completion records are not treated as performance."
+        Label description = new Label(
+                "Compare insertion and search execution times for BST, LLRB, and HashTable."
+        );
+        description.getStyleClass().add("section-caption");
+        description.setWrapText(true);
+
+        Label sizeLabel = new Label("Number of elements:");
+        sizeLabel.getStyleClass().add("student-label");
+
+        HBox controls = new HBox(
+                10,
+                sizeLabel,
+                structureSizeSelector,
+                structuresButton,
+                structuresStatus
+        );
+        controls.setAlignment(Pos.CENTER_LEFT);
+        controls.setSpacing(10);
+        structuresStatus.getStyleClass().add("performance-status");
+
+        VBox card = new VBox(
+                13,
+                title,
+                description,
+                controls,
+
+                structuresTable
         );
 
-        caption.getStyleClass().add("section-caption");
-        caption.setWrapText(true);
+        card.getStyleClass().addAll(
+                "dashboard-card",
+                "performance-section-card"
+        );
+        card.setMaxWidth(Double.MAX_VALUE);
 
-        card.getChildren().addAll(title, caption);
+        return card;
+    }
 
-        if (students.isEmpty()) {
-            Label empty = new Label(
-                    "No student data is loaded. Student academic activity records "
-                            + "cannot be shown."
+    private void runSortingBenchmark() {
+        sortingButton.setDisable(true);
+        sortingStatus.setText("Running sorting benchmarks...");
+        sortingStatus.getStyleClass().remove("performance-status-error");
+
+        Task<SortingResult> task = new Task<>() {
+            @Override
+            protected SortingResult call() {
+                long[][] timings = new long[3][SORT_INPUT_SIZES.length];
+
+                for (int sizeIndex = 0; sizeIndex < SORT_INPUT_SIZES.length; sizeIndex++) {
+                    long[] result = service.sortTimings(SORT_INPUT_SIZES[sizeIndex]);
+
+                    if (result == null || result.length < 3) {
+                        throw new IllegalStateException(
+                                "The sorting service returned incomplete timing data."
+                        );
+                    }
+
+                    for (int algorithmIndex = 0; algorithmIndex < 3; algorithmIndex++) {
+                        timings[algorithmIndex][sizeIndex] = result[algorithmIndex];
+                    }
+                }
+
+                double[][] ratios = new double[3][];
+
+                for (int algorithmIndex = 0; algorithmIndex < 3; algorithmIndex++) {
+                    try {
+                        ratios[algorithmIndex] =
+                                service.doublingRatios(timings[algorithmIndex]);
+                    } catch (ArithmeticException exception) {
+                        // A zero measurement makes the ratio undefined.
+                        ratios[algorithmIndex] = null;
+                    }
+                }
+
+                return new SortingResult(timings, ratios);
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            displaySortingResults(task.getValue());
+            sortingStatus.setText("Benchmark completed.");
+            sortingButton.setDisable(false);
+        });
+
+        task.setOnFailed(event -> {
+            sortingStatus.setText("Benchmark failed: " + errorMessage(task.getException()));
+            sortingStatus.getStyleClass().add("performance-status-error");
+            sortingButton.setDisable(false);
+        });
+
+        startTask(task, "sorting-benchmark");
+    }
+
+    private void displaySortingResults(SortingResult result) {
+        sortingTable.getItems().clear();
+
+        for (int i = 0; i < SORT_INPUT_SIZES.length; i++) {
+            sortingTable.getItems().add(FXCollections.observableArrayList(
+                    formatInteger(SORT_INPUT_SIZES[i]),
+                    formatInteger(result.timings[0][i]),
+                    formatInteger(result.timings[1][i]),
+                    formatInteger(result.timings[2][i])
+            ));
+        }
+
+        ratiosTable.getItems().clear();
+
+        for (int i = 0; i < SORT_INPUT_SIZES.length - 1; i++) {
+            ratiosTable.getItems().add(FXCollections.observableArrayList(
+                    formatInteger(SORT_INPUT_SIZES[i])
+                            + " → "
+                            + formatInteger(SORT_INPUT_SIZES[i + 1]),
+                    formatRatio(result.ratios[0], i),
+                    formatRatio(result.ratios[1], i),
+                    formatRatio(result.ratios[2], i)
+            ));
+        }
+    }
+
+    private void runStructuresBenchmark() {
+        Integer selectedSize = structureSizeSelector.getValue();
+
+        if (selectedSize == null) {
+            structuresStatus.setText("Choose an input size first.");
+            return;
+        }
+
+        structuresButton.setDisable(true);
+        structureSizeSelector.setDisable(true);
+        structuresStatus.setText("Running data structure benchmarks...");
+        structuresStatus.getStyleClass().remove("performance-status-error");
+
+        Task<String[]> task = new Task<>() {
+            @Override
+            protected String[] call() {
+                String[] results = service.structureComparison(selectedSize);
+
+                if (results == null || results.length < 6) {
+                    throw new IllegalStateException(
+                            "The data structure service returned incomplete results."
+                    );
+                }
+
+                return results;
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            displayStructureResults(task.getValue());
+            structuresStatus.setText("Benchmark completed.");
+            structuresButton.setDisable(false);
+            structureSizeSelector.setDisable(false);
+        });
+
+        task.setOnFailed(event -> {
+            structuresStatus.setText(
+                    "Benchmark failed: " + errorMessage(task.getException())
+            );
+            structuresStatus.getStyleClass().add("performance-status-error");
+            structuresButton.setDisable(false);
+            structureSizeSelector.setDisable(false);
+        });
+
+        startTask(task, "structure-benchmark");
+    }
+
+    private void displayStructureResults(String[] results) {
+        structuresTable.getItems().clear();
+
+        if (results == null || results.length < 6) {
+            structuresStatus.setText("The service returned incomplete results.");
+            structuresStatus.getStyleClass().add("performance-status-error");
+            return;
+        }
+
+        String[] operations = {
+                "BST Insertion",
+                "LLRB Insertion",
+                "HashTable Insertion",
+                "BST Search",
+                "LLRB Search",
+                "HashTable Search"
+        };
+
+        for (int i = 0; i < operations.length; i++) {
+            structuresTable.getItems().add(FXCollections.observableArrayList(
+                    operations[i],
+                    extractMeasurement(results[i])
+            ));
+        }
+    }
+
+    private void startTask(Task<?> task, String threadName) {
+        Thread thread = new Thread(task, threadName);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private static TableView<ObservableList<String>> createTable(String... headers) {
+        TableView<ObservableList<String>> table = new TableView<>();
+        table.getStyleClass().add("performance-results-table");
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setPrefWidth(Double.MAX_VALUE);
+
+        for (int i = 0; i < headers.length; i++) {
+            final int columnIndex = i;
+
+            TableColumn<ObservableList<String>, String> column =
+                    new TableColumn<>(headers[i]);
+
+            column.setCellValueFactory(data ->
+                    new ReadOnlyStringWrapper(data.getValue().get(columnIndex))
             );
 
-            empty.getStyleClass().add("empty-state");
-            empty.setWrapText(true);
-
-            card.getChildren().add(empty);
-            return card;
+            column.setMinWidth(100);
+            table.getColumns().add(column);
         }
 
-        Label viewingAs = new Label("Viewing as:");
-        viewingAs.getStyleClass().add("student-label");
-
-        HBox selectorRow = new HBox(10, viewingAs, studentSelector);
-        selectorRow.getStyleClass().add("courses-student-row");
-        selectorRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label context = new Label(studentContextText(data));
-        context.getStyleClass().add("student-completed");
-        context.setWrapText(true);
-
-        card.getChildren().addAll(selectorRow, context);
-
-        return card;
+        return table;
     }
 
-    private String studentContextText(StudentRecordData data) {
-        if (currentStudent == null) {
-            return "No student is selected.";
-        }
-
-        String name = safeText(currentStudent.name(), "Unnamed student");
-        String id = safeText(currentStudent.studentId(), "Unknown ID");
-
-        return "Showing records for " + name + " (" + id + "): "
-                + data.resolvedCompletedCount() + " resolved completed-course "
-                + (data.resolvedCompletedCount() == 1 ? "record" : "records")
-                + " and " + data.resolvedEnrollmentCount() + " recorded "
-                + (data.resolvedEnrollmentCount() == 1 ? "enrollment" : "enrollments")
-                + ".";
-    }
-
-    private VBox buildPerformanceAvailabilityCard() {
-        VBox card = new VBox();
-
-        card.getStyleClass().addAll(
-                "dashboard-card",
-                "exam-scheduling-card",
-                "performance-notice-card"
-        );
-
-        card.setMaxWidth(Double.MAX_VALUE);
-
-        Label title = new Label("Academic Performance Data");
-        title.getStyleClass().add("section-title");
-
-        Label badge = new Label("Not Available");
-        badge.getStyleClass().add("scheduling-badge");
-
-        HBox titleRow = new HBox(8, title, badge);
-        titleRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label summary = new Label(
-                "Assessment results and grades are not available in the current "
-                        + "project dataset. No grades, marks, GPA, percentages, "
-                        + "rankings, pass rates, or performance scores are stored in "
-                        + "the loaded models or JSON files."
-        );
-
-        summary.getStyleClass().addAll(
-                "scheduling-text",
-                "performance-notice-summary"
-        );
-
-        summary.setWrapText(true);
-
-        Label activityNote = new Label(
-                "The records below describe academic activity: courses marked as "
-                        + "completed and recorded enrollments. They are not evidence "
-                        + "of academic performance."
-        );
-
-        activityNote.getStyleClass().addAll(
-                "scheduling-meta",
-                "performance-notice-detail"
-        );
-
-        activityNote.setWrapText(true);
-
-        Label serviceNote = new Label(
-                "The existing performance-analysis service measures algorithm runtimes "
-                        + "for sorting and data structures; it does not read student grades "
-                        + "or assessment results."
-        );
-
-        serviceNote.getStyleClass().addAll(
-                "scheduling-meta",
-                "performance-notice-detail"
-        );
-
-        serviceNote.setWrapText(true);
-
-        Label requiredData = new Label(
-                "Genuine performance analysis would require per-student assessment "
-                        + "records (such as course, assessment or exam, score or grade, "
-                        + "maximum marks, and term) together with a defined grading "
-                        + "scale or calculation rule. No charts or performance scores "
-                        + "are generated without those records."
-        );
-
-        requiredData.getStyleClass().addAll(
-                "scheduling-meta",
-                "performance-notice-detail"
-        );
-
-        requiredData.setWrapText(true);
-
-        card.getChildren().addAll(
-                titleRow,
-                summary,
-                activityNote,
-                serviceNote,
-                requiredData
-        );
-
-        return card;
-    }
-
-    private FlowPane buildSummaryRow(StudentRecordData data) {
-        FlowPane row = new FlowPane();
-
-        row.getStyleClass().add("summary-row");
-        row.setHgap(12);
-        row.setVgap(12);
-
-        row.getChildren().addAll(
-                buildSummaryCard("Total Courses", String.valueOf(courses.size())),
-                buildSummaryCard("Completed Courses", completedSummaryValue(data)),
-                buildSummaryCard("Recorded Enrollments", enrollmentSummaryValue(data)),
-                buildSummaryCard("Exam Records", String.valueOf(exams.size()))
-        );
-
-        return row;
-    }
-
-    private String completedSummaryValue(StudentRecordData data) {
-        if (currentStudent == null || coursesById.isEmpty()) {
+    private static String extractMeasurement(String result) {
+        if (result == null) {
             return "N/A";
         }
 
-        return String.valueOf(data.resolvedCompletedCount());
+        int separator = result.indexOf(':');
+
+        if (separator < 0 || separator == result.length() - 1) {
+            return result;
+        }
+
+        return result.substring(separator + 1).trim();
     }
 
-    private String enrollmentSummaryValue(StudentRecordData data) {
-        if (currentStudent == null) {
+    private static String formatInteger(long value) {
+        return NumberFormat.getIntegerInstance(Locale.US).format(value);
+    }
+
+    private static String formatRatio(double[] ratios, int index) {
+        if (ratios == null || index >= ratios.length) {
             return "N/A";
         }
 
-        if (coursesById.isEmpty() && !data.enrollments.isEmpty()) {
-            return "N/A";
-        }
-
-        return String.valueOf(data.resolvedEnrollmentCount());
+        return String.format(Locale.US, "%.2fx", ratios[index]);
     }
 
-    private VBox buildSummaryCard(String labelText, String valueText) {
-        Label value = new Label(valueText);
-        value.getStyleClass().add("summary-value");
-        value.setWrapText(true);
+    private static String errorMessage(Throwable throwable) {
+        if (throwable == null || throwable.getMessage() == null
+                || throwable.getMessage().isBlank()) {
+            return "Unknown error.";
+        }
 
-        Label label = new Label(labelText);
-        label.getStyleClass().add("summary-label");
-        label.setWrapText(true);
-
-        VBox card = new VBox(6, value, label);
-
-        card.getStyleClass().addAll(
-                "summary-card",
-                "performance-summary-card"
-        );
-
-        card.setAlignment(Pos.CENTER_LEFT);
-
-        return card;
+        return throwable.getMessage();
     }
 
-    private VBox buildAcademicActivityCard(StudentRecordData data) {
-        VBox card = new VBox();
-
-        card.getStyleClass().addAll(
-                "dashboard-card",
-                "performance-activity-card"
-        );
-
-        card.setMaxWidth(Double.MAX_VALUE);
-
-        Label title = new Label("Academic Activity Records");
-        title.getStyleClass().add("section-title");
-
-        Label badge = new Label("Not Performance Data");
-
-        badge.getStyleClass().addAll(
-                "availability-badge",
-                "selected-badge"
-        );
-
-        HBox titleRow = new HBox(8, title, badge);
-        titleRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label caption = new Label(
-                "Factual records from the selected student's profile and enrollment "
-                        + "entries. These records do not contain grades or assessment outcomes."
-        );
-
-        caption.getStyleClass().add("section-caption");
-        caption.setWrapText(true);
-
-        card.getChildren().addAll(titleRow, caption);
-
-        if (currentStudent == null) {
-            Label empty = new Label(
-                    "No student is selected, so academic activity records cannot be shown."
-            );
-
-            empty.getStyleClass().add("empty-state");
-            empty.setWrapText(true);
-
-            card.getChildren().add(empty);
-            return card;
-        }
-
-        card.getChildren().add(buildCompletedSection(data));
-        card.getChildren().add(buildEnrollmentSection(data));
-
-        return card;
-    }
-
-    private VBox buildCompletedSection(StudentRecordData data) {
-        Label heading = new Label("Completed Courses");
-        heading.getStyleClass().add("section-title");
-
-        Label count = new Label(String.valueOf(data.completed.size()));
-        count.getStyleClass().add("section-count");
-
-        HBox headingRow = new HBox(8, heading, count);
-        headingRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label note = new Label(
-                "Courses recorded as completed for this student, resolved against "
-                        + "the loaded course catalog."
-        );
-
-        note.getStyleClass().add("course-prerequisites");
-        note.setWrapText(true);
-
-        VBox section = new VBox(6, headingRow, note);
-        section.getStyleClass().add("performance-record-section");
-
-        if (data.completed.isEmpty()) {
-            Label empty = new Label(
-                    "No completed courses are on record for this student."
-            );
-
-            empty.getStyleClass().add("empty-state");
-            empty.setWrapText(true);
-
-            section.getChildren().add(empty);
-            return section;
-        }
-
-        VBox list = new VBox();
-        list.getStyleClass().add("course-list");
-
-        for (CompletionRecord record : data.completed) {
-            list.getChildren().add(buildCompletionRow(record));
-        }
-
-        section.getChildren().add(list);
-
-        return section;
-    }
-
-    private VBox buildCompletionRow(CompletionRecord record) {
-        String codeText;
-        String nameText;
-
-        Label badge = new Label();
-        badge.getStyleClass().add("availability-badge");
-
-        if (record.course == null) {
-            codeText = safeText(record.courseId, "Unknown course");
-            nameText = "Course not found in loaded courses";
-
-            badge.setText("Unresolved");
-            badge.getStyleClass().add("unavailable");
-        } else {
-            codeText = safeText(
-                    record.course.code(),
-                    safeText(record.courseId, "Unknown code")
-            );
-
-            nameText = safeText(record.course.name(), "Unnamed course");
-
-            badge.setText("Completed record");
-            badge.getStyleClass().add("selected-badge");
-        }
-
-        Label code = new Label(codeText);
-        code.getStyleClass().add("course-code");
-
-        Label name = new Label(nameText);
-        name.getStyleClass().add("course-name");
-        name.setWrapText(true);
-
-        HBox.setHgrow(name, Priority.ALWAYS);
-
-        HBox top = new HBox(8, code, name, badge);
-        top.setAlignment(Pos.CENTER_LEFT);
-
-        VBox row = new VBox(3, top);
-
-        if (record.course == null) {
-            Label warning = new Label(
-                    "Completed-course reference \""
-                            + safeText(record.courseId, "null")
-                            + "\" could not be resolved from the loaded course catalog."
-            );
-
-            warning.getStyleClass().add("exam-unresolved-warning");
-            warning.setWrapText(true);
-
-            row.getChildren().add(warning);
-        } else if (record.courseId != null
-                && record.course.code() != null
-                && !record.courseId.equals(record.course.code())) {
-
-            Label courseId = new Label("Course ID: " + record.courseId);
-            courseId.getStyleClass().add("course-id");
-
-            row.getChildren().add(courseId);
-        }
-
-        row.getStyleClass().addAll(
-                "course-row",
-                "performance-record-row"
-        );
-
-        return row;
-    }
-
-    private VBox buildEnrollmentSection(StudentRecordData data) {
-        Label heading = new Label("Recorded Enrollments");
-        heading.getStyleClass().add("section-title");
-
-        Label count = new Label(String.valueOf(data.enrollments.size()));
-        count.getStyleClass().add("section-count");
-
-        HBox headingRow = new HBox(8, heading, count);
-        headingRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label note = new Label(
-                "Enrollment entries are grouped by their recorded semester. The dataset "
-                        + "does not include a flag identifying whether an enrollment is "
-                        + "currently active."
-        );
-
-        note.getStyleClass().add("course-prerequisites");
-        note.setWrapText(true);
-
-        VBox section = new VBox(6, headingRow, note);
-        section.getStyleClass().add("performance-record-section");
-
-        if (data.enrollments.isEmpty()) {
-            Label empty = new Label(
-                    "No enrollment records are on file for this student."
-            );
-
-            empty.getStyleClass().add("empty-state");
-            empty.setWrapText(true);
-
-            section.getChildren().add(empty);
-            return section;
-        }
-
-        VBox list = new VBox();
-        list.getStyleClass().add("course-list");
-
-        for (EnrollmentRecord record : data.enrollments) {
-            list.getChildren().add(buildEnrollmentRow(record));
-        }
-
-        section.getChildren().add(list);
-
-        return section;
-    }
-
-    private VBox buildEnrollmentRow(EnrollmentRecord record) {
-        String codeText;
-        String nameText;
-
-        Label badge = new Label();
-        badge.getStyleClass().add("availability-badge");
-
-        if (record.course == null) {
-            codeText = safeText(record.courseId, "Unknown course");
-            nameText = "Course not found in loaded courses";
-
-            badge.setText("Unresolved");
-            badge.getStyleClass().add("unavailable");
-        } else {
-            codeText = safeText(
-                    record.course.code(),
-                    safeText(record.courseId, "Unknown code")
-            );
-
-            nameText = safeText(record.course.name(), "Unnamed course");
-
-            badge.setText("Enrollment record");
-            badge.getStyleClass().add("selected-badge");
-        }
-
-        Label code = new Label(codeText);
-        code.getStyleClass().add("course-code");
-
-        Label name = new Label(nameText);
-        name.getStyleClass().add("course-name");
-        name.setWrapText(true);
-
-        HBox.setHgrow(name, Priority.ALWAYS);
-
-        HBox top = new HBox(8, code, name, badge);
-        top.setAlignment(Pos.CENTER_LEFT);
-
-        Label semester = new Label("Semester: " + record.semester);
-        semester.getStyleClass().add("course-prerequisites");
-        semester.setWrapText(true);
-
-        VBox row = new VBox(3, top, semester);
-
-        if (record.course == null) {
-            Label warning = new Label(
-                    "Enrollment course reference \""
-                            + safeText(record.courseId, "null")
-                            + "\" could not be resolved from the loaded course catalog."
-            );
-
-            warning.getStyleClass().add("exam-unresolved-warning");
-            warning.setWrapText(true);
-
-            row.getChildren().add(warning);
-        } else if (record.courseId != null
-                && record.course.code() != null
-                && !record.courseId.equals(record.course.code())) {
-
-            Label courseId = new Label("Course ID: " + record.courseId);
-            courseId.getStyleClass().add("course-id");
-
-            row.getChildren().add(courseId);
-        }
-
-        row.getStyleClass().addAll(
-                "course-row",
-                "performance-record-row"
-        );
-
-        return row;
-    }
-
-    private VBox buildExamRecordsCard() {
-        VBox card = new VBox();
-
-        card.getStyleClass().addAll(
-                "dashboard-card",
-                "performance-exam-card"
-        );
-
-        card.setMaxWidth(Double.MAX_VALUE);
-
-        Label title = new Label("Exam Records");
-        title.getStyleClass().add("section-title");
-
-        Label count = new Label(String.valueOf(exams.size()));
-        count.getStyleClass().add("section-count");
-
-        Label badge = new Label("Not Scheduled");
-        badge.getStyleClass().add("scheduling-badge");
-
-        HBox titleRow = new HBox(8, title, count, badge);
-        titleRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label caption = new Label(
-                "Exam records in the loaded dataset with their course and duration. "
-                        + "Exam dates and exam-to-slot or room assignments are not present "
-                        + "in the loaded data, so these records do not represent a schedule."
-        );
-
-        caption.getStyleClass().add("section-caption");
-        caption.setWrapText(true);
-
-        card.getChildren().addAll(titleRow, caption);
-
-        if (exams.isEmpty()) {
-            Label empty = new Label(
-                    "No exam records are available in the loaded data."
-            );
-
-            empty.getStyleClass().add("empty-state");
-            empty.setWrapText(true);
-
-            card.getChildren().add(empty);
-            return card;
-        }
-
-        if (coursesById.isEmpty()) {
-            Label noCourses = new Label(
-                    "No course data is loaded. Exam course references cannot be resolved."
-            );
-
-            noCourses.getStyleClass().add("exam-unresolved-warning");
-            noCourses.setWrapText(true);
-
-            card.getChildren().add(noCourses);
-        }
-
-        VBox list = new VBox();
-        list.getStyleClass().add("course-list");
-
-        for (Exam exam : exams) {
-            list.getChildren().add(buildExamRecordRow(exam));
-        }
-
-        card.getChildren().add(list);
-
-        return card;
-    }
-
-    private VBox buildExamRecordRow(Exam exam) {
-        Label examId = new Label(
-                safeText(exam.examId(), "Unknown exam ID")
-        );
-
-        examId.getStyleClass().add("exam-id");
-
-        Label duration = new Label(
-                exam.durationMinutes() > 0
-                        ? exam.durationMinutes() + " min"
-                        : "Not specified"
-        );
-
-        duration.getStyleClass().add("exam-duration-badge");
-
-        HBox top = new HBox(8, examId, duration);
-        top.setAlignment(Pos.CENTER_LEFT);
-
-        Course course = exam.courseId() == null
-                ? null
-                : coursesById.get(exam.courseId());
-
-        Label code = new Label(courseCodeText(exam, course));
-        code.getStyleClass().add("course-code");
-
-        Label name = new Label(courseNameText(exam, course));
-        name.getStyleClass().add("course-name");
-        name.setWrapText(true);
-
-        HBox.setHgrow(name, Priority.ALWAYS);
-
-        HBox courseRow = new HBox(8, code, name);
-        courseRow.setAlignment(Pos.CENTER_LEFT);
-
-        VBox row = new VBox(5, top, courseRow);
-
-        row.getStyleClass().addAll(
-                "course-row",
-                "performance-exam-row"
-        );
-
-        if (course == null) {
-            Label warning = new Label(
-                    "Course reference \""
-                            + safeText(exam.courseId(), "null")
-                            + "\" could not be resolved from the loaded course catalog."
-            );
-
-            warning.getStyleClass().add("exam-unresolved-warning");
-            warning.setWrapText(true);
-
-            row.getChildren().add(warning);
-        }
-
-        return row;
-    }
-
-    private VBox buildRecordNotesCard(List<RecordNote> notes) {
-        if (notes.isEmpty()) {
-            return null;
-        }
-
-        VBox card = new VBox();
-
-        card.getStyleClass().addAll(
-                "dashboard-card",
-                "performance-notes-card"
-        );
-
-        card.setMaxWidth(Double.MAX_VALUE);
-
-        Label title = new Label("Record Notes");
-        title.getStyleClass().add("section-title");
-
-        Label caption = new Label(
-                "Observations from the loaded records. These notes describe the data "
-                        + "as stored and do not alter or infer performance."
-        );
-
-        caption.getStyleClass().add("section-caption");
-        caption.setWrapText(true);
-
-        card.getChildren().addAll(title, caption);
-
-        for (RecordNote note : notes) {
-            Label line = new Label(note.text);
-
-            line.getStyleClass().add(
-                    note.warning
-                            ? "exam-unresolved-warning"
-                            : "exam-schedule-unavailable"
-            );
-
-            line.setWrapText(true);
-
-            card.getChildren().add(line);
-        }
-
-        return card;
-    }
-
-    private StudentRecordData collectStudentRecordData() {
-        StudentRecordData data = new StudentRecordData();
-
-        if (currentStudent == null) {
-            return data;
-        }
-
-        Set<String> seenCompletedIds = new LinkedHashSet<>();
-
-        String[] completedIds = currentStudent.completedCourseIds();
-
-        if (completedIds == null) {
-            data.notes.add(new RecordNote(
-                    "The selected student's completed-course field is missing.",
-                    true
-            ));
-        } else {
-            for (String completedId : completedIds) {
-                if (completedId == null || completedId.isEmpty()) {
-                    data.notes.add(new RecordNote(
-                            "A completed-course entry for the selected student has no "
-                                    + "course ID and was skipped.",
-                            true
-                    ));
-
-                    continue;
-                }
-
-                if (!seenCompletedIds.add(completedId)) {
-                    data.notes.add(new RecordNote(
-                            "Duplicate completed-course reference \"" + completedId
-                                    + "\" for the selected student was skipped.",
-                            true
-                    ));
-
-                    continue;
-                }
-
-                Course course = coursesById.get(completedId);
-
-                data.completed.add(
-                        new CompletionRecord(completedId, course)
-                );
-
-                if (course == null) {
-                    data.notes.add(new RecordNote(
-                            "Completed-course reference \"" + completedId
-                                    + "\" for the selected student was not found in "
-                                    + "the loaded course catalog.",
-                            true
-                    ));
-                }
-            }
-        }
-
-        String studentId = currentStudent.studentId();
-
-        boolean hasStudentId = studentId != null && !studentId.isEmpty();
-
-        if (!hasStudentId) {
-            data.notes.add(new RecordNote(
-                    "The selected student has no student ID, so enrollment records "
-                            + "cannot be matched to this student.",
-                    true
-            ));
-
-            return data;
-        }
-
-        Set<String> seenEnrollmentKeys = new LinkedHashSet<>();
-
-        for (Enrollment enrollment : enrollments) {
-            if (!studentId.equals(enrollment.studentId())) {
-                continue;
-            }
-
-            String courseId = enrollment.courseId();
-            String semester = safeText(
-                    enrollment.semester(),
-                    "Not specified"
-            );
-
-            String key = (courseId == null ? "\u0000null" : courseId)
-                    + "\u0000" + semester;
-
-            if (!seenEnrollmentKeys.add(key)) {
-                data.notes.add(new RecordNote(
-                        "Duplicate enrollment record for course \""
-                                + safeText(courseId, "null")
-                                + "\" in semester " + semester + " was skipped.",
-                        true
-                ));
-
-                continue;
-            }
-
-            Course course = courseId == null
-                    ? null
-                    : coursesById.get(courseId);
-
-            data.enrollments.add(
-                    new EnrollmentRecord(courseId, course, semester)
-            );
-        }
-
-        Set<String> completedCourseIds = new LinkedHashSet<>();
-
-        for (CompletionRecord record : data.completed) {
-            if (record.course != null && record.courseId != null) {
-                completedCourseIds.add(record.courseId);
-            }
-        }
-
-        Set<String> overlapReported = new LinkedHashSet<>();
-
-        for (EnrollmentRecord record : data.enrollments) {
-            if (record.course == null
-                    || record.courseId == null
-                    || !completedCourseIds.contains(record.courseId)
-                    || !overlapReported.add(record.courseId)) {
-                continue;
-            }
-
-            data.notes.add(new RecordNote(
-                    "Course " + courseLabel(record.course)
-                            + " appears in both the completed-course list and the "
-                            + "recorded enrollments for this student. Both records are "
-                            + "shown as stored; the dataset does not specify which status "
-                            + "applies.",
-                    false
-            ));
-        }
-
-        return data;
-    }
-
-    private List<RecordNote> collectRecordNotes(StudentRecordData studentData) {
-        List<RecordNote> notes = new ArrayList<>(studentData.notes);
-
-        Set<String> seenCourseIds = new LinkedHashSet<>();
-
-        int missingCourseIds = 0;
-        int duplicateCourseIds = 0;
-
-        for (Course course : courses) {
-            String courseId = course.courseId();
-
-            if (courseId == null || courseId.isEmpty()) {
-                missingCourseIds++;
-            } else if (!seenCourseIds.add(courseId)) {
-                duplicateCourseIds++;
-            }
-        }
-
-        if (missingCourseIds > 0) {
-            notes.add(new RecordNote(
-                    missingCourseIds + " course "
-                            + (missingCourseIds == 1 ? "record has" : "records have")
-                            + " no course ID.",
-                    true
-            ));
-        }
-
-        if (duplicateCourseIds > 0) {
-            notes.add(new RecordNote(
-                    duplicateCourseIds + " course "
-                            + (duplicateCourseIds == 1
-                            ? "record duplicates"
-                            : "records duplicate")
-                            + " an earlier course ID; the first occurrence is used for lookups.",
-                    true
-            ));
-        }
-
-        Set<String> seenStudentIds = new LinkedHashSet<>();
-
-        int missingStudentIds = 0;
-        int duplicateStudentIds = 0;
-
-        for (Student student : students) {
-            String studentId = student.studentId();
-
-            if (studentId == null || studentId.isEmpty()) {
-                missingStudentIds++;
-            } else if (!seenStudentIds.add(studentId)) {
-                duplicateStudentIds++;
-            }
-        }
-
-        if (missingStudentIds > 0) {
-            notes.add(new RecordNote(
-                    missingStudentIds + " student "
-                            + (missingStudentIds == 1 ? "record has" : "records have")
-                            + " no student ID.",
-                    true
-            ));
-        }
-
-        if (duplicateStudentIds > 0) {
-            notes.add(new RecordNote(
-                    duplicateStudentIds + " student "
-                            + (duplicateStudentIds == 1
-                            ? "record duplicates"
-                            : "records duplicate")
-                            + " an earlier student ID; the first matching record is selected.",
-                    true
-            ));
-        }
-
-        int orphanEnrollments = 0;
-        int unresolvedEnrollmentCourses = 0;
-
-        for (Enrollment enrollment : enrollments) {
-            String studentId = enrollment.studentId();
-
-            if (studentId == null
-                    || studentId.isEmpty()
-                    || !seenStudentIds.contains(studentId)) {
-                orphanEnrollments++;
-            }
-
-            String courseId = enrollment.courseId();
-
-            if (courseId == null
-                    || courseId.isEmpty()
-                    || !coursesById.containsKey(courseId)) {
-                unresolvedEnrollmentCourses++;
-            }
-        }
-
-        if (orphanEnrollments > 0) {
-            notes.add(new RecordNote(
-                    orphanEnrollments + " enrollment "
-                            + (orphanEnrollments == 1
-                            ? "record references a student ID that is"
-                            : "records reference student IDs that are")
-                            + " not in the loaded student list.",
-                    true
-            ));
-        }
-
-        if (unresolvedEnrollmentCourses > 0) {
-            notes.add(new RecordNote(
-                    unresolvedEnrollmentCourses + " enrollment "
-                            + (unresolvedEnrollmentCourses == 1
-                            ? "record references a course ID that is"
-                            : "records reference course IDs that are")
-                            + " not in the loaded course list.",
-                    true
-            ));
-        }
-
-        Set<String> seenExamIds = new LinkedHashSet<>();
-
-        int missingExamIds = 0;
-        int duplicateExamIds = 0;
-        int unresolvedExamCourses = 0;
-        int invalidExamDurations = 0;
-
-        for (Exam exam : exams) {
-            String examId = exam.examId();
-
-            if (examId == null || examId.isEmpty()) {
-                missingExamIds++;
-            } else if (!seenExamIds.add(examId)) {
-                duplicateExamIds++;
-            }
-
-            String courseId = exam.courseId();
-
-            if (courseId == null
-                    || courseId.isEmpty()
-                    || !coursesById.containsKey(courseId)) {
-                unresolvedExamCourses++;
-            }
-
-            if (exam.durationMinutes() <= 0) {
-                invalidExamDurations++;
-            }
-        }
-
-        if (missingExamIds > 0) {
-            notes.add(new RecordNote(
-                    missingExamIds + " exam "
-                            + (missingExamIds == 1 ? "record has" : "records have")
-                            + " no exam ID.",
-                    true
-            ));
-        }
-
-        if (duplicateExamIds > 0) {
-            notes.add(new RecordNote(
-                    duplicateExamIds + " exam "
-                            + (duplicateExamIds == 1
-                            ? "record duplicates"
-                            : "records duplicate")
-                            + " an earlier exam ID.",
-                    true
-            ));
-        }
-
-        if (unresolvedExamCourses > 0) {
-            notes.add(new RecordNote(
-                    unresolvedExamCourses + " exam "
-                            + (unresolvedExamCourses == 1
-                            ? "record references a course ID that is"
-                            : "records reference course IDs that are")
-                            + " not in the loaded course list.",
-                    true
-            ));
-        }
-
-        if (invalidExamDurations > 0) {
-            boolean single = invalidExamDurations == 1;
-
-            notes.add(new RecordNote(
-                    invalidExamDurations + " exam "
-                            + (single ? "record has" : "records have")
-                            + " a non-positive duration and "
-                            + (single ? "is shown" : "are shown")
-                            + " as Not specified.",
-                    true
-            ));
-        }
-
-        return notes;
-    }
-
-    private String courseCodeText(Exam exam, Course course) {
-        if (course != null) {
-            return safeText(
-                    course.code(),
-                    safeText(exam.courseId(), "Unknown course")
-            );
-        }
-
-        if (exam != null && exam.courseId() != null) {
-            return exam.courseId();
-        }
-
-        return "Unknown course";
-    }
-
-    private String courseNameText(Exam exam, Course course) {
-        if (course != null) {
-            return safeText(course.name(), "Unnamed course");
-        }
-
-        if (exam != null && exam.courseId() != null) {
-            return "Course not found in loaded courses";
-        }
-
-        return "Missing course reference";
-    }
-
-    private String courseLabel(Course course) {
-        if (course == null) {
-            return "Unknown course";
-        }
-
-        return safeText(
-                course.code(),
-                safeText(course.courseId(), "Unnamed course")
-        );
-    }
-
-    /**
-     * Retained for source compatibility with the original screen stub.
-     * Algorithm benchmark charts are not part of this academic-records screen.
-     */
-    public void runBenchmark(int n) {
-        // Intentionally no-op: the screen reports academic activity and data
-        // limitations only; it does not run or draw algorithm benchmarks.
-    }
-
-    private String safeText(String text, String fallback) {
-        return text == null || text.isEmpty() ? fallback : text;
-    }
-
-    private static class StudentRecordData {
-        private final List<CompletionRecord> completed = new ArrayList<>();
-        private final List<EnrollmentRecord> enrollments = new ArrayList<>();
-        private final List<RecordNote> notes = new ArrayList<>();
-
-        private int resolvedCompletedCount() {
-            int count = 0;
-
-            for (CompletionRecord record : completed) {
-                if (record.course != null) {
-                    count++;
-                }
-            }
-
-            return count;
-        }
-
-        private int resolvedEnrollmentCount() {
-            int count = 0;
-
-            for (EnrollmentRecord record : enrollments) {
-                if (record.course != null) {
-                    count++;
-                }
-            }
-
-            return count;
-        }
-    }
-
-    private static class CompletionRecord {
-        private final String courseId;
-        private final Course course;
-
-        private CompletionRecord(String courseId, Course course) {
-            this.courseId = courseId;
-            this.course = course;
-        }
-    }
-
-    private static class EnrollmentRecord {
-        private final String courseId;
-        private final Course course;
-        private final String semester;
-
-        private EnrollmentRecord(
-                String courseId,
-                Course course,
-                String semester
-        ) {
-            this.courseId = courseId;
-            this.course = course;
-            this.semester = semester;
-        }
-    }
-
-    private static class RecordNote {
-        private final String text;
-        private final boolean warning;
-
-        private RecordNote(String text, boolean warning) {
-            this.text = text;
-            this.warning = warning;
+    private static final class SortingResult {
+        private final long[][] timings;
+        private final double[][] ratios;
+
+        private SortingResult(long[][] timings, double[][] ratios) {
+            this.timings = timings;
+            this.ratios = ratios;
         }
     }
 }

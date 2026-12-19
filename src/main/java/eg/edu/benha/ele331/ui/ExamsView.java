@@ -1,4 +1,3 @@
-
 package eg.edu.benha.ele331.ui;
 
 import eg.edu.benha.ele331.data.DataLoader;
@@ -184,7 +183,6 @@ public class ExamsView extends VBox {
         content.getChildren().addAll(
                 buildHeaderSection(),
                 buildSummaryRow(),
-                buildSchedulingCard(),
                 buildMainRow()
         );
     }
@@ -354,131 +352,6 @@ public class ExamsView extends VBox {
 
 
     // =========================================================
-    // Scheduling Information
-    // =========================================================
-
-    private VBox buildSchedulingCard() {
-        VBox card = new VBox(12);
-
-        card.getStyleClass().addAll(
-                "dashboard-card",
-                "exam-scheduling-card",
-                "exams-scheduling-panel"
-        );
-
-        card.setMaxWidth(Double.MAX_VALUE);
-
-        Label indicator = new Label("!");
-
-        indicator.getStyleClass().add(
-                "exams-scheduling-indicator"
-        );
-
-        VBox indicatorBox = new VBox(indicator);
-
-        indicatorBox.setAlignment(
-                Pos.CENTER
-        );
-
-        Label title = new Label(
-                "Scheduling Information"
-        );
-
-        title.getStyleClass().add(
-                "section-title"
-        );
-
-        Label badge = new Label("Not Scheduled");
-
-        badge.getStyleClass().add(
-                "exams-scheduling-badge"
-        );
-
-        HBox titleRow = new HBox(
-                9,
-                title,
-                badge
-        );
-
-        titleRow.setAlignment(
-                Pos.CENTER_LEFT
-        );
-
-        Label summary = new Label(
-                "Exam dates, assigned time slots, and room assignments "
-                        + "are not currently available for the exam records."
-        );
-
-        summary.getStyleClass().add(
-                "scheduling-text"
-        );
-
-        summary.setWrapText(true);
-
-        Label resources = new Label(
-                schedulingResourcesText()
-        );
-
-        resources.getStyleClass().add(
-                "scheduling-meta"
-        );
-
-        resources.setWrapText(true);
-
-        VBox information = new VBox(
-                7,
-                titleRow,
-                summary,
-                resources
-        );
-
-        HBox.setHgrow(
-                information,
-                Priority.ALWAYS
-        );
-
-        HBox body = new HBox(
-                14,
-                indicatorBox,
-                information
-        );
-
-        body.setAlignment(
-                Pos.CENTER_LEFT
-        );
-
-        card.getChildren().add(body);
-
-        return card;
-    }
-
-
-    private String schedulingResourcesText() {
-        if (examSlotCount == 0 && roomCount == 0) {
-            return "No time slots or rooms are defined, "
-                    + "and no exam assignments link exams to schedules.";
-        }
-
-        String slotsText = examSlotCount
-                + (examSlotCount == 1
-                ? " time slot"
-                : " time slots");
-
-        String roomsText = roomCount
-                + (roomCount == 1
-                ? " room"
-                : " rooms");
-
-        return "The loaded data defines "
-                + slotsText
-                + " and "
-                + roomsText
-                + ", but no exam assignments link exams "
-                + "to a time slot or room.";
-    }
-
-
-    // =========================================================
     // Main Layout
     // =========================================================
 
@@ -581,21 +454,6 @@ public class ExamsView extends VBox {
             }
 
             return card;
-        }
-
-        if (coursesById.isEmpty()) {
-            Label warning = new Label(
-                    "No course data is loaded. "
-                            + "Course references cannot be resolved."
-            );
-
-            warning.getStyleClass().add(
-                    "exam-unresolved-warning"
-            );
-
-            warning.setWrapText(true);
-
-            card.getChildren().add(warning);
         }
 
         VBox list = new VBox(8);
@@ -873,11 +731,6 @@ public class ExamsView extends VBox {
                 buildDetailRow(
                         "Duration",
                         durationLongText(exam)
-                ),
-
-                buildDetailRow(
-                        "Scheduling",
-                        "Not available"
                 )
         );
 
@@ -895,10 +748,6 @@ public class ExamsView extends VBox {
             card.getChildren().add(warning);
         }
 
-        card.getChildren().add(
-                buildSchedulingNote()
-        );
-
         return card;
     }
 
@@ -915,18 +764,9 @@ public class ExamsView extends VBox {
                 "exam-details-id"
         );
 
-        Label badge = new Label(
-                "Unscheduled"
-        );
-
-        badge.getStyleClass().add(
-                "exam-details-status"
-        );
-
         VBox identity = new VBox(
                 5,
-                examId,
-                badge
+                examId
         );
 
         HBox header = new HBox(identity);
@@ -977,22 +817,6 @@ public class ExamsView extends VBox {
         );
 
         return card;
-    }
-
-
-    private Label buildSchedulingNote() {
-        Label note = new Label(
-                "No exam date, assigned time slot, "
-                        + "or room is present in this exam record."
-        );
-
-        note.getStyleClass().add(
-                "exam-schedule-unavailable"
-        );
-
-        note.setWrapText(true);
-
-        return note;
     }
 
 

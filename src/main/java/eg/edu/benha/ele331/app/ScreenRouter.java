@@ -5,6 +5,7 @@ import eg.edu.benha.ele331.ui.CoursesView;
 import eg.edu.benha.ele331.ui.Dashboard;
 import eg.edu.benha.ele331.ui.ExamsView;
 import eg.edu.benha.ele331.ui.PerformanceAnalysisView;
+import eg.edu.benha.ele331.services.PerformanceAnalysisService;
 import eg.edu.benha.ele331.ui.PrerequisiteAnalyzerView;
 import eg.edu.benha.ele331.ui.StudyPlannerView;
 import javafx.scene.Node;
@@ -45,12 +46,17 @@ public class ScreenRouter {
         this.screenChangeListener = screenChangeListener;
 
         screenFactories.put(DASHBOARD, () -> new Dashboard(this::show, screenNames()));
+        screenFactories.put(
+        PERFORMANCE_ANALYSIS,
+        () -> new PerformanceAnalysisView(new PerformanceAnalysisService())
+);
         screenFactories.put(COURSES, CoursesView::new);
         screenFactories.put(EXAMS, ExamsView::new);
         screenFactories.put(STUDY_PLANNER, StudyPlannerView::new);
         screenFactories.put(PREREQUISITE_ANALYZER, PrerequisiteAnalyzerView::new);
         screenFactories.put(CAMPUS_NAVIGATION, CampusNavigationView::new);
         screenFactories.put(PERFORMANCE_ANALYSIS, PerformanceAnalysisView::new);
+        
     }
 
     public static List<String> screenNames() {

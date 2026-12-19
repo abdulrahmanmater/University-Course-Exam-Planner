@@ -1,4 +1,3 @@
-
 package eg.edu.benha.ele331.ui;
 
 import eg.edu.benha.ele331.data.DataLoader;
@@ -208,15 +207,13 @@ public class StudyPlannerView extends VBox {
 
         content.getChildren().addAll(
                 buildHeaderSection(),
-                buildSupportCard(),
                 buildSummaryRow(
                         completedCount,
                         enrolledCount,
                         coursesWithExams
                 ),
                 buildStudentCard(),
-                buildPlanningRow(),
-                buildStudySessionsCard()
+                buildPlanningRow()
         );
     }
 
@@ -229,9 +226,7 @@ public class StudyPlannerView extends VBox {
         heading.getStyleClass().add("dashboard-heading");
 
         Label description = new Label(
-                "Review the course and exam information currently available "
-                        + "for planning. This screen shows data-backed context only; "
-                        + "it does not generate optimized plans or save study sessions."
+                "Review the available course and exam information."
         );
 
         description.getStyleClass().add("dashboard-description");
@@ -241,54 +236,6 @@ public class StudyPlannerView extends VBox {
         section.getStyleClass().add("dashboard-heading-section");
 
         return section;
-    }
-
-    // --------------------------------------------------
-    // Current Support
-    // --------------------------------------------------
-
-    private VBox buildSupportCard() {
-        VBox card = new VBox();
-        card.getStyleClass().addAll(
-                "dashboard-card",
-                "exam-scheduling-card"
-        );
-
-        card.setMaxWidth(Double.MAX_VALUE);
-
-        Label title = new Label("Current Support");
-        title.getStyleClass().add("section-title");
-
-        Label badge = new Label("Limited Support");
-        badge.getStyleClass().add("scheduling-badge");
-
-        HBox titleRow = new HBox(8, title, badge);
-        titleRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label summary = new Label(
-                "The loaded data can show completed courses, recorded enrollments, "
-                        + "direct prerequisite context, and exam records with durations."
-        );
-
-        summary.getStyleClass().add("scheduling-text");
-        summary.setWrapText(true);
-
-        Label missing = new Label(
-                "Study sessions, task completion, priorities, deadlines, exam dates, "
-                        + "date-based preparation planning, and persistence are not "
-                        + "available in the current project."
-        );
-
-        missing.getStyleClass().add("scheduling-meta");
-        missing.setWrapText(true);
-
-        card.getChildren().addAll(
-                titleRow,
-                summary,
-                missing
-        );
-
-        return card;
     }
 
     // --------------------------------------------------
@@ -322,10 +269,6 @@ public class StudyPlannerView extends VBox {
                 buildSummaryCard(
                         "Courses with Exams",
                         String.valueOf(coursesWithExams)
-                ),
-                buildSummaryCard(
-                        "Study Sessions",
-                        "Not available"
                 )
         );
 
@@ -533,9 +476,7 @@ public class StudyPlannerView extends VBox {
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
         Label caption = new Label(
-                "Informational status from recorded completed courses and "
-                        + "direct prerequisites. It is not a generated study "
-                        + "order or a measure of student performance."
+                "Status based on the student's recorded courses and prerequisites."
         );
 
         caption.getStyleClass().add("section-caption");
@@ -724,16 +665,6 @@ public class StudyPlannerView extends VBox {
                 caption
         );
 
-        Label dateNote = new Label(
-                "Exam dates are required for date-based preparation planning. "
-                        + "No countdowns, deadlines, or upcoming-exam schedules are shown."
-        );
-
-        dateNote.getStyleClass().add("exam-schedule-unavailable");
-        dateNote.setWrapText(true);
-
-        card.getChildren().add(dateNote);
-
         if (exams.isEmpty()) {
             Label empty = new Label("No exam data is available.");
 
@@ -828,69 +759,7 @@ public class StudyPlannerView extends VBox {
             row.getChildren().add(warning);
         }
 
-        Label scheduling = new Label(
-                "Scheduling: Not available"
-        );
-
-        scheduling.getStyleClass().add("exam-schedule-unavailable");
-
-        row.getChildren().add(scheduling);
-
         return row;
-    }
-
-    // --------------------------------------------------
-    // Study Sessions
-    // --------------------------------------------------
-
-    private VBox buildStudySessionsCard() {
-        VBox card = new VBox();
-
-        card.getStyleClass().addAll(
-                "dashboard-card",
-                "exam-scheduling-card"
-        );
-
-        card.setMaxWidth(Double.MAX_VALUE);
-
-        Label title = new Label("Study Sessions");
-        title.getStyleClass().add("section-title");
-
-        Label badge = new Label("Not Implemented");
-        badge.getStyleClass().add("scheduling-badge");
-
-        HBox titleRow = new HBox(
-                8,
-                title,
-                badge
-        );
-
-        titleRow.setAlignment(Pos.CENTER_LEFT);
-
-        Label summary = new Label(
-                "There is no study-session model, study data file, "
-                        + "completion flag, priority field, deadline, "
-                        + "or persistence API in the current project."
-        );
-
-        summary.getStyleClass().add("scheduling-text");
-        summary.setWrapText(true);
-
-        Label noFakeData = new Label(
-                "No sessions are created or saved here, "
-                        + "and no completion status is inferred."
-        );
-
-        noFakeData.getStyleClass().add("scheduling-meta");
-        noFakeData.setWrapText(true);
-
-        card.getChildren().addAll(
-                titleRow,
-                summary,
-                noFakeData
-        );
-
-        return card;
     }
 
     // --------------------------------------------------
